@@ -1,9 +1,10 @@
 "use client";
 
 import type { Path } from "@/app/page";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Coins, Heart, ScrollText } from "lucide-react";
 import LotusIcon from "../icons/lotus-icon";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
 interface SpiritualMapProps {
   userName: string;
@@ -14,53 +15,75 @@ const paths = [
   { 
     name: "Saúde Espiritual", 
     icon: LotusIcon,
-    description: "Meditações e práticas de cura energética."
+    description: "Meditações e práticas de cura energética.",
+    position: "top-1/4 left-1/4"
   },
   { 
     name: "Prosperidade", 
     icon: Coins,
-    description: "Exercícios para desbloqueio de abundância."
+    description: "Exercícios para desbloqueio de abundância.",
+    position: "top-1/3 right-1/4"
   },
   { 
     name: "Relacionais", 
     icon: Heart,
-    description: "Técnicas para cura emocional e relacionamentos."
+    description: "Técnicas para cura emocional e relacionamentos.",
+    position: "bottom-1/4 left-1/3"
   },
   { 
     name: "Sabedoria Ancestral", 
     icon: ScrollText,
-    description: "Rituais e ensinamentos antigos."
+    description: "Rituais e ensinamentos antigos.",
+    position: "bottom-1/3 right-1/3"
   },
 ];
 
 export default function SpiritualMap({ userName, onSelectPath }: SpiritualMapProps) {
   return (
-    <div className="container mx-auto text-center animate-fade-in-up">
-      <h1 className="font-headline text-4xl md:text-5xl mb-4">
-        Olá, {userName}!
-      </h1>
-      <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-muted-foreground">
-        Agora que você entrou no Mapa da Cura, é hora de escolher qual caminho deseja explorar. A cada escolha, você vai desbloquear práticas, conteúdos e sabedoria espiritual que vão transformar sua jornada.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {paths.map((path, index) => (
-          <Card 
-            key={path.name}
-            onClick={() => onSelectPath(path.name as Path)}
-            className="cursor-pointer text-center group transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-2xl hover:shadow-primary/30 flex flex-col"
-            style={{ animationDelay: `${index * 100}ms` }}
-          >
-            <CardHeader className="flex-grow">
-              <div className="flex justify-center mb-4">
-                <path.icon className="w-16 h-16 text-primary transition-transform duration-300 group-hover:scale-110" />
-              </div>
-              <CardTitle className="font-headline text-2xl">{path.name}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">{path.description}</p>
-            </CardContent>
-          </Card>
-        ))}
+    <div className="container mx-auto text-center animate-fade-in-up flex flex-col items-center justify-center h-full">
+      <div className="w-full max-w-4xl p-4 md:p-8">
+        <h1 className="font-headline text-4xl md:text-5xl mb-4">
+          O Mapa da Cura, {userName}
+        </h1>
+        <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-muted-foreground">
+          Sua jornada se desdobra diante de você. Cada ícone representa um caminho sagrado, uma oportunidade de crescimento. Passe o mouse para saber mais e clique no caminho que sua intuição chamar.
+        </p>
+        
+        <TooltipProvider delayDuration={100}>
+          <div className="relative w-full aspect-[4/3] max-w-3xl mx-auto map-background rounded-2xl shadow-2xl shadow-primary/10 border-4 border-amber-800/20">
+            {/* Elementos decorativos do mapa */}
+            <div className="absolute top-4 left-4 text-amber-800/50 dark:text-amber-200/30">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L9 9l-7 2 7 2 2 7 2-7 7-2-7-2zM19 12l-2 2 2 2-2 2"/></svg>
+            </div>
+             <div className="absolute bottom-4 right-4 text-amber-800/50 dark:text-amber-200/30 -rotate-45">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 13.03a2.5 2.5 0 1 0-3.53-3.53"/><path d="M12 16.5V22"/><path d="m7.5 12-5-5L6 3.5"/><path d="M20.5 6 18 3.5 15.5 6"/><path d="M12 2v4.5"/><path d="m4.22 14.22 1.42 1.42"/><path d="M18.36 18.36 17 17"/><path d="M12 7.5a4.5 4.5 0 0 0-4.5 4.5"/></svg>
+            </div>
+
+            {/* Caminhos */}
+            {paths.map((path) => (
+              <Tooltip key={path.name}>
+                <TooltipTrigger asChild>
+                  <button 
+                    onClick={() => onSelectPath(path.name as Path)}
+                    className={cn(
+                      "absolute -translate-x-1/2 -translate-y-1/2 p-3 bg-background/50 dark:bg-card/70 rounded-full shadow-lg border-2 border-primary/20",
+                      "transition-all duration-300 ease-in-out transform hover:scale-125 hover:shadow-2xl hover:shadow-primary/40 hover:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/50",
+                      path.position
+                    )}
+                  >
+                    <path.icon className="w-10 h-10 md:w-12 md:h-12 text-primary" />
+                    <span className="sr-only">{path.name}</span>
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" className="border-2 border-primary/30 bg-background/90 text-lg">
+                  <p className="font-headline">{path.name}</p>
+                  <p className="text-sm text-muted-foreground">{path.description}</p>
+                </TooltipContent>
+              </Tooltip>
+            ))}
+          </div>
+        </TooltipProvider>
+
       </div>
     </div>
   );

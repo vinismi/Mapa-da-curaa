@@ -96,10 +96,16 @@ export default function Home() {
     }
   };
 
+  const isMapStep = step === 'map';
+
   return (
     <main className="relative min-h-screen w-full bg-background text-foreground overflow-x-hidden">
-      <div className="absolute inset-0 z-0 bg-gradient-to-br from-background via-purple-100 to-rose-100 dark:from-slate-950 dark:via-purple-950/30 dark:to-rose-950/20" />
-      <div className="absolute top-0 left-0 w-full h-full z-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(153,102,204,0.3),rgba(255,255,255,0))]"></div>
+      {!isMapStep && (
+        <>
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-background via-purple-100 to-rose-100 dark:from-slate-950 dark:via-purple-950/30 dark:to-rose-950/20" />
+          <div className="absolute top-0 left-0 w-full h-full z-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(153,102,204,0.3),rgba(255,255,255,0))]"></div>
+        </>
+      )}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-4">
         {renderStep()}
       </div>
