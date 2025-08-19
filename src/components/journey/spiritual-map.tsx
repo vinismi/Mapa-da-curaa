@@ -41,57 +41,59 @@ export const paths = [
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
   
   return (
-    <div className="w-screen h-screen overflow-hidden relative">
-      <div 
-          className="absolute inset-0 w-full h-full"
-          style={{
-            backgroundImage: "url('https://i.imgur.com/sgiUVGB.jpeg')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-          }}
-        />
+    <div className="w-full h-screen flex flex-col items-center justify-center p-4">
+        <div className="w-full max-w-5xl text-center z-20 mb-4">
+            <h1 className="font-headline text-foreground text-4xl md:text-5xl mb-2 animate-fade-in-up">
+              O Mapa da Cura, {userName}
+            </h1>
+            <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+             Sua jornada cósmica começa. Clique no caminho que sua intuição chamar.
+            </p>
+        </div>
 
-      <div className="absolute top-0 left-0 w-full z-20 p-4 md:p-8 flex flex-col items-center pointer-events-none">
-        <h1 className="font-headline text-white text-4xl md:text-5xl mb-4 animate-glow">
-          O Mapa da Cura, {userName}
-        </h1>
-        <p className="text-lg md:text-xl max-w-3xl mx-auto text-white/80 text-center drop-shadow-lg">
-         Sua jornada cósmica começa. Clique no caminho que sua intuição chamar.
-        </p>
-      </div>
+        <div className="w-full max-w-6xl aspect-video relative rounded-2xl shadow-2xl overflow-hidden">
+            <div 
+                className="absolute inset-0 w-full h-full"
+                style={{
+                    backgroundImage: "url('https://i.imgur.com/sgiUVGB.jpeg')",
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center'
+                }}
+            />
 
-      <TooltipProvider delayDuration={100}>
-        <div className="relative w-full h-full">
-            {paths.map((path) => (
-              <div key={path.name} className="absolute" style={{ top: path.top, left: path.left, transform: 'translate(-50%, -50%)' }}>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button 
-                      onClick={() => onSelectPath(path.name as Path)}
-                      className={cn(
-                        "flex flex-col items-center gap-2 group",
-                        "transition-all duration-300 ease-in-out transform hover:scale-110 focus:outline-none"
-                      )}
-                    >
-                       <div className={cn(
-                         "p-3 bg-black/20 dark:bg-card/30 rounded-full shadow-lg border-2 border-primary/20 backdrop-blur-sm",
-                         "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50 animate-pulse-slow",
-                         completedPaths.includes(path.name) && "border-amber-400 border-4 animate-none"
-                       )}>
-                        <path.icon className="w-10 h-10 md:w-12 md:h-12 text-white/90" />
-                       </div>
-                      <span className="font-headline text-white text-lg drop-shadow-lg">{path.name}</span>
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom" className="border-2 border-primary/30 bg-background/90 text-lg">
-                    <p className="font-headline">{path.name}</p>
-                    <p className="text-sm text-muted-foreground">{path.description}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </div>
-            ))}
-          </div>
-      </TooltipProvider>
+            <TooltipProvider delayDuration={100}>
+                <div className="relative w-full h-full">
+                    {paths.map((path) => (
+                    <div key={path.name} className="absolute" style={{ top: path.top, left: path.left, transform: 'translate(-50%, -50%)' }}>
+                        <Tooltip>
+                        <TooltipTrigger asChild>
+                            <button 
+                            onClick={() => onSelectPath(path.name as Path)}
+                            className={cn(
+                                "flex flex-col items-center gap-2 group",
+                                "transition-all duration-300 ease-in-out transform hover:scale-110 focus:outline-none"
+                            )}
+                            >
+                            <div className={cn(
+                                "p-3 bg-black/20 dark:bg-card/30 rounded-full shadow-lg border-2 border-primary/20 backdrop-blur-sm",
+                                "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50 animate-pulse-slow",
+                                completedPaths.includes(path.name) && "border-amber-400 border-4 animate-none"
+                            )}>
+                                <path.icon className="w-8 h-8 md:w-10 md:h-10 text-white/90" />
+                            </div>
+                            <span className="font-headline text-white text-base md:text-lg drop-shadow-lg">{path.name}</span>
+                            </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="border-2 border-primary/30 bg-background/90 text-lg">
+                            <p className="font-headline">{path.name}</p>
+                            <p className="text-sm text-muted-foreground">{path.description}</p>
+                        </TooltipContent>
+                        </Tooltip>
+                    </div>
+                    ))}
+                </div>
+            </TooltipProvider>
+        </div>
     </div>
   );
 }
