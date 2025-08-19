@@ -4,6 +4,7 @@ import type { Path } from "@/app/page";
 import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, HandHelping, Bird } from "lucide-react";
 import LotusIcon from "../icons/lotus-icon";
 import SelfLoveIcon from "../icons/self-love-icon";
+import GratitudeIcon from "../icons/gratitude-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import BonusInventory from "./bonus-inventory";
@@ -86,6 +87,12 @@ export const paths = [
     icon: Bird,
     description: "Quebre correntes e viva com mais leveza.",
     position: "top-[45%] left-[75%]"
+  },
+  {
+    name: "Gratidão",
+    icon: GratitudeIcon,
+    description: "Cultive a alegria e transforme sua perspectiva.",
+    position: "top-[90%] left-[40%]"
   }
 ];
 
