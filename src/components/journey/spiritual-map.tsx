@@ -74,10 +74,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         <div
           className="relative transition-all duration-300 ease-in-out"
           style={{
-            width: `${mapWidth}px`,
-            height: `${mapHeight}px`,
-            minWidth: '100%',
-            minHeight: '100%',
+            width: scale === 1 ? '100%' : `${mapWidth}px`,
+            height: scale === 1 ? '100%' :`${mapHeight}px`,
             maxWidth: `${baseWidth * 2}px`, // Max zoom width
             maxHeight: `${(baseWidth/(16/9)) * 2}px`, // Max zoom height
           }}
