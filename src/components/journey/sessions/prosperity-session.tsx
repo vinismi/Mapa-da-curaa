@@ -40,7 +40,7 @@ export default function ProsperitySession() {
       toast({
         variant: "destructive",
         title: "Erro ao gerar resposta",
-        description: "Houve um problema com a IA. Por favor, tente novamente.",
+        description: "Houve um problema com sua conexão. Por favor, tente novamente.",
       });
     } finally {
       setIsLoading(false);
@@ -82,7 +82,7 @@ export default function ProsperitySession() {
       <div className="p-4 border rounded-lg bg-background/50">
         <h3 className="font-headline text-xl text-center mb-2">Exercício Interativo</h3>
         <p className="text-muted-foreground text-center mb-4">
-          Escreva algumas afirmações de prosperidade. Com base nelas, a IA Luz irá gerar uma resposta personalizada com conselhos e uma meditação.
+          Escreva algumas afirmações de prosperidade. Com base nelas, a guia Luz irá gerar uma resposta personalizada com conselhos e uma meditação.
         </p>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -108,7 +108,7 @@ export default function ProsperitySession() {
               ) : (
                 <>
                   <Wand2 className="mr-2 h-4 w-4" />
-                  Receber Conselho da IA
+                  Receber Conselho da Guia
                 </>
               )}
             </Button>

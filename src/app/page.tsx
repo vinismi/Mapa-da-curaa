@@ -45,14 +45,14 @@ export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
   const [userName, setUserName] = useState("");
   const [path, setPath] = useState<Path | null>(null);
-  const [bonusPresented, setBonusPresented] = useState(false);
 
   const handleStart = (name: string) => {
     setUserName(name);
     setStep("map");
   };
 
-  const startSession = (selectedPath: Path) => {
+  const handleSelectPath = (selectedPath: Path) => {
+     setPath(selectedPath);
      switch (selectedPath) {
       case "Saúde Espiritual":
         setStep("session-health");
@@ -93,28 +93,13 @@ export default function Home() {
     }
   }
 
-  const handleSelectPath = (selectedPath: Path) => {
-    setPath(selectedPath);
-    if (!bonusPresented) {
-      setStep("bonus");
-    } else {
-      startSession(selectedPath);
-    }
+  const handleSessionComplete = () => {
+    setStep("bonus");
   };
   
   const handleBonusComplete = () => {
-    setBonusPresented(true);
-    if(path) {
-      startSession(path);
-    } else {
-      setStep("map"); // Fallback to map if path is somehow null
-    }
+    setStep("map"); 
   }
-
-  const handleSessionComplete = () => {
-    // Return to the map to choose a new path
-    setStep("map");
-  };
 
   const renderStep = () => {
     switch (step) {

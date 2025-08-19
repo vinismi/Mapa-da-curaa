@@ -40,10 +40,10 @@ export default function BonusScreen({ onContinue }: BonusScreenProps) {
             <GiftIcon className="w-20 h-20 text-accent animate-pulse" />
           </div>
           <CardTitle className="font-headline text-3xl md:text-4xl">
-            Seus Bônus Exclusivos
+            Sua Jornada foi Recompensada!
           </CardTitle>
           <CardDescription className="text-lg">
-            Como um presente para o início da sua jornada, desbloqueamos ferramentas poderosas para você.
+            Como um presente pela sua dedicação, desbloqueamos ferramentas poderosas para você.
           </CardDescription>
         </CardHeader>
         <CardContent className="text-left">
@@ -66,7 +66,7 @@ export default function BonusScreen({ onContinue }: BonusScreenProps) {
         </CardContent>
         <CardFooter>
           <Button size="lg" onClick={onContinue} className="w-full font-bold text-lg">
-            Continuar para minha sessão
+            Voltar ao Mapa
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </CardFooter>
