@@ -84,7 +84,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                             <span className="font-headline text-white text-base md:text-lg drop-shadow-lg">{path.name}</span>
                             </button>
                         </TooltipTrigger>
-                        <TooltipContent side="bottom" className="border-2 border-primary/30 bg-background/90 text-lg">
+                        <TooltipContent side={parseInt(path.top) > 50 ? 'top' : 'bottom'} className="border-2 border-primary/30 bg-background/90 text-lg">
                             <p className="font-headline">{path.name}</p>
                             <p className="text-sm text-muted-foreground">{path.description}</p>
                         </TooltipContent>
