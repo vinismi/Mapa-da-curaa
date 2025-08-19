@@ -56,8 +56,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   };
 
   return (
-    <div className="w-full h-screen flex flex-col items-center justify-center p-2 md:p-4 relative">
-      <div className="w-full max-w-5xl text-center z-20 mb-4 absolute top-4 left-1/2 -translate-x-1/2 px-4">
+    <div className="w-full h-screen flex flex-col relative pt-16">
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 w-full max-w-5xl text-center z-20 px-4">
         <h1 className="font-headline text-white/90 text-4xl md:text-6xl mb-2 animate-glow drop-shadow-2xl">
           O Mapa da Cura
         </h1>
@@ -66,18 +66,20 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         </p>
       </div>
 
-      <div ref={mapContainerRef} className="w-full h-full max-w-6xl aspect-video rounded-2xl shadow-2xl overflow-auto cursor-grab active:cursor-grabbing">
+      <div ref={mapContainerRef} className="flex-grow w-full h-full overflow-auto cursor-grab active:cursor-grabbing">
         <div
-          className="relative transition-transform duration-300 ease-in-out"
+          className="relative transition-transform duration-300 ease-in-out mx-auto"
           style={{
             width: '100%',
             height: '100%',
+            maxWidth: '1280px',
+            aspectRatio: '16/9',
             transform: `scale(${scale})`,
             transformOrigin: 'center center'
           }}
         >
           <div
-            className="absolute inset-0 w-full h-full"
+            className="absolute inset-0 w-full h-full rounded-2xl shadow-2xl"
             style={{
               backgroundImage: "url('https://i.imgur.com/XPdvIuJ.jpeg')",
               backgroundSize: 'cover',
