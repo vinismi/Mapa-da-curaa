@@ -18,23 +18,23 @@ interface SpiritualMapProps {
 }
 
 export const paths = [
-  { name: "Saúde Espiritual", icon: HandHeart, description: "Meditações e práticas de cura energética.", top: "30%", left: "12%" },
-  { name: "Prosperidade", icon: Coins, description: "Exercícios para desbloqueio de abundância.", top: "67%", left: "8%" },
-  { name: "Relacionais", icon: Heart, description: "Técnicas para cura emocional e relacionamentos.", top: "50%", left: "22%" },
-  { name: "Sabedoria Ancestral", icon: ScrollText, description: "Rituais e ensinamentos antigos.", top: "18%", left: "35%" },
-  { name: 'Criatividade e Expressão', icon: Paintbrush, description: 'Desperte seu potencial criativo e expressivo.', top: "75%", left: "30%" },
-  { name: 'Propósito de Vida', icon: LocateFixed, description: 'Encontre clareza e direção em sua jornada.', top: "45%", left: "40%" },
-  { name: "Cura Interior", icon: HeartHandshake, description: "Cure feridas passadas e encontre a paz.", top: "60%", left: "50%" },
-  { name: "Amor Próprio", icon: SelfLoveIcon, description: "A chave para a felicidade e autoaceitação.", top: "25%", left: "55%" },
-  { name: "Paz Interior", icon: Wind, description: "Acalme a mente e encontre a serenidade.", top: "80%", left: "62%" },
-  { name: "Manifestação", icon: Sparkles, description: "Aprenda a criar a realidade que deseja.", top: "15%", left: "70%" },
-  { name: "Perdão", icon: HeartCrack, description: "Libere o peso do passado e siga em frente.", top: "55%", left: "75%" },
-  { name: "Liberdade Emocional", icon: Bird, description: "Quebre correntes e viva com mais leveza.", top: "35%", left: "85%" },
-  { name: "Gratidão", icon: GratitudeIcon, description: "Cultive a alegria e transforme sua perspectiva.", top: "70%", left: "88%" },
-  { name: "Intuição", icon: IntuitionIcon, description: "Aprenda a ouvir sua sabedoria interior.", top: "50%", left: "95%" },
-  { name: "Corpo Sagrado", icon: PersonStanding, description: "Honre seu corpo como um templo.", top: "20%", left: "90%" },
-  { name: "Desapego", icon: ReleaseIcon, description: "Solte o que não serve mais e abra espaço para o novo.", top: "85%", left: "78%" },
-  { name: "Conexão com a Natureza", icon: NatureIcon, description: "Reconecte-se com a cura e sabedoria da Terra.", top: "5%", left: "48%" }
+  { name: "Saúde Espiritual", icon: HandHeart, description: "Meditações e práticas de cura energética.", top: "78%", left: "15%" },
+  { name: "Prosperidade", icon: Coins, description: "Exercícios para desbloqueio de abundância.", top: "85%", left: "88%" },
+  { name: "Relacionais", icon: Heart, description: "Técnicas para cura emocional e relacionamentos.", top: "60%", left: "80%" },
+  { name: "Sabedoria Ancestral", icon: ScrollText, description: "Rituais e ensinamentos antigos.", top: "88%", left: "30%" },
+  { name: 'Criatividade e Expressão', icon: Paintbrush, description: 'Desperte seu potencial criativo e expressivo.', top: "45%", left: "88%" },
+  { name: 'Propósito de Vida', icon: LocateFixed, description: 'Encontre clareza e direção em sua jornada.', top: "65%", left: "22%" },
+  { name: "Cura Interior", icon: HeartHandshake, description: "Cure feridas passadas e encontre a paz.", top: "50%", left: "50%" },
+  { name: "Amor Próprio", icon: SelfLoveIcon, description: "A chave para a felicidade e autoaceitação.", top: "30%", left: "75%" },
+  { name: "Paz Interior", icon: Wind, description: "Acalme a mente e encontre a serenidade.", top: "15%", left: "85%" },
+  { name: "Manifestação", icon: Sparkles, description: "Aprenda a criar a realidade que deseja.", top: "8%", left: "50%" },
+  { name: "Perdão", icon: HeartCrack, description: "Libere o peso do passado e siga em frente.", top: "20%", left: "20%" },
+  { name: "Liberdade Emocional", icon: Bird, description: "Quebre correntes e viva com mais leveza.", top: "35%", left: "8%" },
+  { name: "Gratidão", icon: GratitudeIcon, description: "Cultive a alegria e transforme sua perspectiva.", top: "93%", left: "68%" },
+  { name: "Intuição", icon: IntuitionIcon, description: "Aprenda a ouvir sua sabedoria interior.", top: "32%", left: "38%" },
+  { name: "Corpo Sagrado", icon: PersonStanding, description: "Honre seu corpo como um templo.", top: "58%", left: "60%" },
+  { name: "Desapego", icon: ReleaseIcon, description: "Solte o que não serve mais e abra espaço para o novo.", top: "42%", left: "25%" },
+  { name: "Conexão com a Natureza", icon: NatureIcon, description: "Reconecte-se com a cura e sabedoria da Terra.", top: "95%", left: "50%" }
 ];
 
 
@@ -55,7 +55,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
             <div 
                 className="absolute inset-0 w-full h-full"
                 style={{
-                    backgroundImage: "url('https://i.imgur.com/sgiUVGB.jpeg')",
+                    backgroundImage: "url('https://i.imgur.com/XPdvIuJ.jpeg')",
                     backgroundSize: 'cover',
                     backgroundPosition: 'center'
                 }}
