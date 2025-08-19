@@ -11,6 +11,7 @@ import WisdomSession from "@/components/journey/sessions/wisdom-session";
 import BonusScreen from "@/components/journey/bonus-screen";
 import InnerPeaceSession from "@/components/journey/sessions/inner-peace-session";
 import PurposeSession from "@/components/journey/sessions/purpose-session";
+import CreativitySession from "@/components/journey/sessions/creativity-session";
 
 export type JourneyStep =
   | "welcome"
@@ -132,7 +133,7 @@ export default function Home() {
       case "session-wisdom":
         return <SessionContainer title="Sabedoria Ancestral" onComplete={handleSessionComplete}><WisdomSession /></SessionContainer>;
        case "session-creativity":
-        return <SessionContainer title="Criatividade e Expressão" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+        return <SessionContainer title="Criatividade e Expressão" onComplete={handleSessionComplete}><CreativitySession /></SessionContainer>;
       case "session-purpose":
         return <SessionContainer title="Propósito de Vida" onComplete={handleSessionComplete}><PurposeSession /></SessionContainer>;
       case "session-inner-healing":
