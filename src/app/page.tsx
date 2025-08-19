@@ -19,7 +19,13 @@ export type JourneyStep =
   | "session-relationships"
   | "session-wisdom"
   | "session-creativity"
-  | "session-purpose";
+  | "session-purpose"
+  | "session-inner-healing"
+  | "session-self-love"
+  | "session-inner-peace"
+  | "session-manifestation"
+  | "session-forgiveness"
+  | "session-emotional-freedom";
 
 export type Path = 
   | "Saúde Espiritual" 
@@ -27,7 +33,13 @@ export type Path =
   | "Relacionais" 
   | "Sabedoria Ancestral"
   | "Criatividade e Expressão"
-  | "Propósito de Vida";
+  | "Propósito de Vida"
+  | "Cura Interior"
+  | "Amor Próprio"
+  | "Paz Interior"
+  | "Manifestação"
+  | "Perdão"
+  | "Liberdade Emocional";
 
 export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
@@ -59,6 +71,24 @@ export default function Home() {
         break;
       case "Propósito de Vida":
         setStep("session-purpose");
+        break;
+      case "Cura Interior":
+        setStep("session-inner-healing");
+        break;
+      case "Amor Próprio":
+        setStep("session-self-love");
+        break;
+      case "Paz Interior":
+        setStep("session-inner-peace");
+        break;
+      case "Manifestação":
+        setStep("session-manifestation");
+        break;
+      case "Perdão":
+        setStep("session-forgiveness");
+        break;
+      case "Liberdade Emocional":
+        setStep("session-emotional-freedom");
         break;
     }
   }
@@ -103,11 +133,21 @@ export default function Home() {
       case "session-wisdom":
         return <SessionContainer title="Sabedoria Ancestral" onComplete={handleSessionComplete}><WisdomSession /></SessionContainer>;
        case "session-creativity":
-        // Placeholder for the new session component
         return <SessionContainer title="Criatividade e Expressão" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
       case "session-purpose":
-        // Placeholder for the new session component
         return <SessionContainer title="Propósito de Vida" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+      case "session-inner-healing":
+        return <SessionContainer title="Cura Interior" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+      case "session-self-love":
+        return <SessionContainer title="Amor Próprio" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+      case "session-inner-peace":
+        return <SessionContainer title="Paz Interior" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+      case "session-manifestation":
+        return <SessionContainer title="Manifestação" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+      case "session-forgiveness":
+        return <SessionContainer title="Perdão" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+      case "session-emotional-freedom":
+        return <SessionContainer title="Liberdade Emocional" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
       default:
         return <WelcomeScreen onStart={handleStart} />;
     }
