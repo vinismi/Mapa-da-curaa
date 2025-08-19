@@ -200,16 +200,17 @@ export default function Home() {
   };
   
   const isMapStep = step === 'map';
-  const isSessionStep = !isMapStep;
+  const isSessionStep = !isMapStep && step !== "welcome";
 
   return (
     <main className={cn(
-      "relative min-h-screen w-full bg-background text-foreground overflow-hidden",
+      "w-full bg-background text-foreground overflow-hidden",
       !isMapStep && "map-background"
     )}>
       <div className={cn(
         "relative z-10 w-full h-full", 
-        isSessionStep && "flex flex-col items-center justify-center min-h-screen p-4"
+        isSessionStep ? "flex flex-col items-center justify-center min-h-screen p-4" : "",
+        step === 'welcome' && "min-h-screen flex flex-col items-center justify-center"
       )}>
         {renderStep()}
       </div>
