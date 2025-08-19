@@ -38,6 +38,7 @@ export const paths = [
   { name: "Conexão com a Natureza", icon: NatureIcon, description: "Reconecte-se com a cura e sabedoria da Terra.", top: "90%", left: "20%" }
 ];
 
+
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
   const [scale, setScale] = useState(1);
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -60,8 +61,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   const mapHeight = (baseWidth / (16/9)) * scale;
 
   return (
-    <div className="w-full h-screen flex flex-col relative bg-transparent">
-      <div className="pt-8 pb-4 px-4 text-center z-20">
+    <div className="w-full min-h-screen flex flex-col relative bg-transparent">
+      <div className="py-8 px-4 text-center z-20">
         <h1 className="font-headline text-white/90 text-3xl md:text-6xl mb-2 animate-glow drop-shadow-2xl">
           O Mapa da Cura
         </h1>
@@ -70,7 +71,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         </p>
       </div>
 
-      <div ref={mapContainerRef} className="flex-grow w-full h-full overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center">
+      <div ref={mapContainerRef} className="flex-grow w-full h-[85vh] overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center">
         <div
           className="relative transition-all duration-300 ease-in-out"
           style={{
