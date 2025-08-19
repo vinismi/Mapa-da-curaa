@@ -1,7 +1,7 @@
 "use client";
 
 import type { Path } from "@/app/page";
-import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, Bird, PersonStanding, HeartCrack, ZoomIn, ZoomOut, Minus, Plus } from "lucide-react";
+import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, Bird, PersonStanding, HeartCrack, Minus, Plus } from "lucide-react";
 import SelfLoveIcon from "../icons/self-love-icon";
 import GratitudeIcon from "../icons/gratitude-icon";
 import IntuitionIcon from "../icons/intuition-icon";
@@ -9,7 +9,7 @@ import ReleaseIcon from "../icons/release-icon";
 import NatureIcon from "../icons/nature-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { Button } from "../ui/button";
 
 interface SpiritualMapProps {
@@ -19,20 +19,20 @@ interface SpiritualMapProps {
 }
 
 export const paths = [
-  { name: "Saúde Espiritual", icon: HeartHandshake, description: "Meditações e práticas de cura energética.", top: "35%", left: "50%" },
+  { name: "Saúde Espiritual", icon: HeartHandshake, description: "Meditações e práticas de cura energética.", top: "35%", left: "48%" },
   { name: "Prosperidade", icon: Coins, description: "Exercícios para desbloqueio de abundância.", top: "78%", left: "83%" },
   { name: "Relacionais", icon: Heart, description: "Técnicas para cura emocional e relacionamentos.", top: "50%", left: "30%" },
   { name: "Sabedoria Ancestral", icon: ScrollText, description: "Rituais e ensinamentos antigos.", top: "85%", left: "60%" },
-  { name: 'Criatividade e Expressão', icon: Paintbrush, description: 'Desperte seu potencial criativo e expressivo.', top: "20%", left: "30%" },
+  { name: 'Criatividade e Expressão', icon: Paintbrush, description: 'Desperte seu potencial criativo e expressivo.', top: "18%", left: "33%" },
   { name: 'Propósito de Vida', icon: LocateFixed, description: 'Encontre clareza e direção em sua jornada.', top: "65%", left: "22%" },
   { name: "Cura Interior", icon: HeartHandshake, description: "Cure feridas passadas e encontre a paz.", top: "50%", left: "70%" },
-  { name: "Amor Próprio", icon: SelfLoveIcon, description: "A chave para a felicidade e autoaceitação.", top: "30%", left: "80%" },
+  { name: "Amor Próprio", icon: SelfLoveIcon, description: "A chave para a felicidade e autoaceitação.", top: "28%", left: "80%" },
   { name: "Paz Interior", icon: Wind, description: "Acalme a mente e encontre a serenidade.", top: "15%", left: "65%" },
   { name: "Manifestação", icon: Sparkles, description: "Aprenda a criar a realidade que deseja.", top: "8%", left: "50%" },
-  { name: "Perdão", icon: HeartCrack, description: "Libere o peso do passado e siga em frente.", top: "20%", left: "20%" },
-  { name: "Liberdade Emocional", icon: Bird, description: "Quebre correntes e viva com mais leveza.", top: "35%", left: "8%" },
+  { name: "Perdão", icon: HeartCrack, description: "Libere o peso do passado e siga em frente.", top: "20%", left: "15%" },
+  { name: "Liberdade Emocional", icon: Bird, description: "Quebre correntes e viva com mais leveza.", top: "45%", left: "10%" },
   { name: "Gratidão", icon: GratitudeIcon, description: "Cultive a alegria e transforme sua perspectiva.", top: "88%", left: "40%" },
-  { name: "Intuição", icon: IntuitionIcon, description: "Aprenda a ouvir sua sabedoria interior.", top: "32%", left: "38%" },
+  { name: "Intuição", icon: IntuitionIcon, description: "Aprenda a ouvir sua sabedoria interior.", top: "32%", left: "60%" },
   { name: "Corpo Sagrado", icon: PersonStanding, description: "Honre seu corpo como um templo.", top: "58%", left: "45%" },
   { name: "Desapego", icon: ReleaseIcon, description: "Solte o que não serve mais e abra espaço para o novo.", top: "70%", left: "8%" },
   { name: "Conexão com a Natureza", icon: NatureIcon, description: "Reconecte-se com a cura e sabedoria da Terra.", top: "90%", left: "20%" }
