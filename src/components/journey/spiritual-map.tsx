@@ -30,13 +30,12 @@ export const paths = [
   { name: "Manifestação", icon: Sparkles, description: "Aprenda a criar a realidade que deseja.", top: "8%", left: "50%" },
   { name: "Perdão", icon: HeartCrack, description: "Libere o peso do passado e siga em frente.", top: "20%", left: "20%" },
   { name: "Liberdade Emocional", icon: Bird, description: "Quebre correntes e viva com mais leveza.", top: "35%", left: "8%" },
-  { name: "Gratidão", icon: GratitudeIcon, description: "Cultive a alegria e transforme sua perspectiva.", top: "93%", left: "40%" },
+  { name: "Gratidão", icon: GratitudeIcon, description: "Cultive a alegria e transforme sua perspectiva.", top: "90%", left: "40%" },
   { name: "Intuição", icon: IntuitionIcon, description: "Aprenda a ouvir sua sabedoria interior.", top: "32%", left: "38%" },
   { name: "Corpo Sagrado", icon: PersonStanding, description: "Honre seu corpo como um templo.", top: "58%", left: "45%" },
   { name: "Desapego", icon: ReleaseIcon, description: "Solte o que não serve mais e abra espaço para o novo.", top: "70%", left: "8%" },
-  { name: "Conexão com a Natureza", icon: NatureIcon, description: "Reconecte-se com a cura e sabedoria da Terra.", top: "95%", left: "20%" }
+  { name: "Conexão com a Natureza", icon: NatureIcon, description: "Reconecte-se com a cura e sabedoria da Terra.", top: "92%", left: "20%" }
 ];
-
 
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
   
@@ -74,7 +73,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
             <TooltipProvider delayDuration={100}>
                 <div className="relative w-full h-full">
                     {paths.map((path) => (
-                    <div key={path.name} className="absolute group" style={{ top: path.top, left: path.left, transform: 'translate(-50%, -50%)' }}>
+                    <div key={path.name} className="absolute group group-hover:z-50" style={{ top: path.top, left: path.left, transform: 'translate(-50%, -50%)' }}>
                         <Tooltip>
                         <TooltipTrigger asChild>
                             <button 
@@ -94,7 +93,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                             <span className="font-headline text-white text-base md:text-lg drop-shadow-lg">{path.name}</span>
                             </button>
                         </TooltipTrigger>
-                        <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 text-lg">
+                        <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 text-lg z-50">
                             <p className="font-headline">{path.name}</p>
                             <p className="text-sm text-muted-foreground">{path.description}</p>
                         </TooltipContent>
