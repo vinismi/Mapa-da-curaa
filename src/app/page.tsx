@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import WelcomeScreen from "@/components/journey/welcome-screen";
-import SpiritualMap from "@/components/journey/spiritual-map";
+import SpiritualMap, { paths } from "@/components/journey/spiritual-map";
 import SessionContainer from "@/components/journey/session-container";
 import ProsperitySession from "@/components/journey/sessions/prosperity-session";
 import HealthSession from "@/components/journey/sessions/health-session";
@@ -45,7 +45,7 @@ export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
   const [userName, setUserName] = useState("");
   const [path, setPath] = useState<Path | null>(null);
-  const [unlockedBonuses, setUnlockedBonuses] = useState<string[]>([]);
+  const [completedPaths, setCompletedPaths] = useState<string[]>([]);
 
   const handleStart = (name: string) => {
     setUserName(name);
@@ -95,13 +95,14 @@ export default function Home() {
   }
 
   const handleSessionComplete = () => {
-    const isFirstCompletion = unlockedBonuses.length === 0;
-
-    if (path && !unlockedBonuses.includes(path)) {
-      setUnlockedBonuses(prev => [...prev, path]);
+    let updatedCompletedPaths = completedPaths;
+    if (path && !completedPaths.includes(path)) {
+      updatedCompletedPaths = [...completedPaths, path];
+      setCompletedPaths(updatedCompletedPaths);
     }
     
-    if (isFirstCompletion) {
+    // Check if all paths have been completed
+    if (updatedCompletedPaths.length === paths.length) {
       setStep("bonus");
     } else {
       setStep("map");
@@ -117,7 +118,7 @@ export default function Home() {
       case "welcome":
         return <WelcomeScreen onStart={handleStart} />;
       case "map":
-        return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} unlockedBonuses={unlockedBonuses} />;
+        return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} completedPaths={completedPaths} />;
       case "bonus":
         return <BonusScreen onContinue={handleBonusComplete} />;
       case "session-health":

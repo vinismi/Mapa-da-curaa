@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Leaf, Sparkles, HeartPulse } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { ArrowRight, Leaf, Sparkles, HeartPulse, CheckCircle } from "lucide-react";
 
-type Step = "intro" | "meditation" | "quiz" | "results";
+type Step = "intro" | "meditation" | "quiz" | "results" | "final";
 type Answers = {
   q1: string;
   q2: string;
@@ -151,7 +151,31 @@ export default function HealthSession() {
                         <p className="whitespace-pre-line">{result.advice}</p>
                     </CardContent>
                 </Card>
-                <p className="text-muted-foreground">Lembre-se, a saúde espiritual é uma prática diária. Volte a este caminho sempre que precisar de um realinhamento.</p>
+                 <Button onClick={() => setStep("final")} className="w-full">
+                    Concluir esta jornada <ArrowRight className="ml-2" />
+                </Button>
+            </div>
+        )
+      case "final":
+        return (
+            <div className="space-y-6 text-center animate-fade-in-up">
+                <div className="flex justify-center">
+                    <CheckCircle className="w-16 h-16 text-green-500" />
+                </div>
+                <h3 className="font-headline text-2xl text-primary">Caminho da Saúde Espiritual Concluído!</h3>
+                <p>Você deu um passo importante para fortalecer sua energia vital.</p>
+                <Card className="text-left bg-primary/5">
+                    <CardHeader>
+                        <CardTitle>Próximos Passos</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>Para aprofundar ainda mais, preparei um material exclusivo para você. Clique no botão abaixo para acessar.</p>
+                    </CardContent>
+                    <CardFooter>
+                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
+                    </CardFooter>
+                </Card>
+                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura para desbloquear todo o seu potencial.</p>
             </div>
         )
 

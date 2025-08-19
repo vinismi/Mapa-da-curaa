@@ -10,10 +10,10 @@ import BonusInventory from "./bonus-inventory";
 interface SpiritualMapProps {
   userName: string;
   onSelectPath: (path: Path) => void;
-  unlockedBonuses: string[];
+  completedPaths: string[];
 }
 
-const paths = [
+export const paths = [
   { 
     name: "Saúde Espiritual", 
     icon: LotusIcon,
@@ -88,7 +88,7 @@ const paths = [
   }
 ];
 
-export default function SpiritualMap({ userName, onSelectPath, unlockedBonuses }: SpiritualMapProps) {
+export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
   return (
     <div className="container mx-auto text-center animate-fade-in-up flex flex-col items-center justify-center min-h-screen">
       <div className="w-full max-w-5xl p-4 md:p-8">
@@ -103,7 +103,7 @@ export default function SpiritualMap({ userName, onSelectPath, unlockedBonuses }
           <div className="relative w-full h-[70vh] max-w-5xl mx-auto map-background rounded-2xl shadow-2xl shadow-primary/10 border-8 border-amber-800/30 overflow-hidden">
              {/* Bonus Inventory */}
             <div className="absolute top-4 right-4 z-10">
-              <BonusInventory unlockedCount={unlockedBonuses.length} />
+              <BonusInventory unlockedCount={completedPaths.length} />
             </div>
             
             {/* Elementos decorativos do mapa */}
@@ -133,7 +133,7 @@ export default function SpiritualMap({ userName, onSelectPath, unlockedBonuses }
                       "absolute -translate-x-1/2 -translate-y-1/2 p-3 bg-background/50 dark:bg-card/70 rounded-full shadow-lg border-2 border-primary/20",
                       "transition-all duration-300 ease-in-out transform hover:scale-125 hover:shadow-2xl hover:shadow-primary/40 hover:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/50 animate-pulse-slow",
                       path.position,
-                      unlockedBonuses.includes(path.name) && "border-amber-400 border-4"
+                      completedPaths.includes(path.name) && "border-amber-400 border-4"
                     )}
                   >
                     <path.icon className="w-10 h-10 md:w-12 md:h-12 text-primary" />
