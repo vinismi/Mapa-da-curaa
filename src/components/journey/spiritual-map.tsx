@@ -5,6 +5,7 @@ import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind
 import LotusIcon from "../icons/lotus-icon";
 import SelfLoveIcon from "../icons/self-love-icon";
 import GratitudeIcon from "../icons/gratitude-icon";
+import IntuitionIcon from "../icons/intuition-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import BonusInventory from "./bonus-inventory";
@@ -93,6 +94,12 @@ export const paths = [
     icon: GratitudeIcon,
     description: "Cultive a alegria e transforme sua perspectiva.",
     position: "top-[90%] left-[40%]"
+  },
+  {
+    name: "Intuição",
+    icon: IntuitionIcon,
+    description: "Aprenda a ouvir sua sabedoria interior.",
+    position: "top-[15%] left-[50%]"
   }
 ];
 
