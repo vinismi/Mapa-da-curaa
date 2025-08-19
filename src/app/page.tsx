@@ -45,6 +45,7 @@ export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
   const [userName, setUserName] = useState("");
   const [path, setPath] = useState<Path | null>(null);
+  const [unlockedBonuses, setUnlockedBonuses] = useState<string[]>([]);
 
   const handleStart = (name: string) => {
     setUserName(name);
@@ -94,6 +95,10 @@ export default function Home() {
   }
 
   const handleSessionComplete = () => {
+    // Add logic to unlock specific bonuses based on the completed path if needed
+    if (path && !unlockedBonuses.includes(path)) {
+      setUnlockedBonuses(prev => [...prev, path]);
+    }
     setStep("bonus");
   };
   
@@ -106,7 +111,7 @@ export default function Home() {
       case "welcome":
         return <WelcomeScreen onStart={handleStart} />;
       case "map":
-        return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} />;
+        return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} unlockedBonuses={unlockedBonuses} />;
       case "bonus":
         return <BonusScreen onContinue={handleBonusComplete} />;
       case "session-health":

@@ -5,10 +5,12 @@ import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, KeyR
 import LotusIcon from "../icons/lotus-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import BonusInventory from "./bonus-inventory";
 
 interface SpiritualMapProps {
   userName: string;
   onSelectPath: (path: Path) => void;
+  unlockedBonuses: string[];
 }
 
 const paths = [
@@ -86,7 +88,7 @@ const paths = [
   }
 ];
 
-export default function SpiritualMap({ userName, onSelectPath }: SpiritualMapProps) {
+export default function SpiritualMap({ userName, onSelectPath, unlockedBonuses }: SpiritualMapProps) {
   return (
     <div className="container mx-auto text-center animate-fade-in-up flex flex-col items-center justify-center min-h-screen">
       <div className="w-full max-w-5xl p-4 md:p-8">
@@ -99,6 +101,11 @@ export default function SpiritualMap({ userName, onSelectPath }: SpiritualMapPro
         
         <TooltipProvider delayDuration={100}>
           <div className="relative w-full h-[70vh] max-w-5xl mx-auto map-background rounded-2xl shadow-2xl shadow-primary/10 border-8 border-amber-800/30 overflow-hidden">
+             {/* Bonus Inventory */}
+            <div className="absolute top-4 right-4 z-10">
+              <BonusInventory unlockedCount={unlockedBonuses.length} />
+            </div>
+            
             {/* Elementos decorativos do mapa */}
             <div className="absolute top-8 left-8 text-amber-800/50 dark:text-amber-200/30">
               <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L9 9l-7 2 7 2 2 7 2-7 7-2-7-2zM19 12l-2 2 2 2-2 2"/></svg>
@@ -125,7 +132,8 @@ export default function SpiritualMap({ userName, onSelectPath }: SpiritualMapPro
                     className={cn(
                       "absolute -translate-x-1/2 -translate-y-1/2 p-3 bg-background/50 dark:bg-card/70 rounded-full shadow-lg border-2 border-primary/20",
                       "transition-all duration-300 ease-in-out transform hover:scale-125 hover:shadow-2xl hover:shadow-primary/40 hover:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/50 animate-pulse-slow",
-                      path.position
+                      path.position,
+                      unlockedBonuses.includes(path.name) && "border-amber-400 border-4"
                     )}
                   >
                     <path.icon className="w-10 h-10 md:w-12 md:h-12 text-primary" />

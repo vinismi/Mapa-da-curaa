@@ -15,19 +15,19 @@ const bonuses = [
         icon: Waves,
         title: "Áudio de Meditação Guiada",
         description: "Uma meditação poderosa para alinhamento energético e clareza mental. Ouça para equilibrar seus chakras e elevar sua vibração.",
-        content: "O áudio estará disponível em breve. Por enquanto, respire fundo três vezes, focando na sua energia."
+        content: "O áudio para esta meditação ainda está sendo canalizado. Por enquanto, encontre um lugar tranquilo, feche os olhos e respire profundamente por três minutos. Concentre-se no ar que entra e sai, limpando sua mente e seu corpo. Visualize uma luz branca preenchendo você a cada inspiração e liberando toda a tensão a cada expiração."
     },
     {
         icon: ShieldCheck,
         title: "Ritual de Proteção Ancestral",
         description: "Aprenda a proteger sua energia contra influências negativas com a sabedoria dos seus antepassados.",
-        content: "Para iniciar seu ritual, acenda uma vela branca em um local seguro e visualize uma luz dourada envolvendo todo o seu corpo, criando um escudo impenetrável."
+        content: "Para iniciar seu ritual de proteção, encontre um local calmo. Acenda uma vela branca (ou visualize uma chama brilhante). Feche os olhos e imagine raízes crescendo de seus pés para o centro da Terra, ancorando você. Em seguida, visualize uma esfera de luz dourada ao seu redor, como um escudo impenetrável. Afirme em voz alta: 'Estou protegido e seguro. Somente o amor e a luz podem entrar neste espaço.'."
     },
     {
         icon: BookUp,
         title: "O Livro dos Salmos Ocultos",
         description: "Receba acesso a orações e salmos raros, canalizados para manifestar prosperidade e abrir caminhos.",
-        content: "Salmo 23 (versão para prosperidade): 'Luz é meu pastor, e a abundância não me faltará. Em campos de oportunidades me faz repousar, guia-me às águas tranquilas da riqueza. Restaura minha fé na prosperidade, guia-me pelas veredas da fortuna, por amor do seu nome.'"
+        content: "Salmo 23 (Versão para Prosperidade): 'A Luz é minha pastora, e a abundância me encontrará. Em campos de oportunidade me faz repousar, guia-me às águas tranquilas da riqueza. Restaura minha fé na prosperidade, guia-me pelas veredas da fortuna, por amor do Teu nome. Minha taça transborda de bênçãos e a prosperidade me seguirá todos os dias da minha vida.'"
     }
 ]
 
