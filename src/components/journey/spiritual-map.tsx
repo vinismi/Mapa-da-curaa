@@ -40,6 +40,16 @@ export const paths = [
 
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
   
+  const getTooltipSide = (top: string, left: string): "top" | "bottom" | "left" | "right" => {
+    const topPercent = parseInt(top);
+    const leftPercent = parseInt(left);
+
+    if (leftPercent < 33) return "right";
+    if (leftPercent > 66) return "left";
+    if (topPercent > 50) return "top";
+    return "bottom";
+  };
+
   return (
     <div className="w-full h-screen flex flex-col items-center justify-center p-4">
         <div className="w-full max-w-5xl text-center z-20 mb-4">
@@ -84,7 +94,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                             <span className="font-headline text-white text-base md:text-lg drop-shadow-lg">{path.name}</span>
                             </button>
                         </TooltipTrigger>
-                        <TooltipContent side={parseInt(path.top) > 50 ? 'top' : 'bottom'} className="border-2 border-primary/30 bg-background/90 text-lg">
+                        <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 text-lg">
                             <p className="font-headline">{path.name}</p>
                             <p className="text-sm text-muted-foreground">{path.description}</p>
                         </TooltipContent>
