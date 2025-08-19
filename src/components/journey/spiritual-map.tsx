@@ -57,12 +57,10 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   };
   
   const baseWidth = 1280;
-  const mapWidth = baseWidth * scale;
-  const mapHeight = (baseWidth / (16/9)) * scale;
 
   return (
-    <>
-      <div className="py-8 px-4 text-center">
+    <div className="w-full h-screen relative">
+      <div className="absolute top-0 left-0 right-0 z-20 p-4 text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm">
         <h1 className="font-headline text-white/90 text-3xl md:text-6xl mb-2 animate-glow drop-shadow-2xl">
           O Mapa da Cura
         </h1>
@@ -71,9 +69,9 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         </p>
       </div>
 
-      <div ref={mapContainerRef} className="w-full h-screen overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center">
+      <div ref={mapContainerRef} className="w-full h-full overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center">
         <div
-          className="relative transition-all duration-300 ease-in-out origin-center"
+          className="relative transition-all duration-300 ease-in-out"
           style={{
             width: `${baseWidth}px`,
             height: `${baseWidth / (16/9)}px`,
@@ -123,7 +121,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
             </div>
           </TooltipProvider>
         </div>
-         <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
+      </div>
+      <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
             <Button onClick={handleZoomIn} size="icon" variant="outline" className="rounded-full bg-background/50">
                 <Plus className="w-6 h-6" />
             </Button>
@@ -131,7 +130,6 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                 <Minus className="w-6 h-6" />
             </Button>
         </div>
-      </div>
-    </>
+    </div>
   );
 }
