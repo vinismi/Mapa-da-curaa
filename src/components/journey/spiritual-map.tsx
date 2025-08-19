@@ -1,7 +1,7 @@
 "use client";
 
 import type { Path } from "@/app/page";
-import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, HandHelping, Bird } from "lucide-react";
+import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, HandHelping, Bird, PersonStanding } from "lucide-react";
 import LotusIcon from "../icons/lotus-icon";
 import SelfLoveIcon from "../icons/self-love-icon";
 import GratitudeIcon from "../icons/gratitude-icon";
@@ -100,6 +100,12 @@ export const paths = [
     icon: IntuitionIcon,
     description: "Aprenda a ouvir sua sabedoria interior.",
     position: "top-[15%] left-[50%]"
+  },
+  {
+    name: "Corpo Sagrado",
+    icon: PersonStanding,
+    description: "Honre seu corpo como um templo.",
+    position: "top-[60%] left-[40%]"
   }
 ];
 

@@ -19,6 +19,7 @@ import EmotionalFreedomSession from "@/components/journey/sessions/emotional-fre
 import SelfLoveSession from "@/components/journey/sessions/self-love-session";
 import GratitudeSession from "@/components/journey/sessions/gratitude-session";
 import IntuitionSession from "@/components/journey/sessions/intuition-session";
+import SacredBodySession from "@/components/journey/sessions/sacred-body-session";
 
 export type JourneyStep =
   | "welcome"
@@ -37,7 +38,8 @@ export type JourneyStep =
   | "session-forgiveness"
   | "session-emotional-freedom"
   | "session-gratitude"
-  | "session-intuition";
+  | "session-intuition"
+  | "session-sacred-body";
 
 export type Path = 
   | "Saúde Espiritual" 
@@ -53,7 +55,8 @@ export type Path =
   | "Perdão"
   | "Liberdade Emocional"
   | "Gratidão"
-  | "Intuição";
+  | "Intuição"
+  | "Corpo Sagrado";
 
 export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
@@ -110,6 +113,9 @@ export default function Home() {
         break;
       case "Intuição":
         setStep("session-intuition");
+        break;
+      case "Corpo Sagrado":
+        setStep("session-sacred-body");
         break;
     }
   }
@@ -169,6 +175,8 @@ export default function Home() {
         return <SessionContainer title="Gratidão" onComplete={handleSessionComplete}><GratitudeSession /></SessionContainer>;
       case "session-intuition":
         return <SessionContainer title="Intuição" onComplete={handleSessionComplete}><IntuitionSession /></SessionContainer>;
+      case "session-sacred-body":
+        return <SessionContainer title="Corpo Sagrado" onComplete={handleSessionComplete}><SacredBodySession /></SessionContainer>;
       default:
         return <WelcomeScreen onStart={handleStart} />;
     }
