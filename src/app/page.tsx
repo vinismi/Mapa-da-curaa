@@ -9,6 +9,7 @@ import HealthSession from "@/components/journey/sessions/health-session";
 import RelationshipsSession from "@/components/journey/sessions/relationships-session";
 import WisdomSession from "@/components/journey/sessions/wisdom-session";
 import BonusScreen from "@/components/journey/bonus-screen";
+import InnerPeaceSession from "@/components/journey/sessions/inner-peace-session";
 
 export type JourneyStep =
   | "welcome"
@@ -138,7 +139,7 @@ export default function Home() {
       case "session-self-love":
         return <SessionContainer title="Amor Próprio" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
       case "session-inner-peace":
-        return <SessionContainer title="Paz Interior" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+        return <SessionContainer title="Paz Interior" onComplete={handleSessionComplete}><InnerPeaceSession /></SessionContainer>;
       case "session-manifestation":
         return <SessionContainer title="Manifestação" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
       case "session-forgiveness":
