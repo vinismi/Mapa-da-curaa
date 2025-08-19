@@ -8,10 +8,12 @@ import ProsperitySession from "@/components/journey/sessions/prosperity-session"
 import HealthSession from "@/components/journey/sessions/health-session";
 import RelationshipsSession from "@/components/journey/sessions/relationships-session";
 import WisdomSession from "@/components/journey/sessions/wisdom-session";
+import BonusScreen from "@/components/journey/bonus-screen";
 
 export type JourneyStep =
   | "welcome"
   | "map"
+  | "bonus"
   | "session-health"
   | "session-prosperity"
   | "session-relationships"
@@ -31,15 +33,15 @@ export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
   const [userName, setUserName] = useState("");
   const [path, setPath] = useState<Path | null>(null);
+  const [bonusPresented, setBonusPresented] = useState(false);
 
   const handleStart = (name: string) => {
     setUserName(name);
     setStep("map");
   };
 
-  const handleSelectPath = (selectedPath: Path) => {
-    setPath(selectedPath);
-    switch (selectedPath) {
+  const startSession = (selectedPath: Path) => {
+     switch (selectedPath) {
       case "Saúde Espiritual":
         setStep("session-health");
         break;
@@ -59,8 +61,26 @@ export default function Home() {
         setStep("session-purpose");
         break;
     }
+  }
+
+  const handleSelectPath = (selectedPath: Path) => {
+    setPath(selectedPath);
+    if (!bonusPresented) {
+      setStep("bonus");
+    } else {
+      startSession(selectedPath);
+    }
   };
   
+  const handleBonusComplete = () => {
+    setBonusPresented(true);
+    if(path) {
+      startSession(path);
+    } else {
+      setStep("map"); // Fallback to map if path is somehow null
+    }
+  }
+
   const handleSessionComplete = () => {
     // Return to the map to choose a new path
     setStep("map");
@@ -72,6 +92,8 @@ export default function Home() {
         return <WelcomeScreen onStart={handleStart} />;
       case "map":
         return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} />;
+      case "bonus":
+        return <BonusScreen onContinue={handleBonusComplete} />;
       case "session-health":
         return <SessionContainer title="Saúde Espiritual" onComplete={handleSessionComplete}><HealthSession /></SessionContainer>;
       case "session-prosperity":
