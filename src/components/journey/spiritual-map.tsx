@@ -54,6 +54,10 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     if (topPercent > 80) return "top";
     return "bottom";
   };
+  
+  const baseWidth = 1280; // The intrinsic width of the map for scaling
+  const mapWidth = baseWidth * scale;
+  const mapHeight = (baseWidth / (16/9)) * scale;
 
   return (
     <div className="w-full h-screen flex flex-col relative bg-transparent">
@@ -66,16 +70,16 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         </p>
       </div>
 
-      <div ref={mapContainerRef} className="flex-grow w-full h-full overflow-auto cursor-grab active:cursor-grabbing">
+      <div ref={mapContainerRef} className="flex-grow w-full h-full overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center">
         <div
-          className="relative transition-transform duration-300 ease-in-out mx-auto"
+          className="relative transition-all duration-300 ease-in-out"
           style={{
-            width: '100%',
-            height: '100%',
-            maxWidth: '1280px',
-            aspectRatio: '16/9',
-            transform: `scale(${scale})`,
-            transformOrigin: 'center center'
+            width: `${mapWidth}px`,
+            height: `${mapHeight}px`,
+            minWidth: '100%',
+            minHeight: '100%',
+            maxWidth: `${baseWidth * 2}px`, // Max zoom width
+            maxHeight: `${(baseWidth/(16/9)) * 2}px`, // Max zoom height
           }}
         >
           <div
