@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, ScrollText, Sparkles, Sprout } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { ArrowRight, ScrollText, Sparkles, Sprout, CheckCircle } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 
 
-type Step = "intro" | "ritual" | "quiz" | "results";
+type Step = "intro" | "ritual" | "quiz" | "results" | "final";
 type Answers = {
   q1: string;
 };
@@ -120,7 +120,31 @@ export default function WisdomSession() {
                         <p className="whitespace-pre-line">{result.advice}</p>
                     </CardContent>
                 </Card>
-                <p className="text-muted-foreground">Suas raízes são sua força. Nutra-as, e você crescerá mais alto do que imagina.</p>
+                <Button onClick={() => setStep("final")} className="w-full">
+                    Entendido, concluir <ArrowRight className="ml-2" />
+                </Button>
+            </div>
+        )
+    case "final":
+        return (
+            <div className="space-y-6 text-center animate-fade-in-up">
+                <div className="flex justify-center">
+                    <CheckCircle className="w-16 h-16 text-green-500" />
+                </div>
+                <h3 className="font-headline text-2xl text-primary">Caminho da Sabedoria Ancestral Concluído!</h3>
+                <p>Você fortaleceu suas raízes e honrou sua história.</p>
+                <Card className="text-left bg-primary/5">
+                    <CardHeader>
+                        <CardTitle>Próximos Passos</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>Para aprofundar ainda mais, preparei um material sobre como construir uma pequena homenagem aos seus ancestrais. Clique no botão abaixo para acessar.</p>
+                    </CardContent>
+                    <CardFooter>
+                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
+                    </CardFooter>
+                </Card>
+                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura. Suas raízes são sua força.</p>
             </div>
         )
       default:
