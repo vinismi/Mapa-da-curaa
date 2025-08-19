@@ -22,6 +22,7 @@ import IntuitionSession from "@/components/journey/sessions/intuition-session";
 import SacredBodySession from "@/components/journey/sessions/sacred-body-session";
 import ReleaseSession from "@/components/journey/sessions/release-session";
 import NatureConnectionSession from "@/components/journey/sessions/nature-connection-session";
+import { cn } from "@/lib/utils";
 
 export type JourneyStep =
   | "welcome"
@@ -197,18 +198,12 @@ export default function Home() {
         return <WelcomeScreen onStart={handleStart} />;
     }
   };
-
-  const isMapStep = step === 'map';
+  
+  const isSessionStep = step.startsWith('session') || step === 'bonus' || step === 'welcome';
 
   return (
-    <main className="relative min-h-screen w-full bg-background text-foreground overflow-x-hidden">
-      {!isMapStep && (
-        <>
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-background via-purple-100 to-rose-100 dark:from-slate-950 dark:via-purple-950/30 dark:to-rose-950/20" />
-          <div className="absolute top-0 left-0 w-full h-full z-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(153,102,204,0.3),rgba(255,255,255,0))]"></div>
-        </>
-      )}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-4">
+    <main className="relative min-h-screen w-full bg-background text-foreground overflow-hidden">
+      <div className={cn("relative z-10", isSessionStep && "flex flex-col items-center justify-center min-h-screen p-4")}>
         {renderStep()}
       </div>
     </main>
