@@ -7,6 +7,7 @@ import SelfLoveIcon from "../icons/self-love-icon";
 import GratitudeIcon from "../icons/gratitude-icon";
 import IntuitionIcon from "../icons/intuition-icon";
 import ReleaseIcon from "../icons/release-icon";
+import NatureIcon from "../icons/nature-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import BonusInventory from "./bonus-inventory";
@@ -113,6 +114,12 @@ export const paths = [
     icon: ReleaseIcon,
     description: "Solte o que não serve mais e abra espaço para o novo.",
     position: "top-[90%] left-[10%]"
+  },
+  {
+    name: "Conexão com a Natureza",
+    icon: NatureIcon,
+    description: "Reconecte-se com a cura e sabedoria da Terra.",
+    position: "top-[5%] left-[35%]"
   }
 ];
 

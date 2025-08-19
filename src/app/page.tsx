@@ -21,6 +21,7 @@ import GratitudeSession from "@/components/journey/sessions/gratitude-session";
 import IntuitionSession from "@/components/journey/sessions/intuition-session";
 import SacredBodySession from "@/components/journey/sessions/sacred-body-session";
 import ReleaseSession from "@/components/journey/sessions/release-session";
+import NatureConnectionSession from "@/components/journey/sessions/nature-connection-session";
 
 export type JourneyStep =
   | "welcome"
@@ -41,7 +42,8 @@ export type JourneyStep =
   | "session-gratitude"
   | "session-intuition"
   | "session-sacred-body"
-  | "session-release";
+  | "session-release"
+  | "session-nature-connection";
 
 export type Path = 
   | "Saúde Espiritual" 
@@ -59,7 +61,8 @@ export type Path =
   | "Gratidão"
   | "Intuição"
   | "Corpo Sagrado"
-  | "Desapego";
+  | "Desapego"
+  | "Conexão com a Natureza";
 
 export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
@@ -123,6 +126,9 @@ export default function Home() {
       case "Desapego":
         setStep("session-release");
         break;
+      case "Conexão com a Natureza":
+        setStep("session-nature-connection");
+        break;
     }
   }
 
@@ -185,6 +191,8 @@ export default function Home() {
         return <SessionContainer title="Corpo Sagrado" onComplete={handleSessionComplete}><SacredBodySession /></SessionContainer>;
       case "session-release":
         return <SessionContainer title="Desapego" onComplete={handleSessionComplete}><ReleaseSession /></SessionContainer>;
+      case "session-nature-connection":
+        return <SessionContainer title="Conexão com a Natureza" onComplete={handleSessionComplete}><NatureConnectionSession /></SessionContainer>;
       default:
         return <WelcomeScreen onStart={handleStart} />;
     }
