@@ -56,9 +56,9 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   };
 
   return (
-    <div className="w-full h-screen flex flex-col relative pt-16">
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 w-full max-w-5xl text-center z-20 px-4">
-        <h1 className="font-headline text-white/90 text-4xl md:text-6xl mb-2 animate-glow drop-shadow-2xl">
+    <div className="w-full h-screen flex flex-col relative bg-transparent">
+      <div className="pt-8 pb-4 px-4 text-center z-20">
+        <h1 className="font-headline text-white/90 text-3xl md:text-6xl mb-2 animate-glow drop-shadow-2xl">
           O Mapa da Cura
         </h1>
         <p className="text-base md:text-xl max-w-3xl mx-auto text-primary/80 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
@@ -83,7 +83,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
             style={{
               backgroundImage: "url('https://i.imgur.com/XPdvIuJ.jpeg')",
               backgroundSize: 'cover',
-              backgroundPosition: 'center'
+              backgroundPosition: 'top center'
             }}
           />
 
@@ -110,9 +110,9 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                         <span className="font-headline text-white text-sm md:text-lg drop-shadow-lg">{path.name}</span>
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 text-lg z-50">
+                    <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 z-50">
                       <p className="font-headline">{path.name}</p>
-                      <p className="text-sm text-muted-foreground">{path.description}</p>
+                      <p className="text-muted-foreground">{path.description}</p>
                     </TooltipContent>
                   </Tooltip>
                 </div>
