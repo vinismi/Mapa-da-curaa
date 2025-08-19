@@ -91,11 +91,11 @@ export default {
         },
          "pulse-slow": {
           "0%, 100%": {
-            transform: 'scale(1) translate(-50%, -50%)',
+            transform: 'scale(1)',
             opacity: '0.9',
           },
           "50%": {
-            transform: 'scale(1.05) translate(-50%, -50%)',
+            transform: 'scale(1.05)',
             opacity: '1',
           }
         }

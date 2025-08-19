@@ -1,8 +1,7 @@
 "use client";
 
 import type { Path } from "@/app/page";
-import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, HandHelping, Bird, PersonStanding } from "lucide-react";
-import LotusIcon from "../icons/lotus-icon";
+import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, HeartCrack, Bird, PersonStanding, HandHeart } from "lucide-react";
 import SelfLoveIcon from "../icons/self-love-icon";
 import GratitudeIcon from "../icons/gratitude-icon";
 import IntuitionIcon from "../icons/intuition-icon";
@@ -11,6 +10,7 @@ import NatureIcon from "../icons/nature-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import BonusInventory from "./bonus-inventory";
+import React from "react";
 
 interface SpiritualMapProps {
   userName: string;
@@ -21,109 +21,143 @@ interface SpiritualMapProps {
 export const paths = [
   { 
     name: "Saúde Espiritual", 
-    icon: LotusIcon,
+    icon: HandHeart,
     description: "Meditações e práticas de cura energética.",
-    position: "top-[15%] left-[20%]"
+    position: "left-[10%]"
   },
   { 
     name: "Prosperidade", 
     icon: Coins,
     description: "Exercícios para desbloqueio de abundância.",
-    position: "top-[25%] left-[80%]"
+    position: "left-[20%]"
   },
   { 
     name: "Relacionais", 
     icon: Heart,
     description: "Técnicas para cura emocional e relacionamentos.",
-    position: "top-[70%] left-[85%]"
+    position: "left-[30%]"
   },
   { 
     name: "Sabedoria Ancestral", 
     icon: ScrollText,
     description: "Rituais e ensinamentos antigos.",
-    position: "top-[85%] left-[60%]"
+    position: "left-[40%]"
   },
   {
     name: 'Criatividade e Expressão',
     icon: Paintbrush,
     description: 'Desperte seu potencial criativo e expressivo.',
-    position: "top-[80%] left-[25%]"
+    position: "left-[50%]"
   },
   {
     name: 'Propósito de Vida',
     icon: LocateFixed,
     description: 'Encontre clareza e direção em sua jornada.',
-    position: "top-[60%] left-[15%]"
+    position: "left-[60%]"
   },
   {
     name: "Cura Interior",
     icon: HeartHandshake,
     description: "Cure feridas passadas e encontre a paz.",
-    position: "top-[40%] left-[45%]"
+    position: "left-[70%]"
   },
   {
     name: "Amor Próprio",
     icon: SelfLoveIcon,
     description: "A chave para a felicidade e autoaceitação.",
-    position: "top-[10%] left-[65%]"
+    position: "left-[80%]"
   },
   {
     name: "Paz Interior",
     icon: Wind,
     description: "Acalme a mente e encontre a serenidade.",
-    position: "top-[30%] left-[30%]"
+    position: "left-[90%]"
   },
   {
     name: "Manifestação",
     icon: Sparkles,
     description: "Aprenda a criar a realidade que deseja.",
-    position: "top-[55%] left-[60%]"
+    position: "left-[100%]"
   },
   {
     name: "Perdão",
-    icon: HandHelping,
+    icon: HeartCrack,
     description: "Libere o peso do passado e siga em frente.",
-    position: "top-[75%] left-[45%]"
+    position: "left-[110%]"
   },
   {
     name: "Liberdade Emocional",
     icon: Bird,
     description: "Quebre correntes e viva com mais leveza.",
-    position: "top-[45%] left-[75%]"
+    position: "left-[120%]"
   },
   {
     name: "Gratidão",
     icon: GratitudeIcon,
     description: "Cultive a alegria e transforme sua perspectiva.",
-    position: "top-[90%] left-[40%]"
+    position: "left-[130%]"
   },
   {
     name: "Intuição",
     icon: IntuitionIcon,
     description: "Aprenda a ouvir sua sabedoria interior.",
-    position: "top-[15%] left-[50%]"
+    position: "left-[140%]"
   },
   {
     name: "Corpo Sagrado",
     icon: PersonStanding,
     description: "Honre seu corpo como um templo.",
-    position: "top-[60%] left-[40%]"
+    position: "left-[150%]"
   },
   {
     name: "Desapego",
     icon: ReleaseIcon,
     description: "Solte o que não serve mais e abra espaço para o novo.",
-    position: "top-[90%] left-[10%]"
+    position: "left-[160%]"
   },
   {
     name: "Conexão com a Natureza",
     icon: NatureIcon,
     description: "Reconecte-se com a cura e sabedoria da Terra.",
-    position: "top-[5%] left-[35%]"
+    position: "left-[170%]"
   }
 ];
 
+
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
+  const mapRef = React.useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = React.useState(false);
+  const [startX, setStartX] = React.useState(0);
+  const [scrollLeft, setScrollLeft] = React.useState(0);
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    if (!mapRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - mapRef.current.offsetLeft);
+    setScrollLeft(mapRef.current.scrollLeft);
+    mapRef.current.style.cursor = 'grabbing';
+  };
+
+  const onMouseLeave = () => {
+    if (!mapRef.current) return;
+    setIsDragging(false);
+    mapRef.current.style.cursor = 'grab';
+  };
+
+  const onMouseUp = () => {
+    if (!mapRef.current) return;
+    setIsDragging(false);
+    mapRef.current.style.cursor = 'grab';
+  };
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !mapRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - mapRef.current.offsetLeft;
+    const walk = (x - startX) * 2; // O fator de multiplicação aumenta a velocidade do arrasto
+    mapRef.current.scrollLeft = scrollLeft - walk;
+  };
+  
   return (
     <div className="container mx-auto text-center animate-fade-in-up flex flex-col items-center justify-center min-h-screen">
       <div className="w-full max-w-5xl p-4 md:p-8">
@@ -131,56 +165,59 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
           O Mapa da Cura, {userName}
         </h1>
         <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-muted-foreground">
-          Seu GPS para a alma. Cada ícone é um portal. Passe o mouse para sentir a energia e clique no caminho que sua intuição chamar. Tesouros estão escondidos, aguardando para serem descobertos.
+          Sua jornada cósmica começa. Arraste o universo para explorar cada portal. Clique no caminho que sua intuição chamar e descubra os tesouros que aguardam.
         </p>
         
         <TooltipProvider delayDuration={100}>
-          <div className="relative w-full h-[70vh] max-w-5xl mx-auto map-background rounded-2xl shadow-2xl shadow-primary/10 border-8 border-amber-800/30 overflow-hidden">
+          <div 
+            ref={mapRef}
+            className="relative w-full h-[60vh] max-w-5xl mx-auto rounded-2xl shadow-2xl shadow-primary/20 border-8 border-amber-800/30 overflow-x-auto overflow-y-hidden cursor-grab"
+            style={{
+              backgroundImage: "url('https://i.imgur.com/sgiUVGB.jpeg')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
+            onMouseDown={onMouseDown}
+            onMouseLeave={onMouseLeave}
+            onMouseUp={onMouseUp}
+            onMouseMove={onMouseMove}
+          >
              {/* Bonus Inventory */}
-            <div className="absolute top-4 right-4 z-10">
+            <div className="absolute top-4 right-4 z-20">
               <BonusInventory unlockedCount={completedPaths.length} />
             </div>
-            
-            {/* Elementos decorativos do mapa */}
-            <div className="absolute top-8 left-8 text-amber-800/50 dark:text-amber-200/30">
-              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L9 9l-7 2 7 2 2 7 2-7 7-2-7-2zM19 12l-2 2 2 2-2 2"/></svg>
-            </div>
-             <div className="absolute bottom-8 right-8 text-amber-800/50 dark:text-amber-200/30 -rotate-45">
-              <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22v-5"/>
-                <path d="M12 2l2.35 6.47L22 12l-7.65 3.53L12 22l-2.35-6.47L2 12l7.65-3.53Z"/>
-                <path d="M18 6l-3-3-3 3"/>
-                <path d="M6 18l3 3 3-3"/>
-              </svg>
-            </div>
-            <div className="absolute bottom-12 left-12 text-amber-800/40 dark:text-amber-200/20">
-              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.59a2 2 0 0 1-2.83-2.83l.79-.79"/></svg>
-            </div>
 
-
-            {/* Caminhos */}
-            {paths.map((path) => (
-              <Tooltip key={path.name}>
-                <TooltipTrigger asChild>
-                  <button 
-                    onClick={() => onSelectPath(path.name as Path)}
-                    className={cn(
-                      "absolute -translate-x-1/2 -translate-y-1/2 p-3 bg-background/50 dark:bg-card/70 rounded-full shadow-lg border-2 border-primary/20",
-                      "transition-all duration-300 ease-in-out transform hover:scale-125 hover:shadow-2xl hover:shadow-primary/40 hover:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/50 animate-pulse-slow",
-                      path.position,
-                      completedPaths.includes(path.name) && "border-amber-400 border-4"
-                    )}
-                  >
-                    <path.icon className="w-10 h-10 md:w-12 md:h-12 text-primary" />
-                    <span className="sr-only">{path.name}</span>
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent side="bottom" className="border-2 border-primary/30 bg-background/90 text-lg">
-                  <p className="font-headline">{path.name}</p>
-                  <p className="text-sm text-muted-foreground">{path.description}</p>
-                </TooltipContent>
-              </Tooltip>
-            ))}
+            <div className="relative w-[180%] h-full">
+              {/* Caminhos */}
+              {paths.map((path, index) => (
+                <div key={path.name} className={cn("absolute top-1/2 -translate-y-1/2", path.position, index % 2 !== 0 && "top-[65%]")}>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button 
+                        onClick={() => onSelectPath(path.name as Path)}
+                        className={cn(
+                          "flex flex-col items-center gap-2 group",
+                          "transition-all duration-300 ease-in-out transform hover:scale-110 focus:outline-none"
+                        )}
+                      >
+                         <div className={cn(
+                           "p-3 bg-background/30 dark:bg-card/50 rounded-full shadow-lg border-2 border-primary/20 backdrop-blur-sm",
+                           "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50 animate-pulse-slow",
+                           completedPaths.includes(path.name) && "border-amber-400 border-4"
+                         )}>
+                          <path.icon className="w-10 h-10 md:w-12 md:h-12 text-white group-hover:text-primary-foreground" />
+                         </div>
+                        <span className="font-headline text-white text-lg drop-shadow-lg">{path.name}</span>
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="border-2 border-primary/30 bg-background/90 text-lg">
+                      <p className="font-headline">{path.name}</p>
+                      <p className="text-sm text-muted-foreground">{path.description}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+              ))}
+            </div>
           </div>
         </TooltipProvider>
 
