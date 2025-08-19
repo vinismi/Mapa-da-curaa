@@ -95,11 +95,17 @@ export default function Home() {
   }
 
   const handleSessionComplete = () => {
-    // Add logic to unlock specific bonuses based on the completed path if needed
+    const isFirstCompletion = unlockedBonuses.length === 0;
+
     if (path && !unlockedBonuses.includes(path)) {
       setUnlockedBonuses(prev => [...prev, path]);
     }
-    setStep("bonus");
+    
+    if (isFirstCompletion) {
+      setStep("bonus");
+    } else {
+      setStep("map");
+    }
   };
   
   const handleBonusComplete = () => {
