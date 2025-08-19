@@ -16,96 +16,105 @@ const paths = [
     name: "Saúde Espiritual", 
     icon: LotusIcon,
     description: "Meditações e práticas de cura energética.",
-    position: "top-[15%] left-[50%]"
+    position: "top-[15%] left-[20%]"
   },
   { 
     name: "Prosperidade", 
     icon: Coins,
     description: "Exercícios para desbloqueio de abundância.",
-    position: "top-[28%] left-[75%]"
+    position: "top-[25%] left-[80%]"
   },
   { 
     name: "Relacionais", 
     icon: Heart,
     description: "Técnicas para cura emocional e relacionamentos.",
-    position: "top-[50%] left-[85%]"
+    position: "top-[70%] left-[85%]"
   },
   { 
     name: "Sabedoria Ancestral", 
     icon: ScrollText,
     description: "Rituais e ensinamentos antigos.",
-    position: "top-[72%] left-[75%]"
+    position: "top-[85%] left-[60%]"
   },
   {
     name: 'Criatividade e Expressão',
     icon: Paintbrush,
     description: 'Desperte seu potencial criativo e expressivo.',
-    position: "top-[85%] left-[50%]"
+    position: "top-[80%] left-[25%]"
   },
   {
     name: 'Propósito de Vida',
     icon: LocateFixed,
     description: 'Encontre clareza e direção em sua jornada.',
-    position: "top-[72%] left-[25%]"
+    position: "top-[60%] left-[15%]"
   },
   {
     name: "Cura Interior",
     icon: HeartHandshake,
     description: "Cure feridas passadas e encontre a paz.",
-    position: "top-[50%] left-[15%]"
+    position: "top-[40%] left-[45%]"
   },
   {
     name: "Amor Próprio",
     icon: KeyRound,
     description: "A chave para a felicidade e autoaceitação.",
-    position: "top-[28%] left-[25%]"
+    position: "top-[10%] left-[65%]"
   },
   {
     name: "Paz Interior",
     icon: Wind,
     description: "Acalme a mente e encontre a serenidade.",
-    position: "top-[35%] left-[50%]"
+    position: "top-[30%] left-[30%]"
   },
   {
     name: "Manifestação",
     icon: Sparkles,
     description: "Aprenda a criar a realidade que deseja.",
-    position: "top-[50%] left-[38%]"
+    position: "top-[55%] left-[60%]"
   },
   {
     name: "Perdão",
     icon: HandHelping,
     description: "Libere o peso do passado e siga em frente.",
-    position: "top-[65%] left-[62%]"
+    position: "top-[75%] left-[45%]"
   },
   {
     name: "Liberdade Emocional",
     icon: Bird,
     description: "Quebre correntes e viva com mais leveza.",
-    position: "top-[50%] left-[62%]"
+    position: "top-[45%] left-[75%]"
   }
 ];
 
 export default function SpiritualMap({ userName, onSelectPath }: SpiritualMapProps) {
   return (
-    <div className="container mx-auto text-center animate-fade-in-up flex flex-col items-center justify-center h-full">
-      <div className="w-full max-w-4xl p-4 md:p-8">
+    <div className="container mx-auto text-center animate-fade-in-up flex flex-col items-center justify-center min-h-screen">
+      <div className="w-full max-w-5xl p-4 md:p-8">
         <h1 className="font-headline text-4xl md:text-5xl mb-4 animate-glow">
           O Mapa da Cura, {userName}
         </h1>
         <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-muted-foreground">
-          Sua jornada se desdobra diante de você. Cada ícone representa um caminho sagrado, uma oportunidade de crescimento. Passe o mouse para saber mais e clique no caminho que sua intuição chamar.
+          Seu GPS para a alma. Cada ícone é um portal. Passe o mouse para sentir a energia e clique no caminho que sua intuição chamar. Tesouros estão escondidos, aguardando para serem descobertos.
         </p>
         
         <TooltipProvider delayDuration={100}>
-          <div className="relative w-full aspect-square max-w-2xl mx-auto map-background rounded-full shadow-2xl shadow-primary/10 border-8 border-amber-800/20">
+          <div className="relative w-full h-[70vh] max-w-5xl mx-auto map-background rounded-2xl shadow-2xl shadow-primary/10 border-8 border-amber-800/30 overflow-hidden">
             {/* Elementos decorativos do mapa */}
             <div className="absolute top-8 left-8 text-amber-800/50 dark:text-amber-200/30">
-              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L9 9l-7 2 7 2 2 7 2-7 7-2-7-2zM19 12l-2 2 2 2-2 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L9 9l-7 2 7 2 2 7 2-7 7-2-7-2zM19 12l-2 2 2 2-2 2"/></svg>
             </div>
              <div className="absolute bottom-8 right-8 text-amber-800/50 dark:text-amber-200/30 -rotate-45">
-              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 13.03a2.5 2.5 0 1 0-3.53-3.53"/><path d="M12 16.5V22"/><path d="m7.5 12-5-5L6 3.5"/><path d="M20.5 6 18 3.5 15.5 6"/><path d="M12 2v4.5"/><path d="m4.22 14.22 1.42 1.42"/><path d="M18.36 18.36 17 17"/><path d="M12 7.5a4.5 4.5 0 0 0-4.5 4.5"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22v-5"/>
+                <path d="M12 2l2.35 6.47L22 12l-7.65 3.53L12 22l-2.35-6.47L2 12l7.65-3.53Z"/>
+                <path d="M18 6l-3-3-3 3"/>
+                <path d="M6 18l3 3 3-3"/>
+              </svg>
             </div>
+            <div className="absolute bottom-12 left-12 text-amber-800/40 dark:text-amber-200/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.59a2 2 0 0 1-2.83-2.83l.79-.79"/></svg>
+            </div>
+
 
             {/* Caminhos */}
             {paths.map((path) => (

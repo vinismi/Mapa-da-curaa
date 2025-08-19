@@ -62,15 +62,15 @@
 .map-background {
   background-image:
     radial-gradient(hsla(var(--primary) / 0.1) 1px, transparent 1px),
-    linear-gradient(to right, #fdf6e9, #f7edd8),
-    linear-gradient(to bottom, #fdf6e9, #f7edd8);
+    linear-gradient(to right, hsl(48, 70%, 95%), hsl(35, 55%, 90%)),
+    linear-gradient(to bottom, hsl(48, 70%, 95%), hsl(35, 55%, 90%));
   background-size: 1.5rem 1.5rem, 100% 100%, 100% 100%;
 }
 
 .dark .map-background {
   background-image:
     radial-gradient(hsla(var(--primary) / 0.2) 1px, transparent 1px),
-    linear-gradient(to right, hsl(270 20% 12%), hsl(270 20% 15%)),
-    linear-gradient(to bottom, hsl(270 20% 12%), hsl(270 20% 15%));
+    linear-gradient(to right, hsl(35, 20%, 20%), hsl(48, 20%, 15%)),
+    linear-gradient(to bottom, hsl(35, 20%, 20%), hsl(48, 20%, 15%));
   background-size: 1.5rem 1.5rem, 100% 100%, 100% 100%;
 }
