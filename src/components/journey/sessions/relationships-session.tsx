@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, HeartHandshake, VenetianMask, Anchor, GitBranch } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { ArrowRight, HeartHandshake, VenetianMask, Anchor, GitBranch, CheckCircle } from "lucide-react";
 
-type Step = "intro" | "quiz" | "results";
+type Step = "intro" | "quiz" | "results" | "final";
 type Answers = {
   q1: string;
 };
@@ -73,13 +73,13 @@ export default function RelationshipsSession() {
             <Card className="bg-background/50">
               <CardContent className="p-6 space-y-4">
                 <div>
-                  <Label className="font-semibold text-base">{quizQuestion.question}</Label>
+                  <Label className="font-semibold text-base text-center block">{quizQuestion.question}</Label>
                   <RadioGroup className="mt-4 space-y-2" onValueChange={setAnswer} value={answer}>
                     {quizQuestion.options.map((option) => (
                       <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
                         <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
                         <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                          <div className="flex items-center gap-2 font-bold"><option.icon /> {option.text}</div>
+                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5" /> {option.text}</div>
                         </Label>
                       </div>
                     ))}
@@ -106,9 +106,34 @@ export default function RelationshipsSession() {
                 <p className="whitespace-pre-line">{result.advice}</p>
               </CardContent>
             </Card>
-            <p className="text-muted-foreground">Lembre-se: a qualidade de suas relações começa na relação que você tem consigo mesmo(a).</p>
+             <Button onClick={() => setStep("final")} className="w-full">
+                Entendido, concluir <ArrowRight className="ml-2" />
+            </Button>
           </div>
         );
+
+    case "final":
+        return (
+            <div className="space-y-6 text-center animate-fade-in-up">
+                <div className="flex justify-center">
+                    <CheckCircle className="w-16 h-16 text-green-500" />
+                </div>
+                <h3 className="font-headline text-2xl text-primary">Caminho das Relações Concluído!</h3>
+                <p>Você deu um passo importante para cultivar relações mais saudáveis e conscientes.</p>
+                <Card className="text-left bg-primary/5">
+                    <CardHeader>
+                        <CardTitle>Próximos Passos</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>A qualidade de suas relações começa na relação que você tem consigo mesmo(a). Para aprofundar, preparei um material sobre as 5 linguagens do amor. Clique abaixo para acessar.</p>
+                    </CardContent>
+                    <CardFooter>
+                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
+                    </CardFooter>
+                </Card>
+                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura. Cada conexão curada em você, cura o mundo.</p>
+            </div>
+        )
 
       default:
         return null;
