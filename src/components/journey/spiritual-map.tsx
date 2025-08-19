@@ -1,8 +1,9 @@
 "use client";
 
 import type { Path } from "@/app/page";
-import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, KeyRound, Wind, Sparkles, HandHelping, Bird } from "lucide-react";
+import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, HandHelping, Bird } from "lucide-react";
 import LotusIcon from "../icons/lotus-icon";
+import SelfLoveIcon from "../icons/self-love-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import BonusInventory from "./bonus-inventory";
@@ -58,7 +59,7 @@ export const paths = [
   },
   {
     name: "Amor Próprio",
-    icon: KeyRound,
+    icon: SelfLoveIcon,
     description: "A chave para a felicidade e autoaceitação.",
     position: "top-[10%] left-[65%]"
   },

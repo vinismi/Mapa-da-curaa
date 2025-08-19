@@ -16,6 +16,7 @@ import InnerHealingSession from "@/components/journey/sessions/inner-healing-ses
 import ForgivenessSession from "@/components/journey/sessions/forgiveness-session";
 import ManifestationSession from "@/components/journey/sessions/manifestation-session";
 import EmotionalFreedomSession from "@/components/journey/sessions/emotional-freedom-session";
+import SelfLoveSession from "@/components/journey/sessions/self-love-session";
 
 export type JourneyStep =
   | "welcome"
@@ -143,7 +144,7 @@ export default function Home() {
       case "session-inner-healing":
         return <SessionContainer title="Cura Interior" onComplete={handleSessionComplete}><InnerHealingSession /></SessionContainer>;
       case "session-self-love":
-        return <SessionContainer title="Amor Próprio" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+        return <SessionContainer title="Amor Próprio" onComplete={handleSessionComplete}><SelfLoveSession /></SessionContainer>;
       case "session-inner-peace":
         return <SessionContainer title="Paz Interior" onComplete={handleSessionComplete}><InnerPeaceSession /></SessionContainer>;
       case "session-manifestation":
