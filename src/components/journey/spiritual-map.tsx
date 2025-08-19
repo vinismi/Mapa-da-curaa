@@ -1,7 +1,7 @@
 "use client";
 
 import type { Path } from "@/app/page";
-import { Coins, Heart, ScrollText } from "lucide-react";
+import { Coins, Heart, ScrollText, Paintbrush, LocateFixed } from "lucide-react";
 import LotusIcon from "../icons/lotus-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -35,6 +35,18 @@ const paths = [
     icon: ScrollText,
     description: "Rituais e ensinamentos antigos.",
     position: "bottom-1/3 right-1/3"
+  },
+  {
+    name: 'Criatividade e Expressão',
+    icon: Paintbrush,
+    description: 'Desperte seu potencial criativo e expressivo.',
+    position: 'top-1/2 left-1/5',
+  },
+  {
+    name: 'Propósito de Vida',
+    icon: LocateFixed,
+    description: 'Encontre clareza e direção em sua jornada.',
+    position: 'top-2/3 right-1/5',
   },
 ];
 

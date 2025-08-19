@@ -8,9 +8,6 @@ import ProsperitySession from "@/components/journey/sessions/prosperity-session"
 import HealthSession from "@/components/journey/sessions/health-session";
 import RelationshipsSession from "@/components/journey/sessions/relationships-session";
 import WisdomSession from "@/components/journey/sessions/wisdom-session";
-import EbookScreen from "@/components/journey/ebook-screen";
-import OfferScreen from "@/components/journey/offer-screen";
-import ConfirmationScreen from "@/components/journey/confirmation-screen";
 
 export type JourneyStep =
   | "welcome"
@@ -19,11 +16,16 @@ export type JourneyStep =
   | "session-prosperity"
   | "session-relationships"
   | "session-wisdom"
-  | "ebook"
-  | "offer"
-  | "confirmation";
+  | "session-creativity"
+  | "session-purpose";
 
-export type Path = "Saúde Espiritual" | "Prosperidade" | "Relacionais" | "Sabedoria Ancestral";
+export type Path = 
+  | "Saúde Espiritual" 
+  | "Prosperidade" 
+  | "Relacionais" 
+  | "Sabedoria Ancestral"
+  | "Criatividade e Expressão"
+  | "Propósito de Vida";
 
 export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
@@ -50,25 +52,18 @@ export default function Home() {
       case "Sabedoria Ancestral":
         setStep("session-wisdom");
         break;
+      case "Criatividade e Expressão":
+        setStep("session-creativity");
+        break;
+      case "Propósito de Vida":
+        setStep("session-purpose");
+        break;
     }
   };
   
   const handleSessionComplete = () => {
-    setStep("ebook");
-  };
-
-  const handleEbookComplete = () => {
-    setStep("offer");
-  };
-  
-  const handlePurchase = () => {
-    setStep("confirmation");
-  };
-
-  const handleRestart = () => {
-    setStep("welcome");
-    setUserName("");
-    setPath(null);
+    // Return to the map to choose a new path
+    setStep("map");
   };
 
   const renderStep = () => {
@@ -85,12 +80,12 @@ export default function Home() {
         return <SessionContainer title="Relacionais" onComplete={handleSessionComplete}><RelationshipsSession /></SessionContainer>;
       case "session-wisdom":
         return <SessionContainer title="Sabedoria Ancestral" onComplete={handleSessionComplete}><WisdomSession /></SessionContainer>;
-      case "ebook":
-        return <EbookScreen path={path} onComplete={handleEbookComplete} />;
-      case "offer":
-        return <OfferScreen userName={userName} onPurchase={handlePurchase} />;
-      case "confirmation":
-        return <ConfirmationScreen onRestart={handleRestart} />;
+       case "session-creativity":
+        // Placeholder for the new session component
+        return <SessionContainer title="Criatividade e Expressão" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+      case "session-purpose":
+        // Placeholder for the new session component
+        return <SessionContainer title="Propósito de Vida" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
       default:
         return <WelcomeScreen onStart={handleStart} />;
     }
