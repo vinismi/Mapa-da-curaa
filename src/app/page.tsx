@@ -15,6 +15,7 @@ import CreativitySession from "@/components/journey/sessions/creativity-session"
 import InnerHealingSession from "@/components/journey/sessions/inner-healing-session";
 import ForgivenessSession from "@/components/journey/sessions/forgiveness-session";
 import ManifestationSession from "@/components/journey/sessions/manifestation-session";
+import EmotionalFreedomSession from "@/components/journey/sessions/emotional-freedom-session";
 
 export type JourneyStep =
   | "welcome"
@@ -150,7 +151,7 @@ export default function Home() {
       case "session-forgiveness":
         return <SessionContainer title="Perdão" onComplete={handleSessionComplete}><ForgivenessSession /></SessionContainer>;
       case "session-emotional-freedom":
-        return <SessionContainer title="Liberdade Emocional" onComplete={handleSessionComplete}><div className="text-center p-8">Sessão em desenvolvimento.</div></SessionContainer>;
+        return <SessionContainer title="Liberdade Emocional" onComplete={handleSessionComplete}><EmotionalFreedomSession /></SessionContainer>;
       default:
         return <WelcomeScreen onStart={handleStart} />;
     }
