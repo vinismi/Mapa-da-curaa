@@ -58,11 +58,11 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   return (
     <div className="w-full h-screen flex flex-col items-center justify-center p-2 md:p-4 relative">
       <div className="w-full max-w-5xl text-center z-20 mb-4 absolute top-4 left-1/2 -translate-x-1/2 px-4">
-        <h1 className="font-headline text-foreground text-3xl md:text-5xl mb-2 animate-fade-in-up">
-          O Mapa da Cura, {userName}
+        <h1 className="font-headline text-white/90 text-4xl md:text-6xl mb-2 animate-glow drop-shadow-2xl">
+          O Mapa da Cura
         </h1>
-        <p className="text-base md:text-xl max-w-3xl mx-auto text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-          Sua jornada cósmica começa. Clique no caminho que sua intuição chamar.
+        <p className="text-base md:text-xl max-w-3xl mx-auto text-primary/80 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+          Sua jornada cósmica começa, {userName}.
         </p>
       </div>
 
