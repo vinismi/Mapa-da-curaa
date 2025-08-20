@@ -27,7 +27,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
       </h1>
 
       <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
-        Eu sou <span className="font-semibold text-primary">Luz</span>, sua mentora espiritual. Respire fundo. O universo te trouxe até aqui por uma razão. Juntos, vamos navegar pelo Mapa da Cura e despertar o poder que já existe dentro de você.
+        Você chegou a um lugar de cura e transformação. Respire fundo. O universo te trouxe até aqui por uma razão. Juntos, vamos navegar pelo Mapa da Cura e despertar o poder que já existe dentro de você.
       </p>
 
       <div className="w-full max-w-sm mx-auto mt-8 space-y-4">

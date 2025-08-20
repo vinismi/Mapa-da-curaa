@@ -82,7 +82,7 @@ export default function ProsperitySession() {
       <div className="p-4 border rounded-lg bg-background/50">
         <h3 className="font-headline text-xl text-center mb-2">Exercício Interativo</h3>
         <p className="text-muted-foreground text-center mb-4">
-          Escreva algumas afirmações de prosperidade. Com base nelas, a guia Luz irá gerar uma resposta personalizada com conselhos e uma meditação.
+          Escreva algumas afirmações de prosperidade. Com base nelas, o guia espiritual irá gerar uma resposta personalizada com conselhos e uma meditação.
         </p>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -108,7 +108,7 @@ export default function ProsperitySession() {
               ) : (
                 <>
                   <Wand2 className="mr-2 h-4 w-4" />
-                  Receber Conselho da Guia
+                  Receber Conselho do Guia
                 </>
               )}
             </Button>
