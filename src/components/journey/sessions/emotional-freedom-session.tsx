@@ -52,9 +52,9 @@ export default function EmotionalFreedomSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-              <Feather className="w-16 h-16 text-primary" />
+              <Feather className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho da Liberdade Emocional. Aqui, aprendemos que a verdadeira liberdade não é a ausência de emoções, mas a habilidade de senti-las sem nos tornarmos seus prisioneiros.
             </p>
             <p className="text-muted-foreground">Vamos começar com um ritual para cortar as amarras que te prendem.</p>
@@ -68,11 +68,11 @@ export default function EmotionalFreedomSession() {
         return (
           <div className="space-y-4 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Ritual: Cortando os Cordões</h3>
-            <Card className="bg-background/50">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Scissors /> Visualização Guiada</CardTitle>
+                    <CardTitle className="flex items-center gap-2 text-primary/90"><Scissors /> Visualização Guiada</CardTitle>
                 </CardHeader>
-              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                 <p>Feche os olhos e respire fundo. Imagine que do seu corpo saem vários cordões energéticos que te conectam a pessoas, situações ou sentimentos do passado que ainda pesam.</p>
                 <p>Visualize esses cordões. Não precisa saber o que cada um significa. Apenas observe suas cores, texturas e para onde eles vão.</p>
                 <p>Agora, visualize uma tesoura de luz dourada em suas mãos. Sinta seu poder e sua precisão. Com uma intenção clara de se libertar, comece a cortar cada um desses cordões. A cada corte, diga mentalmente: 'Eu te libero com amor. Eu me libero com amor'.</p>
@@ -89,16 +89,16 @@ export default function EmotionalFreedomSession() {
         return (
           <div className="space-y-6 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Navegando as Emoções</h3>
-            <Card className="bg-background/50">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
               <CardContent className="p-6 space-y-4">
                 <div>
                   <Label className="font-semibold text-base text-center block">{quizQuestion.question}</Label>
                   <RadioGroup className="mt-4 space-y-2" onValueChange={setAnswer} value={answer}>
                     {quizQuestion.options.map((option) => (
-                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent hover:bg-primary/10 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                         <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
                         <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5" /> {option.text}</div>
+                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5 text-primary/80" /> {option.text}</div>
                         </Label>
                       </div>
                     ))}
@@ -117,12 +117,12 @@ export default function EmotionalFreedomSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-            <Card className="text-left bg-primary/5">
+            <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">Seu Ritual de Liberdade</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-primary/90">Seu Ritual de Liberdade</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="whitespace-pre-line">{result.advice}</p>
+                <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
               </CardContent>
             </Card>
             <Button onClick={() => setStep("final")} className="w-full">
@@ -135,22 +135,21 @@ export default function EmotionalFreedomSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho da Liberdade Emocional Concluído!</h3>
-                <p>Você deu um passo poderoso para se tornar o mestre de suas emoções, e não seu escravo.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você deu um passo poderoso para se tornar o mestre de suas emoções, e não seu escravo.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>A liberdade é uma prática constante. Para te apoiar, preparei um material com técnicas diárias para manter seu estado de leveza e soberania. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80">A liberdade é uma prática constante. Para te apoiar, preparei um material com técnicas diárias para manter seu estado de leveza e soberania. Clique abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura. A cada passo, você se torna mais livre.</p>
             </div>
         )
 
@@ -159,5 +158,5 @@ export default function EmotionalFreedomSession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

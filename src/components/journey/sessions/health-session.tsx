@@ -76,9 +76,9 @@ export default function HealthSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-                <HeartPulse className="w-16 h-16 text-primary" />
+                <HeartPulse className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho da Saúde Espiritual. Aqui, vamos curar e fortalecer seu corpo energético, a base para uma vida plena e equilibrada.
             </p>
             <p className="text-muted-foreground">Vamos começar com uma meditação de limpeza para harmonizar sua energia. Encontre uma posição confortável.</p>
@@ -92,8 +92,8 @@ export default function HealthSession() {
         return (
           <div className="space-y-4 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Meditação Guiada: Limpeza Energética</h3>
-            <Card className="bg-background/50">
-                <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+                <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                     <p>Feche os olhos e respire fundo três vezes. A cada inspiração, visualize uma luz branca e pura entrando pelo topo da sua cabeça. A cada expiração, solte o cansaço, a tensão e as preocupações.</p>
                     <p>Agora, imagine essa luz branca se expandindo, formando uma esfera de proteção ao seu redor. Ela desce por todo o seu corpo, como uma cascata suave, limpando cada célula, cada órgão.</p>
                     <p>Visualize raízes de luz crescendo da sola dos seus pés, conectando-se profundamente ao centro da Terra. Sinta a energia estável e acolhedora da Mãe Terra subindo por essas raízes, nutrindo você.</p>
@@ -111,20 +111,20 @@ export default function HealthSession() {
             <div className="space-y-6 animate-fade-in-up">
                 <h3 className="font-headline text-xl text-center mb-2 text-primary">Pequena Reflexão</h3>
                 <p className="text-muted-foreground text-center">Responda com o coração para entendermos como te guiar melhor.</p>
-                <Card className="bg-background/50">
+                <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardContent className="p-6 space-y-6">
                         {quizQuestions.map(({ id, question, options }) => (
                             <div key={id}>
                                 <Label className="font-semibold">{question}</Label>
                                 <RadioGroup 
-                                    className="mt-2 space-y-1"
+                                    className="mt-2 space-y-2"
                                     onValueChange={(value) => handleAnswerChange(id as keyof Answers, value)}
                                     value={answers[id as keyof Answers]}
                                 >
                                     {options.map((option) => (
-                                        <div key={option} className="flex items-center space-x-2">
+                                        <div key={option} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-primary/10 transition-colors">
                                             <RadioGroupItem value={option} id={`${id}-${option}`} />
-                                            <Label htmlFor={`${id}-${option}`}>{option}</Label>
+                                            <Label htmlFor={`${id}-${option}`} className="cursor-pointer">{option}</Label>
                                         </div>
                                     ))}
                                 </RadioGroup>
@@ -143,12 +143,12 @@ export default function HealthSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-                <Card className="text-left bg-primary/5">
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><Leaf /> Seu Conselho Personalizado</CardTitle>
+                        <CardTitle className="flex items-center gap-2 text-primary/90"><Leaf /> Seu Conselho Personalizado</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="whitespace-pre-line">{result.advice}</p>
+                        <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
                     </CardContent>
                 </Card>
                  <Button onClick={() => setStep("final")} className="w-full">
@@ -160,22 +160,21 @@ export default function HealthSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho da Saúde Espiritual Concluído!</h3>
-                <p>Você deu um passo importante para fortalecer sua energia vital.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você deu um passo importante para fortalecer sua energia vital.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>Para aprofundar ainda mais, preparei um material exclusivo para você. Clique no botão abaixo para acessar.</p>
+                        <p className="text-foreground/80">Para aprofundar ainda mais, preparei um material exclusivo para você. Clique no botão abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura para desbloquear todo o seu potencial.</p>
             </div>
         )
 
@@ -184,5 +183,5 @@ export default function HealthSession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

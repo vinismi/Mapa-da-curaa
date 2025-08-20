@@ -52,9 +52,9 @@ export default function SacredBodySession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-              <PersonStanding className="w-16 h-16 text-primary" />
+              <PersonStanding className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho do Corpo Sagrado. Seu corpo não é apenas um veículo; é seu parceiro, seu guia e seu lar nesta jornada terrena.
             </p>
             <p className="text-muted-foreground">Vamos começar com um ritual para honrar e ouvir este templo sagrado.</p>
@@ -68,8 +68,8 @@ export default function SacredBodySession() {
         return (
           <div className="space-y-4 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Ritual: A Escuta Corporal</h3>
-            <Card className="bg-background/50">
-              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                 <p>Sente-se ou deite-se confortavelmente. Feche os olhos e respire fundo três vezes.</p>
                 <p>Comece levando sua atenção para os seus pés. Sinta-os. Agradeça-os por te sustentarem. Existe alguma sensação neles? Calor, frio, formigamento? Apenas observe, sem julgar.</p>
                 <p>Suba lentamente sua atenção pelas pernas, tronco, braços, até chegar ao topo da cabeça. Em cada parte, faça uma pausa e apenas escute. O que seu corpo está tentando te dizer hoje?</p>
@@ -86,16 +86,16 @@ export default function SacredBodySession() {
         return (
           <div className="space-y-6 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">A Mensagem do Templo</h3>
-            <Card className="bg-background/50">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
               <CardContent className="p-6 space-y-4">
                 <div>
                   <Label className="font-semibold text-base text-center block">{quizQuestion.question}</Label>
                   <RadioGroup className="mt-4 space-y-2" onValueChange={setAnswer} value={answer}>
                     {quizQuestion.options.map((option) => (
-                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent hover:bg-primary/10 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                         <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
                         <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5" /> {option.text}</div>
+                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5 text-primary/80" /> {option.text}</div>
                         </Label>
                       </div>
                     ))}
@@ -114,12 +114,12 @@ export default function SacredBodySession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-            <Card className="text-left bg-primary/5">
+            <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">Seu Ritual de Cuidado</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-primary/90">Seu Ritual de Cuidado</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="whitespace-pre-line">{result.advice}</p>
+                <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
               </CardContent>
             </Card>
             <Button onClick={() => setStep("final")} className="w-full">
@@ -132,22 +132,21 @@ export default function SacredBodySession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho do Corpo Sagrado Concluído!</h3>
-                <p>Você deu um passo poderoso para honrar seu templo sagrado.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você deu um passo poderoso para honrar seu templo sagrado.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>A relação com o corpo é construída no dia a dia. Para te apoiar, preparei um material com 3 receitas de banhos energéticos para nutrir corpo e alma. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80">A relação com o corpo é construída no dia a dia. Para te apoiar, preparei um material com 3 receitas de banhos energéticos para nutrir corpo e alma. Clique abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura. Seu corpo é seu maior aliado.</p>
             </div>
         )
 
@@ -156,5 +155,5 @@ export default function SacredBodySession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

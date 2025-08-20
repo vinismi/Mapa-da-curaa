@@ -86,9 +86,9 @@ export default function PurposeSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-              <Compass className="w-16 h-16 text-primary" />
+              <Compass className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho do Propósito de Vida. Propósito não é um destino final, mas a bússola que guia suas escolhas e te dá direção, mesmo em meio à neblina.
             </p>
             <p className="text-muted-foreground">Vamos juntos encontrar as direções que sua alma já aponta.</p>
@@ -103,14 +103,14 @@ export default function PurposeSession() {
           <div className="space-y-8 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">A Bússola da Alma</h3>
             {Object.entries(quizQuestions).map(([key, q]) => (
-              <Card key={key} className="bg-background/50">
+              <Card key={key} className="bg-card/30 backdrop-blur-sm border-primary/20">
                 <CardHeader>
-                  <CardTitle className="text-base font-semibold">{q.question}</CardTitle>
+                  <CardTitle className="text-base font-semibold text-primary/90">{q.question}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <RadioGroup onValueChange={(value) => handleAnswerChange(key as keyof Answers, value)} value={answers[key as keyof Answers]}>
                     {q.options.map((option) => (
-                      <div key={option.value} className="flex items-center space-x-3 p-2">
+                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent hover:bg-primary/10 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                         <RadioGroupItem value={option.value} id={`${key}-${option.value}`} />
                         <Label htmlFor={`${key}-${option.value}`} className="flex items-center gap-2 cursor-pointer">
                           <option.icon className="w-5 h-5 text-primary/80" /> {option.text}
@@ -132,12 +132,12 @@ export default function PurposeSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-            <Card className="text-left bg-primary/5">
+            <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">Sua Direção Interior</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-primary/90">Sua Direção Interior</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="whitespace-pre-line">{result.advice}</p>
+                <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
               </CardContent>
             </Card>
             <Button onClick={() => setStep("final")} className="w-full">
@@ -150,22 +150,21 @@ export default function PurposeSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho do Propósito de Vida Concluído!</h3>
-                <p>Você deu um passo importante para alinhar sua jornada com sua essência.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você deu um passo importante para alinhar sua jornada com sua essência.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>Para aprofundar ainda mais, preparei um material sobre como integrar seu arquétipo no dia a dia. Clique no botão abaixo para acessar.</p>
+                        <p className="text-foreground/80">Para aprofundar ainda mais, preparei um material sobre como integrar seu arquétipo no dia a dia. Clique no botão abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura para desbloquear todo o seu potencial.</p>
             </div>
         )
 
@@ -174,5 +173,5 @@ export default function PurposeSession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

@@ -47,9 +47,9 @@ export default function WisdomSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-              <ScrollText className="w-16 h-16 text-primary" />
+              <ScrollText className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho da Sabedoria Ancestral. Você é o resultado de milhares de histórias de amor, sobrevivência e coragem. Vamos honrar e acessar essa força.
             </p>
             <p className="text-muted-foreground">Para começar, vamos abrir o portal da gratidão com um pequeno ritual.</p>
@@ -62,8 +62,8 @@ export default function WisdomSession() {
         return (
             <div className="space-y-4 animate-fade-in-up">
               <h3 className="font-headline text-xl text-center mb-2 text-primary">Ritual: Honrando as Raízes</h3>
-              <Card className="bg-background/50">
-                  <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+              <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+                  <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                       <p>Encontre um momento de silêncio. Feche os olhos.</p>
                       <p>Pense em seus pais, avós e todos que vieram antes de você. Não importa se os conheceu ou como foram as relações. Apenas reconheça que, por causa deles, você está aqui.</p>
                       <p>Coloque a mão em seu coração e diga, em voz alta ou em pensamento: "Eu agradeço por toda a força e por toda a vida que vieram antes de mim. Eu honro suas jornadas. Eu recebo suas bênçãos."</p>
@@ -80,24 +80,24 @@ export default function WisdomSession() {
             <div className="space-y-6 animate-fade-in-up">
                 <h3 className="font-headline text-xl text-center mb-2 text-primary">Pequena Reflexão</h3>
                 <p className="text-muted-foreground text-center">Como você descreveria sua conexão com sua ancestralidade hoje?</p>
-                <Card className="bg-background/50">
+                <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardContent className="p-6 space-y-6">
                       <RadioGroup 
-                          className="mt-2 space-y-1"
+                          className="mt-2 space-y-2"
                           onValueChange={(value) => handleAnswerChange("q1", value)}
                           value={answers.q1}
                       >
-                          <div className="flex items-center space-x-2">
+                          <div className="flex items-center space-x-3 p-2 rounded-lg hover:bg-primary/10 transition-colors">
                               <RadioGroupItem value="Distante" id="q1-op1" />
-                              <Label htmlFor="q1-op1">Sinto-me distante, não sei muito sobre eles.</Label>
+                              <Label htmlFor="q1-op1" className="cursor-pointer">Sinto-me distante, não sei muito sobre eles.</Label>
                           </div>
-                          <div className="flex items-center space-x-2">
+                          <div className="flex items-center space-x-3 p-2 rounded-lg hover:bg-primary/10 transition-colors">
                               <RadioGroupItem value="Curioso" id="q1-op2" />
-                              <Label htmlFor="q1-op2">Tenho curiosidade, mas não sei como me conectar.</Label>
+                              <Label htmlFor="q1-op2" className="cursor-pointer">Tenho curiosidade, mas não sei como me conectar.</Label>
                           </div>
-                           <div className="flex items-center space-x-2">
+                           <div className="flex items-center space-x-3 p-2 rounded-lg hover:bg-primary/10 transition-colors">
                               <RadioGroupItem value="Conectado" id="q1-op3" />
-                              <Label htmlFor="q1-op3">Sinto uma forte conexão e honro minhas raízes.</Label>
+                              <Label htmlFor="q1-op3" className="cursor-pointer">Sinto uma forte conexão e honro minhas raízes.</Label>
                           </div>
                       </RadioGroup>
                     </CardContent>
@@ -112,12 +112,12 @@ export default function WisdomSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-                <Card className="text-left bg-primary/5">
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><Sprout /> Seu Conselho Ancestral</CardTitle>
+                        <CardTitle className="flex items-center gap-2 text-primary/90"><Sprout /> Seu Conselho Ancestral</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="whitespace-pre-line">{result.advice}</p>
+                        <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
                     </CardContent>
                 </Card>
                 <Button onClick={() => setStep("final")} className="w-full">
@@ -129,22 +129,21 @@ export default function WisdomSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho da Sabedoria Ancestral Concluído!</h3>
-                <p>Você fortaleceu suas raízes e honrou sua história.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você fortaleceu suas raízes e honrou sua história.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>Para aprofundar ainda mais, preparei um material sobre como construir uma pequena homenagem aos seus ancestrais. Clique no botão abaixo para acessar.</p>
+                        <p className="text-foreground/80">Para aprofundar ainda mais, preparei um material sobre como construir uma pequena homenagem aos seus ancestrais. Clique no botão abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura. Suas raízes são sua força.</p>
             </div>
         )
       default:
@@ -152,5 +151,5 @@ export default function WisdomSession() {
     }
   }
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

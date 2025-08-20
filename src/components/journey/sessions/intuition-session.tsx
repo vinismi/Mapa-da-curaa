@@ -53,9 +53,9 @@ export default function IntuitionSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-              <IntuitionIcon className="w-16 h-16 text-primary" />
+              <IntuitionIcon className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho da Intuição. Em um mundo de ruído externo, sua maior bússola é a voz silenciosa que habita dentro de você.
             </p>
             <p className="text-muted-foreground">Vamos começar com um ritual para sintonizar sua rádio interior.</p>
@@ -69,8 +69,8 @@ export default function IntuitionSession() {
         return (
           <div className="space-y-4 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Ritual: Silenciando o Rádio Mental</h3>
-            <Card className="bg-background/50">
-              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                 <p>Imagine que sua mente é um rádio antigo, com várias estações tocando ao mesmo tempo: a estação das preocupações, a dos deveres, a das críticas...</p>
                 <p>Feche os olhos. Respire fundo. Visualize um grande botão de volume na sua frente. Gire esse botão lentamente para a esquerda, diminuindo o volume de todas as estações mentais. Deixe o som se tornar um sussurro distante.</p>
                 <p>Agora, no silêncio que se abre, procure por uma estação diferente. Uma estação quase inaudível, sem estática, que transmite uma sensação de calma, clareza e 'saber'. Esta é a frequência da sua intuição.</p>
@@ -87,16 +87,16 @@ export default function IntuitionSession() {
         return (
           <div className="space-y-6 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Como sua Intuição Fala com Você?</h3>
-            <Card className="bg-background/50">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
               <CardContent className="p-6 space-y-4">
                 <div>
                   <Label className="font-semibold text-base text-center block">{quizQuestion.question}</Label>
                   <RadioGroup className="mt-4 space-y-2" onValueChange={setAnswer} value={answer}>
                     {quizQuestion.options.map((option) => (
-                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent hover:bg-primary/10 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                         <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
                         <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5" /> {option.text}</div>
+                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5 text-primary/80" /> {option.text}</div>
                         </Label>
                       </div>
                     ))}
@@ -115,12 +115,12 @@ export default function IntuitionSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-            <Card className="text-left bg-primary/5">
+            <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">Seu Ritual de Conexão</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-primary/90">Seu Ritual de Conexão</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="whitespace-pre-line">{result.advice}</p>
+                <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
               </CardContent>
             </Card>
             <Button onClick={() => setStep("final")} className="w-full">
@@ -133,22 +133,21 @@ export default function IntuitionSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho da Intuição Concluído!</h3>
-                <p>Você fortaleceu a conexão com sua bússola interior. Confie nela.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você fortaleceu a conexão com sua bússola interior. Confie nela.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>A intuição é um músculo. Para te ajudar a fortalecê-lo, preparei um material com um desafio de 7 dias de mini-decisões intuitivas. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80">A intuição é um músculo. Para te ajudar a fortalecê-lo, preparei um material com um desafio de 7 dias de mini-decisões intuitivas. Clique abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura. Sua intuição sempre te guiará para o próximo passo certo.</p>
             </div>
         )
 
@@ -157,5 +156,5 @@ export default function IntuitionSession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

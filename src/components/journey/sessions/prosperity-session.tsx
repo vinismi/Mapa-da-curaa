@@ -51,20 +51,20 @@ export default function ProsperitySession() {
     return (
         <div className="space-y-4 text-left animate-fade-in-up">
             <h3 className="text-center font-headline text-2xl text-primary">Sua Sabedoria Desbloqueada</h3>
-            <Card>
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
                 <CardHeader>
-                    <CardTitle>Conselho Personalizado</CardTitle>
+                    <CardTitle className="text-primary/90">Conselho Personalizado</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>{aiResponse.advice}</p>
+                    <p className="text-foreground/80">{aiResponse.advice}</p>
                 </CardContent>
             </Card>
-            <Card>
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
                 <CardHeader>
-                    <CardTitle>Meditação para Abundância</CardTitle>
+                    <CardTitle className="text-primary/90">Meditação para Abundância</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="whitespace-pre-line">{aiResponse.meditation}</p>
+                    <p className="whitespace-pre-line text-foreground/80">{aiResponse.meditation}</p>
                 </CardContent>
             </Card>
         </div>
@@ -74,47 +74,54 @@ export default function ProsperitySession() {
   return (
     <div className="space-y-6">
       <div className="aspect-video bg-muted rounded-lg overflow-hidden flex items-center justify-center">
-        <Image src="https://placehold.co/600x400.png" alt="Vídeo sobre prosperidade" width={600} height={400} data-ai-hint="gold spiritual" />
+        <Image src="https://placehold.co/600x400.png" alt="Vídeo sobre prosperidade" width={600} height={400} data-ai-hint="gold spiritual" className="w-full h-full object-cover"/>
       </div>
-      <p className="text-center text-lg">
+      <p className="text-center text-lg text-foreground/80">
         Assista ao vídeo para entender como desbloquear a prosperidade através do alinhamento espiritual.
       </p>
-      <div className="p-4 border rounded-lg bg-background/50">
-        <h3 className="font-headline text-xl text-center mb-2">Exercício Interativo</h3>
-        <p className="text-muted-foreground text-center mb-4">
-          Escreva algumas afirmações de prosperidade. Com base nelas, o guia espiritual irá gerar uma resposta personalizada com conselhos e uma meditação.
-        </p>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="affirmations"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Suas Afirmações de Prosperidade</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Ex: 'Eu sou um imã para a prosperidade e a abundância flui para mim facilmente.'" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" disabled={isLoading} className="w-full">
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Gerando...
-                </>
-              ) : (
-                <>
-                  <Wand2 className="mr-2 h-4 w-4" />
-                  Receber Conselho do Guia
-                </>
-              )}
-            </Button>
-          </form>
-        </Form>
-      </div>
+      <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+        <CardHeader>
+          <CardTitle className="text-primary/90">Exercício Interativo</CardTitle>
+          <CardDescription>
+            Escreva algumas afirmações de prosperidade. Com base nelas, o guia espiritual irá gerar uma resposta personalizada com conselhos e uma meditação.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="affirmations"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Suas Afirmações de Prosperidade</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Ex: 'Eu sou um imã para a prosperidade e a abundância flui para mim facilmente.'" {...field} 
+                        className="bg-background/50"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" disabled={isLoading} className="w-full">
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Gerando...
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="mr-2 h-4 w-4" />
+                    Receber Conselho do Guia
+                  </>
+                )}
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

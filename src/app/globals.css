@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 240 67% 94%;
-    --foreground: 270 25% 25%;
-    --card: 240 60% 99%;
-    --card-foreground: 270 25% 25%;
-    --popover: 240 60% 99%;
-    --popover-foreground: 270 25% 25%;
-    --primary: 270 50% 60%;
-    --primary-foreground: 240 60% 99%;
-    --secondary: 340 54% 85%;
-    --secondary-foreground: 340 54% 30%;
-    --muted: 240 30% 90%;
-    --muted-foreground: 240 5% 45%;
-    --accent: 340 54% 64%;
-    --accent-foreground: 240 60% 99%;
+    --background: 260 20% 11%;
+    --foreground: 260 15% 95%;
+    --card: 260 20% 15%;
+    --card-foreground: 260 15% 95%;
+    --popover: 260 20% 11%;
+    --popover-foreground: 260 15% 95%;
+    --primary: 283 82% 70%;
+    --primary-foreground: 283 10% 10%;
+    --secondary: 330 80% 65%;
+    --secondary-foreground: 330 10% 10%;
+    --muted: 260 20% 20%;
+    --muted-foreground: 260 10% 65%;
+    --accent: 330 80% 65%;
+    --accent-foreground: 330 10% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 270 30% 85%;
-    --input: 270 30% 90%;
-    --ring: 270 50% 60%;
+    --border: 260 20% 25%;
+    --input: 260 20% 25%;
+    --ring: 283 82% 70%;
     --radius: 0.8rem;
   }
  
   .dark {
-    --background: 270 20% 10%;
-    --foreground: 240 60% 95%;
-    --card: 270 20% 12%;
-    --card-foreground: 240 60% 95%;
-    --popover: 270 20% 10%;
-    --popover-foreground: 240 60% 95%;
-    --primary: 270 50% 60%;
-    --primary-foreground: 240 60% 99%;
-    --secondary: 340 54% 20%;
-    --secondary-foreground: 340 54% 80%;
-    --muted: 270 20% 15%;
-    --muted-foreground: 240 5% 60%;
-    --accent: 340 54% 64%;
-    --accent-foreground: 240 60% 99%;
+    --background: 260 20% 11%;
+    --foreground: 260 15% 95%;
+    --card: 260 20% 15%;
+    --card-foreground: 260 15% 95%;
+    --popover: 260 20% 11%;
+    --popover-foreground: 260 15% 95%;
+    --primary: 283 82% 70%;
+    --primary-foreground: 283 10% 10%;
+    --secondary: 330 80% 65%;
+    --secondary-foreground: 330 10% 10%;
+    --muted: 260 20% 20%;
+    --muted-foreground: 260 10% 65%;
+    --accent: 330 80% 65%;
+    --accent-foreground: 330 10% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 270 20% 20%;
-    --input: 270 20% 20%;
-    --ring: 270 50% 60%;
+    --border: 260 20% 25%;
+    --input: 260 20% 25%;
+    --ring: 283 82% 70%;
     --radius: 0.8rem;
   }
 }
@@ -62,15 +62,6 @@
 .map-background {
   background-image:
     radial-gradient(hsla(var(--primary) / 0.1) 1px, transparent 1px),
-    linear-gradient(to right, hsl(48, 70%, 95%), hsl(35, 55%, 90%)),
-    linear-gradient(to bottom, hsl(48, 70%, 95%), hsl(35, 55%, 90%));
-  background-size: 1.5rem 1.5rem, 100% 100%, 100% 100%;
-}
-
-.dark .map-background {
-  background-image:
-    radial-gradient(hsla(var(--primary) / 0.2) 1px, transparent 1px),
-    linear-gradient(to right, hsl(35, 20%, 20%), hsl(48, 20%, 15%)),
-    linear-gradient(to bottom, hsl(35, 20%, 20%), hsl(48, 20%, 15%));
-  background-size: 1.5rem 1.5rem, 100% 100%, 100% 100%;
+    linear-gradient(to bottom right, hsl(260 20% 11%), hsl(280 25% 15%));
+  background-size: 1.5rem 1.5rem, 100% 100%;
 }

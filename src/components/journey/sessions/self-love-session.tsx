@@ -55,9 +55,8 @@ export default function SelfLoveSession() {
             <div className="flex justify-center">
               <SelfLoveIcon className="w-20 h-20 text-primary animate-pulse" />
             </div>
-            <h2 className="font-headline text-2xl md:text-3xl">O Caminho do Amor-Próprio</h2>
-            <p className="text-lg">
-              Bem-vindo(a) à jornada mais importante de todas. Amor-próprio não é vaidade, é a base sobre a qual todos os outros amores se constroem. É a chave para a verdadeira felicidade.
+            <p className="text-lg text-foreground/80">
+              Bem-vindo(a) à jornada mais importante de todas. Amor-próprio não é vaidade, é a base sobre a qual todos os outros amores se constroem.
             </p>
             <p className="text-muted-foreground">Vamos começar com um ritual de reconhecimento, para que você possa se ver com novos olhos.</p>
             <Button onClick={() => setStep("ritual")} size="lg">
@@ -70,8 +69,8 @@ export default function SelfLoveSession() {
         return (
           <div className="space-y-4 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Ritual: O Espelho da Alma</h3>
-            <Card className="bg-background/50">
-              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                 <p>Vá até um espelho. Se não for possível, apenas feche os olhos e visualize seu próprio reflexo.</p>
                 <p>Respire fundo e olhe em seus próprios olhos. Realmente se veja. Veja a pessoa que sobreviveu a todos os seus piores dias.</p>
                 <p>Escolha uma característica sua que você aprecie. Pode ser seu sorriso, a cor dos seus olhos, sua resiliência, sua gentileza. Foque nela.</p>
@@ -89,16 +88,16 @@ export default function SelfLoveSession() {
         return (
           <div className="space-y-6 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Qual sua Linguagem de Amor-Próprio?</h3>
-            <Card className="bg-background/50">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
               <CardContent className="p-6 space-y-4">
                 <div>
                   <Label className="font-semibold text-base text-center block">{quizQuestion.question}</Label>
                   <RadioGroup className="mt-4 space-y-2" onValueChange={setAnswer} value={answer}>
                     {quizQuestion.options.map((option) => (
-                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent hover:bg-primary/10 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                         <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
                         <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5" /> {option.text}</div>
+                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5 text-primary/80" /> {option.text}</div>
                         </Label>
                       </div>
                     ))}
@@ -117,12 +116,12 @@ export default function SelfLoveSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-            <Card className="text-left bg-primary/5">
+            <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">Seu Ritual Personalizado</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-primary/90">Seu Ritual Personalizado</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="whitespace-pre-line">{result.advice}</p>
+                <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
               </CardContent>
             </Card>
             <Button onClick={() => setStep("final")} className="w-full">
@@ -135,22 +134,21 @@ export default function SelfLoveSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho do Amor-Próprio Concluído!</h3>
-                <p>Lembre-se: o amor-próprio não é um destino, mas uma prática diária. Você plantou uma semente poderosa hoje.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Lembre-se: o amor-próprio não é um destino, mas uma prática diária. Você plantou uma semente poderosa hoje.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>Para florescer ainda mais, preparei um guia com 7 afirmações diárias para fortalecer sua autoestima. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80">Para florescer ainda mais, preparei um guia com 7 afirmações diárias para fortalecer sua autoestima. Clique abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada. A cada passo, você se ama mais.</p>
             </div>
         )
 
@@ -159,5 +157,5 @@ export default function SelfLoveSession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

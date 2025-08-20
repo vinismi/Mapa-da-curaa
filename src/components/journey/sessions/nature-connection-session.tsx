@@ -53,9 +53,9 @@ export default function NatureConnectionSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-              <NatureIcon className="w-16 h-16 text-primary" />
+              <NatureIcon className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho da Conexão com a Natureza. Somos parte da Terra, e ao nos reconectarmos com ela, nos reconectamos com nossa própria essência.
             </p>
             <p className="text-muted-foreground">Vamos começar com um ritual de aterramento para sentir o apoio e a força da Mãe Terra.</p>
@@ -69,8 +69,8 @@ export default function NatureConnectionSession() {
         return (
           <div className="space-y-4 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Ritual: Enraizando sua Energia</h3>
-            <Card className="bg-background/50">
-              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                 <p>Fique de pé, com os pés descalços no chão, se possível. Se não, apenas visualize.</p>
                 <p>Feche os olhos e respire fundo. Sinta seus pés firmemente plantados, apoiados pela terra abaixo de você.</p>
                 <p>Imagine raízes crescendo da sola dos seus pés, descendo profundamente na terra. Elas atravessam o solo, as rochas, até alcançarem um núcleo de luz brilhante no centro do planeta.</p>
@@ -87,16 +87,16 @@ export default function NatureConnectionSession() {
         return (
           <div className="space-y-6 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Identificando a Desconexão</h3>
-            <Card className="bg-background/50">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
               <CardContent className="p-6 space-y-4">
                 <div>
                   <Label className="font-semibold text-base text-center block">{quizQuestion.question}</Label>
                   <RadioGroup className="mt-4 space-y-2" onValueChange={setAnswer} value={answer}>
                     {quizQuestion.options.map((option) => (
-                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent hover:bg-primary/10 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                         <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
                         <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5" /> {option.text}</div>
+                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5 text-primary/80" /> {option.text}</div>
                         </Label>
                       </div>
                     ))}
@@ -115,12 +115,12 @@ export default function NatureConnectionSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-            <Card className="text-left bg-primary/5">
+            <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">Seu Ritual de Reconexão</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-primary/90">Seu Ritual de Reconexão</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="whitespace-pre-line">{result.advice}</p>
+                <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
               </CardContent>
             </Card>
             <Button onClick={() => setStep("final")} className="w-full">
@@ -133,22 +133,21 @@ export default function NatureConnectionSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho da Conexão Concluído!</h3>
-                <p>Você fortaleceu suas raízes e lembrou que a sabedoria da natureza habita em você.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você fortaleceu suas raízes e lembrou que a sabedoria da natureza habita em você.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>A conexão com a Terra é uma prática diária. Para te apoiar, preparei um material com um guia sobre as fases da lua e como usar sua energia. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80">A conexão com a Terra é uma prática diária. Para te apoiar, preparei um material com um guia sobre as fases da lua e como usar sua energia. Clique abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura. A natureza é sua maior aliada.</p>
             </div>
         )
 
@@ -157,5 +156,5 @@ export default function NatureConnectionSession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }

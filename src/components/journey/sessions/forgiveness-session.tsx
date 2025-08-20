@@ -52,9 +52,9 @@ export default function ForgivenessSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <div className="flex justify-center">
-              <HandHeart className="w-16 h-16 text-primary" />
+              <HandHeart className="w-16 h-16 text-primary animate-glow" />
             </div>
-            <p className="text-lg">
+            <p className="text-lg text-foreground/80">
               Bem-vindo(a) ao caminho do Perdão. Perdoar não é um presente que você dá aos outros, é um ato de autocompaixão e libertação para si mesmo(a).
             </p>
             <p className="text-muted-foreground">Vamos iniciar soltando simbolicamente um peso que você carrega.</p>
@@ -68,8 +68,8 @@ export default function ForgivenessSession() {
         return (
           <div className="space-y-4 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Ritual: A Pedra no Sapato</h3>
-            <Card className="bg-background/50">
-              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
+              <CardContent className="p-6 space-y-3 text-left whitespace-pre-line text-foreground/80">
                 <p>Feche os olhos. Imagine que você está caminhando e há uma pedra em seu sapato. A cada passo, ela te machuca e te lembra que está ali. Essa pedra é a mágoa que você carrega.</p>
                 <p>Agora, visualize-se parando, tirando o sapato e pegando essa pedra na mão. Olhe para ela. Reconheça seu peso, sua forma, a dor que ela causou.</p>
                 <p>Agradeça à pedra pela lição que ela te ensinou sobre onde você não deveria pisar. E então, com uma expiração profunda, visualize-se jogando essa pedra para longe. Sinta o alívio imediato no seu pé e no seu coração.</p>
@@ -86,16 +86,16 @@ export default function ForgivenessSession() {
         return (
           <div className="space-y-6 animate-fade-in-up">
             <h3 className="font-headline text-xl text-center mb-2 text-primary">Identificando as Correntes</h3>
-            <Card className="bg-background/50">
+            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
               <CardContent className="p-6 space-y-4">
                 <div>
                   <Label className="font-semibold text-base text-center block">{quizQuestion.question}</Label>
                   <RadioGroup className="mt-4 space-y-2" onValueChange={setAnswer} value={answer}>
                     {quizQuestion.options.map((option) => (
-                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+                      <div key={option.value} className="flex items-start space-x-3 p-3 rounded-lg border border-transparent hover:bg-primary/10 transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                         <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
                         <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5" /> {option.text}</div>
+                          <div className="flex items-center gap-3 font-semibold"><option.icon className="w-5 h-5 text-primary/80" /> {option.text}</div>
                         </Label>
                       </div>
                     ))}
@@ -114,12 +114,12 @@ export default function ForgivenessSession() {
         return (
           <div className="space-y-6 text-center animate-fade-in-up">
             <h3 className="font-headline text-2xl text-primary">{result.title}</h3>
-            <Card className="text-left bg-primary/5">
+            <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">Seu Ritual de Libertação</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-primary/90">Seu Ritual de Libertação</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="whitespace-pre-line">{result.advice}</p>
+                <p className="whitespace-pre-line text-foreground/80">{result.advice}</p>
               </CardContent>
             </Card>
             <Button onClick={() => setStep("final")} className="w-full">
@@ -132,22 +132,21 @@ export default function ForgivenessSession() {
         return (
             <div className="space-y-6 text-center animate-fade-in-up">
                 <div className="flex justify-center">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+                    <CheckCircle className="w-16 h-16 text-green-500 animate-pulse" />
                 </div>
                 <h3 className="font-headline text-2xl text-primary">Caminho do Perdão Concluído!</h3>
-                <p>Você deu um passo corajoso em direção à sua liberdade emocional.</p>
-                <Card className="text-left bg-primary/5">
+                <p className="text-foreground/80">Você deu um passo corajoso em direção à sua liberdade emocional.</p>
+                <Card className="text-left bg-card/30 backdrop-blur-sm border-primary/20">
                     <CardHeader>
-                        <CardTitle>Próximos Passos</CardTitle>
+                        <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p>O perdão é uma prática diária. Para te apoiar, preparei um material com 3 exercícios para cultivar o perdão no dia a dia. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80">O perdão é uma prática diária. Para te apoiar, preparei um material com 3 exercícios para cultivar o perdão no dia a dia. Clique abaixo para acessar.</p>
                     </CardContent>
                     <CardFooter>
                         <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
                     </CardFooter>
                 </Card>
-                <p className="text-muted-foreground">Continue sua jornada no Mapa da Cura, cada passo te torna mais livre.</p>
             </div>
         )
 
@@ -156,5 +155,5 @@ export default function ForgivenessSession() {
     }
   };
 
-  return <div className="p-2">{renderStep()}</div>;
+  return <div>{renderStep()}</div>;
 }
