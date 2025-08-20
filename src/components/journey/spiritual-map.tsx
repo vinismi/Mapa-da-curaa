@@ -10,7 +10,7 @@ import ReleaseIcon from "../icons/release-icon";
 import NatureIcon from "../icons/nature-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Button } from "../ui/button";
 
 interface SpiritualMapProps {
@@ -43,9 +43,44 @@ export const paths = [
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
   const [scale, setScale] = useState(1);
   const mapContainerRef = useRef<HTMLDivElement>(null);
+  const mapContentRef = useRef<HTMLDivElement>(null);
+  
+  // Drag to pan functionality
+  const isDragging = useRef(false);
+  const startPos = useRef({ x: 0, y: 0 });
+  const scrollPos = useRef({ left: 0, top: 0 });
 
-  const handleZoomIn = () => setScale(prev => Math.min(prev + 0.2, 2));
-  const handleZoomOut = () => setScale(prev => Math.max(prev - 0.2, 0.6));
+  const handleMouseDown = (e: React.MouseEvent) => {
+    const container = mapContainerRef.current;
+    if (!container) return;
+    isDragging.current = true;
+    startPos.current = { x: e.clientX, y: e.clientY };
+    scrollPos.current = { left: container.scrollLeft, top: container.scrollTop };
+    container.style.cursor = 'grabbing';
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging.current) return;
+    const container = mapContainerRef.current;
+    if (!container) return;
+    const dx = e.clientX - startPos.current.x;
+    const dy = e.clientY - startPos.current.y;
+    container.scrollLeft = scrollPos.current.left - dx;
+    container.scrollTop = scrollPos.current.top - dy;
+  };
+
+  const handleMouseUp = () => {
+    isDragging.current = false;
+    const container = mapContainerRef.current;
+    if (container) container.style.cursor = 'grab';
+  };
+  
+  const handleZoom = (direction: 'in' | 'out') => {
+    setScale(prevScale => {
+        const newScale = direction === 'in' ? Math.min(prevScale + 0.2, 2) : Math.max(prevScale - 0.2, 0.6);
+        return newScale;
+    });
+  };
 
   const getTooltipSide = (top: string, left: string): "top" | "bottom" | "left" | "right" => {
     const topPercent = parseInt(top);
@@ -58,24 +93,37 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   };
   
   return (
-    <div className="w-full h-screen flex flex-col">
-      <div className="text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm z-20 p-4">
-        <h1 className="font-headline text-white/90 text-4xl md:text-6xl mb-2 animate-fade-in-up drop-shadow-2xl">
+    <div className="w-full h-screen flex flex-col overflow-hidden">
+      <div className="text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm z-20 py-2 md:py-3">
+        <h1 className="font-headline text-white/90 text-4xl md:text-5xl mb-1 animate-fade-in-up drop-shadow-2xl">
           O Mapa da Cura
         </h1>
-        <p className="text-base md:text-xl max-w-3xl mx-auto text-primary/80 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+        <p className="text-base md:text-lg max-w-3xl mx-auto text-primary/80 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           Sua jornada cósmica começa, {userName}.
         </p>
       </div>
 
-      <div ref={mapContainerRef} className="flex-1 w-full overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center relative">
+      <div 
+        ref={mapContainerRef} 
+        className="flex-1 w-full overflow-auto cursor-grab relative"
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseUp}
+      >
         <div
-          className="relative transition-all duration-300 ease-in-out"
+          ref={mapContentRef}
+          className="relative transition-transform duration-300 ease-in-out"
           style={{
-            width: `1280px`,
-            height: `720px`,
+            width: '1280px',
+            height: '720px',
             transform: `scale(${scale})`,
-            transformOrigin: 'center center'
+            transformOrigin: 'center center',
+            // Position the content in the center of the scrollable area
+            left: '50%',
+            top: '50%',
+            marginLeft: '-640px',
+            marginTop: '-360px',
           }}
         >
           <div
@@ -121,10 +169,10 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
           </TooltipProvider>
         </div>
          <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
-            <Button onClick={handleZoomIn} size="icon" variant="outline" className="rounded-full bg-background/50">
+            <Button onClick={() => handleZoom('in')} size="icon" variant="outline" className="rounded-full bg-background/50">
                 <Plus className="w-6 h-6" />
             </Button>
-            <Button onClick={handleZoomOut} size="icon" variant="outline" className="rounded-full bg-background/50">
+            <Button onClick={() => handleZoom('out')} size="icon" variant="outline" className="rounded-full bg-background/50">
                 <Minus className="w-6 h-6" />
             </Button>
         </div>
