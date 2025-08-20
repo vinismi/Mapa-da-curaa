@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Path } from "@/app/page";
@@ -57,8 +58,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   };
   
   return (
-    <div className="w-full h-screen">
-      <div className="absolute top-0 left-0 right-0 z-20 px-4 py-2 text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm md:px-6 md:py-3">
+    <div className="w-full h-screen flex flex-col">
+      <div className="text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm z-20 p-4">
         <h1 className="font-headline text-white/90 text-4xl md:text-6xl mb-2 animate-fade-in-up drop-shadow-2xl">
           O Mapa da Cura
         </h1>
@@ -67,12 +68,12 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         </p>
       </div>
 
-      <div ref={mapContainerRef} className="w-full h-full overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center">
+      <div ref={mapContainerRef} className="flex-1 w-full overflow-auto cursor-grab active:cursor-grabbing flex items-center justify-center relative">
         <div
           className="relative transition-all duration-300 ease-in-out"
           style={{
-            width: `${1280 * scale}px`,
-            height: `${720 * scale}px`,
+            width: `1280px`,
+            height: `720px`,
             transform: `scale(${scale})`,
             transformOrigin: 'center center'
           }}
@@ -119,8 +120,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
             </div>
           </TooltipProvider>
         </div>
-      </div>
-      <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
+         <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
             <Button onClick={handleZoomIn} size="icon" variant="outline" className="rounded-full bg-background/50">
                 <Plus className="w-6 h-6" />
             </Button>
@@ -128,6 +128,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                 <Minus className="w-6 h-6" />
             </Button>
         </div>
+      </div>
     </div>
   );
 }
