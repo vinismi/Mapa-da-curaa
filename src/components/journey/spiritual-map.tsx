@@ -57,8 +57,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   };
   
   return (
-    <div className="w-full h-screen relative">
-       <div className="absolute top-0 left-0 right-0 z-20 p-4 md:p-6 text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm">
+    <div className="w-full h-screen">
+      <div className="absolute top-0 left-0 right-0 z-20 px-4 py-2 text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm md:px-6 md:py-3">
         <h1 className="font-headline text-white/90 text-4xl md:text-6xl mb-2 animate-fade-in-up drop-shadow-2xl">
           O Mapa da Cura
         </h1>
@@ -71,8 +71,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         <div
           className="relative transition-all duration-300 ease-in-out"
           style={{
-            width: `1280px`,
-            height: `720px`,
+            width: `${1280 * scale}px`,
+            height: `${720 * scale}px`,
             transform: `scale(${scale})`,
             transformOrigin: 'center center'
           }}
