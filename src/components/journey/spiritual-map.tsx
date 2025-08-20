@@ -56,12 +56,10 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     return "bottom";
   };
   
-  const baseWidth = 1280;
-
   return (
     <div className="w-full h-screen relative">
-      <div className="absolute top-0 left-0 right-0 z-20 p-4 text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm">
-        <h1 className="font-headline text-white/90 text-3xl md:text-6xl mb-2 animate-glow drop-shadow-2xl">
+       <div className="absolute top-0 left-0 right-0 z-20 p-4 md:p-6 text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm">
+        <h1 className="font-headline text-white/90 text-4xl md:text-6xl mb-2 animate-fade-in-up drop-shadow-2xl">
           O Mapa da Cura
         </h1>
         <p className="text-base md:text-xl max-w-3xl mx-auto text-primary/80 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
@@ -73,8 +71,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
         <div
           className="relative transition-all duration-300 ease-in-out"
           style={{
-            width: `${baseWidth}px`,
-            height: `${baseWidth / (16/9)}px`,
+            width: `1280px`,
+            height: `720px`,
             transform: `scale(${scale})`,
             transformOrigin: 'center center'
           }}
@@ -111,7 +109,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                         <span className="font-headline text-white text-sm md:text-lg drop-shadow-lg">{path.name}</span>
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 z-50">
+                    <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 z-50 text-xs md:text-sm">
                       <p className="font-headline">{path.name}</p>
                       <p className="text-muted-foreground">{path.description}</p>
                     </TooltipContent>
