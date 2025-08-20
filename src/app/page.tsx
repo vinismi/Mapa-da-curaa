@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useState } from "react";
 import WelcomeScreen from "@/components/journey/welcome-screen";
-import SpiritualMap from "@/components/journey/spiritual-map";
+import SpiritualMap, { paths } from "@/components/journey/spiritual-map";
 import SessionContainer from "@/components/journey/session-container";
 import ProsperitySession from "@/components/journey/sessions/prosperity-session";
 import HealthSession from "@/components/journey/sessions/health-session";
