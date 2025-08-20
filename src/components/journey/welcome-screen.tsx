@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sparkles, Volume2 } from "lucide-react";
+import { Sparkles, Volume2, ArrowRight } from "lucide-react";
 
 interface WelcomeScreenProps {
   onStart: (name: string) => void;
@@ -18,43 +17,48 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
   };
 
   return (
-    <div className="container mx-auto flex h-full items-center justify-center animate-fade-in-up">
-      <Card className="w-full max-w-lg text-center shadow-2xl shadow-primary/10">
-        <CardHeader>
-          <div className="flex justify-center mb-4">
-            <Sparkles className="w-16 h-16 text-primary animate-glow"/>
-          </div>
-          <CardTitle className="font-headline text-4xl">Bem-vindo à sua Jornada Espiritual</CardTitle>
-          <CardDescription className="pt-2 text-lg">
-            Eu sou Luz, sua mentora e guia, e estou aqui para te ajudar a desbloquear seu poder interior.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p>A jornada de cura começa agora, e o Mapa da Cura Espiritual vai te guiar em cada passo. Para começar, diga-me seu nome:</p>
-          <div className="flex w-full max-w-sm items-center space-x-2 mx-auto">
+    <div className="container mx-auto flex flex-col items-center justify-center p-4 text-center animate-fade-in-up">
+      <div className="flex justify-center mb-6">
+        <Sparkles className="w-20 h-20 text-primary animate-glow" />
+      </div>
+
+      <h1 className="font-headline text-4xl md:text-5xl font-bold text-foreground">
+        Sua Jornada Começa Agora
+      </h1>
+
+      <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
+        Eu sou <span className="font-semibold text-primary">Luz</span>, sua mentora espiritual. Respire fundo. O universo te trouxe até aqui por uma razão. Juntos, vamos navegar pelo Mapa da Cura e despertar o poder que já existe dentro de você.
+      </p>
+
+      <div className="w-full max-w-sm mx-auto mt-8 space-y-4">
+        <div className="space-y-2">
+            <label htmlFor="name-input" className="text-sm font-medium text-foreground">Para começar, diga-me como devo te chamar:</label>
             <Input 
+              id="name-input"
               type="text" 
-              placeholder="Seu nome" 
+              placeholder="Seu nome ou apelido..." 
               value={name}
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleStartClick()}
+              className="text-center text-lg"
             />
-          </div>
-          <div className="flex items-center justify-center space-x-2 pt-4">
-            <Button variant="outline" size="icon" disabled>
-              <Volume2 className="h-4 w-4" />
-            </Button>
-            <p className="text-sm text-muted-foreground italic">
-              "Vamos começar sua jornada espiritual. Respire fundo e sinta-se pronto para a transformação."
-            </p>
-          </div>
-        </CardContent>
-        <CardFooter>
-          <Button className="w-full font-bold text-lg" size="lg" onClick={handleStartClick}>
-            Escolha seu caminho com sabedoria
+        </div>
+        <Button className="w-full font-bold text-lg" size="lg" onClick={handleStartClick}>
+            Iniciar minha Jornada
+            <ArrowRight className="ml-2"/>
+        </Button>
+      </div>
+
+      <div className="mt-12 p-4 border-t border-dashed w-full max-w-2xl">
+        <div className="flex items-center justify-center space-x-3">
+          <Button variant="outline" size="icon" className="rounded-full" disabled>
+            <Volume2 className="h-5 w-5" />
           </Button>
-        </CardFooter>
-      </Card>
+          <blockquote className="text-base italic text-muted-foreground">
+            "Este é o primeiro passo para a sua transformação. Confie no caminho. Confie em si mesmo(a)."
+          </blockquote>
+        </div>
+      </div>
     </div>
   );
 }
