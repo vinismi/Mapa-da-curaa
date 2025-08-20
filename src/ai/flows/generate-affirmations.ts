@@ -12,18 +12,24 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+const MessageSchema = z.object({
+    role: z.enum(['user', 'model']),
+    content: z.string(),
+});
+
 const GenerateAffirmationsInputSchema = z.object({
   affirmations: z
     .string()
     .describe(
-      'User-provided affirmations related to prosperity.'
+      'User-provided affirmations, questions, or feelings related to prosperity.'
     ),
+    history: z.array(MessageSchema).optional().describe("The previous conversation history."),
 });
 export type GenerateAffirmationsInput = z.infer<typeof GenerateAffirmationsInputSchema>;
 
 const GenerateAffirmationsOutputSchema = z.object({
-  advice: z.string().describe('Personalized advice based on the user affirmations.'),
-  meditation: z.string().describe('A short personalized meditation script.'),
+  advice: z.string().describe('Personalized advice based on the user input and history. Address the user directly and empathetically.'),
+  meditation: z.string().describe('A short, actionable personalized meditation script or ritual the user can perform right now.'),
 });
 export type GenerateAffirmationsOutput = z.infer<typeof GenerateAffirmationsOutputSchema>;
 
@@ -35,14 +41,25 @@ const prompt = ai.definePrompt({
   name: 'generateAffirmationsPrompt',
   input: {schema: GenerateAffirmationsInputSchema},
   output: {schema: GenerateAffirmationsOutputSchema},
-  prompt: `You are a spiritual guide specializing in prosperity and abundance.
+  prompt: `You are a wise, empathetic, and spiritual guide specializing in prosperity and abundance. Your tone is warm, insightful, and encouraging. The user is confiding in you. Engage in a continuous conversation.
 
-  Based on the user's affirmations, provide personalized advice and a short meditation script.
+  Here is the history of your conversation so far. Use it to inform your response, but do not repeat yourself:
+  {{#each history}}
+    {{#if (eq role 'user')}}
+        User: {{{content}}}
+    {{else}}
+        You: {{{content}}}
+    {{/if}}
+  {{/each}}
 
-  Affirmations: {{{affirmations}}}
+  This is the user's latest message:
+  "{{{affirmations}}}"
 
-  Advice:
-  Meditation Script:`, // Updated to a single line
+  Based on their message and the conversation history, provide a response with two parts:
+  1.  **Personalized Advice:** Directly address their statement or question. Offer a fresh perspective, a word of encouragement, or a gentle challenge to their limiting beliefs. Keep it concise and impactful.
+  2.  **Meditation/Ritual:** Provide a short, simple, and actionable meditation script or a small ritual they can perform right now to embody the advice you just gave.
+
+  Format your entire response as a single JSON object that strictly adheres to the output schema.`,
 });
 
 const generateAffirmationsFlow = ai.defineFlow(
@@ -52,7 +69,13 @@ const generateAffirmationsFlow = ai.defineFlow(
     outputSchema: GenerateAffirmationsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+
+    const historyForPrompt = input.history?.map(msg => ({
+        role: msg.role,
+        content: msg.content,
+    })) || [];
+    
+    const {output} = await prompt({...input, history: historyForPrompt});
     return output!;
   }
 );

@@ -1,127 +1,181 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { generateAffirmations, type GenerateAffirmationsOutput } from "@/ai/flows/generate-affirmations";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import Image from "next/image";
-import { Loader2, Wand2 } from "lucide-react";
+import { Loader2, Send, Sparkles, Wand2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const formSchema = z.object({
-  affirmations: z.string().min(10, { message: "Por favor, escreva pelo menos 10 caracteres." }),
+  message: z.string().min(1, { message: "Por favor, escreva algo." }),
 });
 
+type Message = {
+    role: "user" | "model" | "loading";
+    content: string | GenerateAffirmationsOutput;
+}
+
 export default function ProsperitySession() {
-  const [aiResponse, setAiResponse] = useState<GenerateAffirmationsOutput | null>(null);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+        role: "model",
+        content: {
+            advice: "Bem-vindo(a) ao seu espaço sagrado de prosperidade. Estou aqui para te ouvir. O que pesa em seu coração ou o que você deseja manifestar? Sinta-se à vontade para compartilhar seus pensamentos, medos ou afirmações.",
+            meditation: "Para começar, respire fundo. Coloque a mão sobre o coração e sinta sua batida. Você é um ser de imenso valor, digno de toda a abundância que o universo tem a oferecer. Sinta essa verdade por um instante."
+        }
+    }
+  ]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      affirmations: "",
+      message: "",
     },
   });
 
+  useEffect(() => {
+    // Scroll to bottom when messages change
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  }, [messages]);
+
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    setAiResponse(null);
+    const userMessage: Message = { role: "user", content: values.message };
+    setMessages(prev => [...prev, userMessage, {role: "loading", content: ""}]);
+
+    form.reset();
+
     try {
-      const response = await generateAffirmations({ affirmations: values.affirmations });
-      setAiResponse(response);
+        const historyForAI = messages.map(msg => {
+            if (msg.role === 'model' && typeof msg.content === 'object') {
+                const modelContent = msg.content as GenerateAffirmationsOutput;
+                return { role: 'model', content: `Advice: ${modelContent.advice} Meditation: ${modelContent.meditation}` };
+            }
+            return { role: 'user', content: msg.content as string };
+        }).filter(m => m.role === 'user' || m.role === 'model');
+
+
+      const response = await generateAffirmations({ 
+          affirmations: values.message,
+          history: historyForAI
+       });
+
+       const aiMessage: Message = {role: "model", content: response};
+       setMessages(prev => [...prev.filter(m => m.role !== 'loading'), aiMessage]);
+
     } catch (error) {
       console.error(error);
       toast({
         variant: "destructive",
-        title: "Erro ao gerar resposta",
+        title: "Erro ao contatar o guia",
         description: "Houve um problema com sua conexão. Por favor, tente novamente.",
       });
+      setMessages(prev => prev.filter(m => m.role !== 'loading'));
     } finally {
       setIsLoading(false);
     }
   }
 
-  if(aiResponse) {
-    return (
-        <div className="space-y-4 text-left animate-fade-in-up">
-            <h3 className="text-center font-headline text-2xl text-primary">Sua Sabedoria Desbloqueada</h3>
-            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
-                <CardHeader>
-                    <CardTitle className="text-primary/90">Conselho Personalizado</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-foreground/80">{aiResponse.advice}</p>
-                </CardContent>
-            </Card>
-            <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
-                <CardHeader>
-                    <CardTitle className="text-primary/90">Meditação para Abundância</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="whitespace-pre-line text-foreground/80">{aiResponse.meditation}</p>
-                </CardContent>
-            </Card>
-        </div>
-    )
-  }
 
   return (
-    <div className="space-y-6">
-      <div className="aspect-video bg-muted rounded-lg overflow-hidden flex items-center justify-center">
-        <Image src="https://placehold.co/600x400.png" alt="Vídeo sobre prosperidade" width={600} height={400} data-ai-hint="gold spiritual" className="w-full h-full object-cover"/>
-      </div>
-      <p className="text-center text-lg text-foreground/80">
-        Assista ao vídeo para entender como desbloquear a prosperidade através do alinhamento espiritual.
-      </p>
-      <Card className="bg-card/30 backdrop-blur-sm border-primary/20">
-        <CardHeader>
-          <CardTitle className="text-primary/90">Exercício Interativo</CardTitle>
-          <CardDescription>
-            Escreva algumas afirmações de prosperidade. Com base nelas, o guia espiritual irá gerar uma resposta personalizada com conselhos e uma meditação.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className="flex flex-col h-[65vh] w-full">
+        <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
+            <div className="space-y-6">
+                {messages.map((msg, index) => {
+                    if(msg.role === 'loading') {
+                        return (
+                             <div key={index} className="flex items-end gap-2">
+                                <Avatar className="h-8 w-8 bg-primary/20 border-2 border-primary/50">
+                                    <AvatarFallback><Sparkles className="text-primary"/></AvatarFallback>
+                                </Avatar>
+                                <div className="p-3 rounded-lg bg-card/50 max-w-md animate-pulse">
+                                    <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+                                </div>
+                            </div>
+                        )
+                    }
+
+                    if(msg.role === 'model') {
+                        const content = msg.content as GenerateAffirmationsOutput;
+                        return (
+                            <div key={index} className="flex items-end gap-2 animate-fade-in-up">
+                                <Avatar className="h-8 w-8 bg-primary/20 border-2 border-primary/50">
+                                    <AvatarFallback><Wand2 className="text-primary"/></AvatarFallback>
+                                </Avatar>
+                                <div className="space-y-3">
+                                    <div className="p-3 rounded-lg bg-card/50 max-w-md text-sm text-foreground/90">
+                                        <p>{content.advice}</p>
+                                    </div>
+                                     <div className="p-3 rounded-lg border border-primary/20 bg-primary/10 max-w-md text-xs text-foreground/80 italic">
+                                        <p>{content.meditation}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )
+                    }
+
+                    return (
+                        <div key={index} className="flex justify-end gap-2 animate-fade-in-up">
+                            <div className="p-3 rounded-lg bg-primary text-primary-foreground max-w-md text-sm">
+                                <p>{msg.content as string}</p>
+                            </div>
+                            <Avatar className="h-8 w-8">
+                                <AvatarFallback>{'você'.charAt(0).toUpperCase()}</AvatarFallback>
+                            </Avatar>
+                        </div>
+                    )
+                })}
+            </div>
+        </ScrollArea>
+       
+       <div className="p-4 border-t border-primary/20">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-2">
               <FormField
                 control={form.control}
-                name="affirmations"
+                name="message"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Suas Afirmações de Prosperidade</FormLabel>
+                  <FormItem className="flex-1">
                     <FormControl>
-                      <Textarea 
-                        placeholder="Ex: 'Eu sou um imã para a prosperidade e a abundância flui para mim facilmente.'" {...field} 
+                      <Input 
+                        placeholder="Digite sua afirmação ou pergunta..." {...field} 
                         className="bg-background/50"
+                        disabled={isLoading}
                       />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isLoading} className="w-full">
+              <Button type="submit" disabled={isLoading} size="icon" className="rounded-full flex-shrink-0">
                 {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Gerando...
-                  </>
+                    <Loader2 className="h-5 w-5 animate-spin" />
                 ) : (
-                  <>
-                    <Wand2 className="mr-2 h-4 w-4" />
-                    Receber Conselho do Guia
-                  </>
+                    <Send className="h-5 w-5" />
                 )}
               </Button>
             </form>
           </Form>
-        </CardContent>
-      </Card>
+       </div>
     </div>
   );
 }
