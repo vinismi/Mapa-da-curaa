@@ -1,9 +1,9 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import WelcomeScreen from "@/components/journey/welcome-screen";
-import SpiritualMap, { paths } from "@/components/journey/spiritual-map";
+import SpiritualMap from "@/components/journey/spiritual-map";
 import SessionContainer from "@/components/journey/session-container";
 import ProsperitySession from "@/components/journey/sessions/prosperity-session";
 import HealthSession from "@/components/journey/sessions/health-session";
@@ -24,7 +24,8 @@ import SacredBodySession from "@/components/journey/sessions/sacred-body-session
 import ReleaseSession from "@/components/journey/sessions/release-session";
 import NatureConnectionSession from "@/components/journey/sessions/nature-connection-session";
 import { cn } from "@/lib/utils";
-import { Loader2 } from "lucide-react";
+import { paths } from "@/components/journey/spiritual-map";
+
 
 export type JourneyStep =
   | "welcome"
@@ -72,42 +73,6 @@ export default function Home() {
   const [userName, setUserName] = useState("");
   const [path, setPath] = useState<Path | null>(null);
   const [completedPaths, setCompletedPaths] = useState<string[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Load progress from localStorage on initial render
-  useEffect(() => {
-    try {
-      const savedName = localStorage.getItem("userName");
-      const savedStep = localStorage.getItem("journeyStep") as JourneyStep;
-      const savedCompletedPaths = localStorage.getItem("completedPaths");
-
-      if (savedName && savedStep) {
-        setUserName(savedName);
-        setStep(savedStep);
-      }
-      
-      if (savedCompletedPaths) {
-        setCompletedPaths(JSON.parse(savedCompletedPaths));
-      }
-    } catch (error) {
-        console.error("Failed to load from localStorage", error);
-    } finally {
-        setIsLoading(false);
-    }
-  }, []);
-
-  // Save progress to localStorage whenever it changes
-  useEffect(() => {
-    if (isLoading) return; // Don't save initial state until it's loaded
-    try {
-        if (userName) localStorage.setItem("userName", userName);
-        localStorage.setItem("journeyStep", step);
-        localStorage.setItem("completedPaths", JSON.stringify(completedPaths));
-    } catch (error) {
-        console.error("Failed to save to localStorage", error);
-    }
-  }, [userName, step, completedPaths, isLoading]);
-
 
   const handleStart = (name: string) => {
     setUserName(name);
@@ -189,15 +154,6 @@ export default function Home() {
   const handleBonusComplete = () => {
     setStep("map"); 
   }
-  
-  if (isLoading) {
-    return (
-        <div className="w-full h-screen flex flex-col items-center justify-center bg-background map-background">
-            <Loader2 className="w-12 h-12 text-primary animate-spin" />
-            <p className="mt-4 text-muted-foreground">Carregando sua jornada...</p>
-        </div>
-    )
-  }
 
   const renderStep = () => {
     switch (step) {
@@ -263,5 +219,3 @@ export default function Home() {
     </main>
   );
 }
-
-    
