@@ -41,7 +41,7 @@ export const paths = [
 
 
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(0.5);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapContentRef = useRef<HTMLDivElement>(null);
   
