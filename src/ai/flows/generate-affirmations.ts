@@ -45,10 +45,10 @@ const prompt = ai.definePrompt({
 
   Here is the history of your conversation so far. Use it to inform your response, but do not repeat yourself:
   {{#each history}}
-    {{#if (eq role 'user')}}
-        User: {{{content}}}
+    {{#if (this.role === 'user')}}
+        User: {{{this.content}}}
     {{else}}
-        You: {{{content}}}
+        You: {{{this.content}}}
     {{/if}}
   {{/each}}
 
