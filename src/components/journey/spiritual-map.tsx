@@ -57,6 +57,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     startPos.current = { x: e.clientX, y: e.clientY };
     scrollPos.current = { left: container.scrollLeft, top: container.scrollTop };
     container.style.cursor = 'grabbing';
+    container.style.userSelect = 'none';
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -72,15 +73,34 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   const handleMouseUp = () => {
     isDragging.current = false;
     const container = mapContainerRef.current;
-    if (container) container.style.cursor = 'grab';
+    if (container) {
+        container.style.cursor = 'grab';
+        container.style.userSelect = 'auto';
+    }
   };
   
   const handleZoom = (direction: 'in' | 'out') => {
     setScale(prevScale => {
-        const newScale = direction === 'in' ? Math.min(prevScale + 0.2, 2) : Math.max(prevScale - 0.2, 0.6);
+        const newScale = direction === 'in' ? Math.min(prevScale * 1.2, 3) : Math.max(prevScale / 1.2, 0.5);
         return newScale;
     });
   };
+
+  // Center map on initial load
+  useEffect(() => {
+    const container = mapContainerRef.current;
+    const content = mapContentRef.current;
+    if (container && content) {
+        const containerWidth = container.offsetWidth;
+        const contentWidth = content.offsetWidth;
+        
+        const containerHeight = container.offsetHeight;
+        const contentHeight = content.offsetHeight;
+        
+        container.scrollLeft = (contentWidth - containerWidth) / 2;
+        container.scrollTop = (contentHeight - containerHeight) / 2;
+    }
+  }, []);
 
   const getTooltipSide = (top: string, left: string): "top" | "bottom" | "left" | "right" => {
     const topPercent = parseInt(top);
@@ -115,23 +135,20 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
           ref={mapContentRef}
           className="relative transition-transform duration-300 ease-in-out"
           style={{
-            width: '1280px',
-            height: '720px',
+            // Use aspect ratio to be responsive
+            width: '200vw', 
+            height: '200vh',
+            aspectRatio: '16/9',
             transform: `scale(${scale})`,
             transformOrigin: 'center center',
-            // Position the content in the center of the scrollable area
-            left: '50%',
-            top: '50%',
-            marginLeft: '-640px',
-            marginTop: '-360px',
           }}
         >
           <div
-            className="absolute inset-0 w-full h-full rounded-2xl shadow-2xl"
+            className="absolute inset-0 w-full h-full"
             style={{
               backgroundImage: "url('https://i.imgur.com/XPdvIuJ.jpeg')",
               backgroundSize: 'cover',
-              backgroundPosition: 'top center'
+              backgroundPosition: 'center center'
             }}
           />
 
