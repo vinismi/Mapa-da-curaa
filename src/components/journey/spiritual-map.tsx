@@ -53,6 +53,10 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   const handleMouseDown = (e: React.MouseEvent) => {
     const container = mapContainerRef.current;
     if (!container) return;
+    // Prevent starting a drag on a button
+    if ((e.target as HTMLElement).closest('button')) {
+      return;
+    }
     isDragging.current = true;
     startPos.current = { x: e.clientX, y: e.clientY };
     scrollPos.current = { left: container.scrollLeft, top: container.scrollTop };
@@ -92,15 +96,15 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     const content = mapContentRef.current;
     if (container && content) {
         const containerWidth = container.offsetWidth;
-        const contentWidth = content.offsetWidth;
+        const contentWidth = content.offsetWidth * scale;
         
         const containerHeight = container.offsetHeight;
-        const contentHeight = content.offsetHeight;
+        const contentHeight = content.offsetHeight * scale;
         
         container.scrollLeft = (contentWidth - containerWidth) / 2;
         container.scrollTop = (contentHeight - containerHeight) / 2;
     }
-  }, []);
+  }, [scale]);
 
   const getTooltipSide = (top: string, left: string): "top" | "bottom" | "left" | "right" => {
     const topPercent = parseInt(top);
@@ -113,7 +117,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   };
   
   return (
-    <div className="w-full h-screen flex flex-col overflow-hidden">
+    <div className="w-full h-screen flex flex-col overflow-hidden relative">
       <div className="text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm z-20 py-2 md:py-3">
         <h1 className="font-headline text-white/90 text-4xl md:text-5xl mb-1 animate-fade-in-up drop-shadow-2xl">
           O Mapa da Cura
@@ -125,7 +129,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
 
       <div 
         ref={mapContainerRef} 
-        className="flex-1 w-full overflow-auto cursor-grab relative"
+        className="flex-1 w-full overflow-auto cursor-grab"
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
@@ -135,10 +139,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
           ref={mapContentRef}
           className="relative transition-transform duration-300 ease-in-out"
           style={{
-            // Use aspect ratio to be responsive
             width: '200vw', 
             height: '200vh',
-            aspectRatio: '16/9',
             transform: `scale(${scale})`,
             transformOrigin: 'center center',
           }}
@@ -155,7 +157,18 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
           <TooltipProvider delayDuration={100}>
             <div className="relative w-full h-full">
               {paths.map((path) => (
-                <div key={path.name} className="absolute group group-hover:z-50" style={{ top: path.top, left: path.left, transform: 'translate(-50%, -50%)' }}>
+                <div 
+                    key={path.name} 
+                    className="absolute group" 
+                    style={{ 
+                        top: path.top, 
+                        left: path.left,
+                         // Apply counter-scaling to the icon container
+                        transform: `translate(-50%, -50%) scale(${1 / scale})`,
+                        transformOrigin: 'center center',
+                        transition: 'transform 0.3s ease-in-out',
+                    }}
+                >
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button
@@ -185,14 +198,14 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
             </div>
           </TooltipProvider>
         </div>
-         <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
-            <Button onClick={() => handleZoom('in')} size="icon" variant="outline" className="rounded-full bg-background/50">
-                <Plus className="w-6 h-6" />
-            </Button>
-            <Button onClick={() => handleZoom('out')} size="icon" variant="outline" className="rounded-full bg-background/50">
-                <Minus className="w-6 h-6" />
-            </Button>
-        </div>
+      </div>
+      <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
+          <Button onClick={() => handleZoom('in')} size="icon" variant="outline" className="rounded-full bg-background/50">
+              <Plus className="w-6 h-6" />
+          </Button>
+          <Button onClick={() => handleZoom('out')} size="icon" variant="outline" className="rounded-full bg-background/50">
+              <Minus className="w-6 h-6" />
+          </Button>
       </div>
     </div>
   );
