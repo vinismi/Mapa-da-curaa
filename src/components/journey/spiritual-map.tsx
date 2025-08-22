@@ -96,15 +96,15 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     const content = mapContentRef.current;
     if (container && content) {
         const containerWidth = container.offsetWidth;
-        const contentWidth = content.offsetWidth * scale;
+        const contentWidth = content.offsetWidth;
         
         const containerHeight = container.offsetHeight;
-        const contentHeight = content.offsetHeight * scale;
+        const contentHeight = content.offsetHeight;
         
         container.scrollLeft = (contentWidth - containerWidth) / 2;
         container.scrollTop = (contentHeight - containerHeight) / 2;
     }
-  }, [scale]);
+  }, []);
 
   const getTooltipSide = (top: string, left: string): "top" | "bottom" | "left" | "right" => {
     const topPercent = parseInt(top);
@@ -163,7 +163,6 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                     style={{ 
                         top: path.top, 
                         left: path.left,
-                         // Apply counter-scaling to the icon container
                         transform: `translate(-50%, -50%) scale(${1 / scale})`,
                         transformOrigin: 'center center',
                         transition: 'transform 0.3s ease-in-out',
