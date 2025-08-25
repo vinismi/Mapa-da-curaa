@@ -155,67 +155,85 @@ export default function Home() {
     setStep("map"); 
   }
 
-  const renderStep = () => {
+  const renderContent = () => {
+    if (step === 'map') {
+        return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} completedPaths={completedPaths} />;
+    }
+
+    let content;
     switch (step) {
       case "welcome":
-        return <WelcomeScreen onStart={handleStart} />;
-      case "map":
-        return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} completedPaths={completedPaths} />;
+        content = <WelcomeScreen onStart={handleStart} />;
+        break;
       case "bonus":
-        return <BonusScreen onContinue={handleBonusComplete} />;
+        content = <BonusScreen onContinue={handleBonusComplete} />;
+        break;
       case "session-health":
-        return <SessionContainer title="Saúde Espiritual" onComplete={handleSessionComplete}><HealthSession /></SessionContainer>;
+        content = <SessionContainer title="Saúde Espiritual" onComplete={handleSessionComplete}><HealthSession /></SessionContainer>;
+        break;
       case "session-prosperity":
-        return <SessionContainer title="Terapeuta Virtual" onComplete={handleSessionComplete}><ProsperitySession /></SessionContainer>;
+        content = <SessionContainer title="Terapeuta Virtual" onComplete={handleSessionComplete}><ProsperitySession /></SessionContainer>;
+        break;
       case "session-relationships":
-        return <SessionContainer title="Relacionais" onComplete={handleSessionComplete}><RelationshipsSession /></SessionContainer>;
+        content = <SessionContainer title="Relacionais" onComplete={handleSessionComplete}><RelationshipsSession /></SessionContainer>;
+        break;
       case "session-wisdom":
-        return <SessionContainer title="Sabedoria Ancestral" onComplete={handleSessionComplete}><WisdomSession /></SessionContainer>;
+        content = <SessionContainer title="Sabedoria Ancestral" onComplete={handleSessionComplete}><WisdomSession /></SessionContainer>;
+        break;
        case "session-creativity":
-        return <SessionContainer title="Criatividade e Expressão" onComplete={handleSessionComplete}><CreativitySession /></SessionContainer>;
+        content = <SessionContainer title="Criatividade e Expressão" onComplete={handleSessionComplete}><CreativitySession /></SessionContainer>;
+        break;
       case "session-purpose":
-        return <SessionContainer title="Propósito de Vida" onComplete={handleSessionComplete}><PurposeSession /></SessionContainer>;
+        content = <SessionContainer title="Propósito de Vida" onComplete={handleSessionComplete}><PurposeSession /></SessionContainer>;
+        break;
       case "session-inner-healing":
-        return <SessionContainer title="Cura Interior" onComplete={handleSessionComplete}><InnerHealingSession /></SessionContainer>;
+        content = <SessionContainer title="Cura Interior" onComplete={handleSessionComplete}><InnerHealingSession /></SessionContainer>;
+        break;
       case "session-self-love":
-        return <SessionContainer title="Amor Próprio" onComplete={handleSessionComplete}><SelfLoveSession /></SessionContainer>;
+        content = <SessionContainer title="Amor Próprio" onComplete={handleSessionComplete}><SelfLoveSession /></SessionContainer>;
+        break;
       case "session-inner-peace":
-        return <SessionContainer title="Paz Interior" onComplete={handleSessionComplete}><InnerPeaceSession /></SessionContainer>;
+        content = <SessionContainer title="Paz Interior" onComplete={handleSessionComplete}><InnerPeaceSession /></SessionContainer>;
+        break;
       case "session-manifestation":
-        return <SessionContainer title="Manifestação" onComplete={handleSessionComplete}><ManifestationSession /></SessionContainer>;
+        content = <SessionContainer title="Manifestação" onComplete={handleSessionComplete}><ManifestationSession /></SessionContainer>;
+        break;
       case "session-forgiveness":
-        return <SessionContainer title="Perdão" onComplete={handleSessionComplete}><ForgivenessSession /></SessionContainer>;
+        content = <SessionContainer title="Perdão" onComplete={handleSessionComplete}><ForgivenessSession /></SessionContainer>;
+        break;
       case "session-emotional-freedom":
-        return <SessionContainer title="Liberdade Emocional" onComplete={handleSessionComplete}><EmotionalFreedomSession /></SessionContainer>;
+        content = <SessionContainer title="Liberdade Emocional" onComplete={handleSessionComplete}><EmotionalFreedomSession /></SessionContainer>;
+        break;
       case "session-gratitude":
-        return <SessionContainer title="Gratidão" onComplete={handleSessionComplete}><GratitudeSession /></SessionContainer>;
+        content = <SessionContainer title="Gratidão" onComplete={handleSessionComplete}><GratitudeSession /></SessionContainer>;
+        break;
       case "session-intuition":
-        return <SessionContainer title="Intuição" onComplete={handleSessionComplete}><IntuitionSession /></SessionContainer>;
+        content = <SessionContainer title="Intuição" onComplete={handleSessionComplete}><IntuitionSession /></SessionContainer>;
+        break;
       case "session-sacred-body":
-        return <SessionContainer title="Corpo Sagrado" onComplete={handleSessionComplete}><SacredBodySession /></SessionContainer>;
+        content = <SessionContainer title="Corpo Sagrado" onComplete={handleSessionComplete}><SacredBodySession /></SessionContainer>;
+        break;
       case "session-release":
-        return <SessionContainer title="Desapego" onComplete={handleSessionComplete}><ReleaseSession /></SessionContainer>;
+        content = <SessionContainer title="Desapego" onComplete={handleSessionComplete}><ReleaseSession /></SessionContainer>;
+        break;
       case "session-nature-connection":
-        return <SessionContainer title="Conexão com a Natureza" onComplete={handleSessionComplete}><NatureConnectionSession /></SessionContainer>;
+        content = <SessionContainer title="Conexão com a Natureza" onComplete={handleSessionComplete}><NatureConnectionSession /></SessionContainer>;
+        break;
       default:
-        return <WelcomeScreen onStart={handleStart} />;
+        content = <WelcomeScreen onStart={handleStart} />;
+        break;
     }
+    
+    return (
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-center min-h-screen p-4">
+            {content}
+        </div>
+    );
   };
   
-  const isMapStep = step === 'map';
-
   return (
-    <main className={cn(
-      "w-full bg-background text-foreground overflow-hidden",
-       "map-background"
-    )}>
-      <div className={cn(
-        "relative z-10 w-full h-full", 
-        !isMapStep ? "flex flex-col items-center justify-center min-h-screen p-4" : "",
-        step === 'welcome' && "min-h-screen flex flex-col items-center justify-center"
-      )}>
-        {renderStep()}
-      </div>
+    <main className="w-full bg-background text-foreground overflow-hidden map-background">
+      {renderContent()}
     </main>
   );
 }
