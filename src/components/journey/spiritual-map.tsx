@@ -41,7 +41,7 @@ export const paths = [
 
 
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
-  const [scale, setScale] = useState(0.5);
+  const [scale, setScale] = useState(0.7);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapContentRef = useRef<HTMLDivElement>(null);
   
@@ -85,7 +85,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   
   const handleZoom = (direction: 'in' | 'out') => {
     setScale(prevScale => {
-        const newScale = direction === 'in' ? Math.min(prevScale * 1.2, 3) : Math.max(prevScale / 1.2, 0.5);
+        const newScale = direction === 'in' ? Math.min(prevScale * 1.2, 1.5) : Math.max(prevScale / 1.2, 0.5);
         return newScale;
     });
   };
@@ -139,8 +139,8 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
           ref={mapContentRef}
           className="relative transition-transform duration-300 ease-in-out"
           style={{
-            width: '200vw', 
-            height: '200vh',
+            width: '150vw', 
+            height: '150vh',
             transform: `scale(${scale})`,
             transformOrigin: 'center center',
           }}
@@ -185,12 +185,12 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                         )}>
                           <path.icon className={cn(
                             "text-white/90",
-                            (path as any).isCentral ? "w-12 h-12 md:w-16 md:h-16" : "w-8 h-8 md:w-10 md:h-10" 
+                            (path as any).isCentral ? "w-10 h-10 md:w-16 md:h-16" : "w-7 h-7 md:w-10 md:h-10" 
                            )} />
                         </div>
                         <span className={cn(
                             "font-headline text-white drop-shadow-lg",
-                             (path as any).isCentral ? "text-lg md:text-2xl" : "text-sm md:text-lg"
+                             (path as any).isCentral ? "text-base md:text-2xl" : "text-xs md:text-lg"
                         )}>{path.name}</span>
                       </button>
                     </TooltipTrigger>
