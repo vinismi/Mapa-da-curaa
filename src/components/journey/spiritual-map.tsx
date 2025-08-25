@@ -21,7 +21,7 @@ interface SpiritualMapProps {
 
 export const paths = [
   { name: "Saúde Espiritual", icon: HeartHandshake, description: "Meditações e práticas de cura energética.", top: "35%", left: "48%" },
-  { name: "Terapeuta Virtual", icon: Bot, description: "Converse com seu guia sobre qualquer assunto.", top: "50%", left: "50%", isCentral: true },
+  { name: "Terapeuta Virtual", icon: Bot, description: "Converse com seu guia sobre qualquer assunto.", top: "80%", left: "85%" },
   { name: "Relacionais", icon: Heart, description: "Técnicas para cura emocional e relacionamentos.", top: "50%", left: "30%" },
   { name: "Sabedoria Ancestral", icon: ScrollText, description: "Rituais e ensinamentos antigos.", top: "85%", left: "60%" },
   { name: 'Criatividade e Expressão', icon: Paintbrush, description: 'Desperte seu potencial criativo e expressivo.', top: "18%", left: "33%" },
@@ -180,17 +180,17 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                         <div className={cn(
                           "p-2 bg-black/20 dark:bg-card/30 rounded-full shadow-lg border-2 border-primary/20 backdrop-blur-sm",
                           "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50",
-                           path.isCentral ? "animate-pulse-slow" : "",
+                           (path as any).isCentral ? "animate-pulse-slow" : "",
                           completedPaths.includes(path.name) && "border-amber-400 border-4 animate-none"
                         )}>
                           <path.icon className={cn(
                             "text-white/90",
-                            path.isCentral ? "w-12 h-12 md:w-16 md:h-16" : "w-8 h-8 md:w-10 md:h-10" 
+                            (path as any).isCentral ? "w-12 h-12 md:w-16 md:h-16" : "w-8 h-8 md:w-10 md:h-10" 
                            )} />
                         </div>
                         <span className={cn(
                             "font-headline text-white drop-shadow-lg",
-                             path.isCentral ? "text-lg md:text-2xl" : "text-sm md:text-lg"
+                             (path as any).isCentral ? "text-lg md:text-2xl" : "text-sm md:text-lg"
                         )}>{path.name}</span>
                       </button>
                     </TooltipTrigger>
@@ -216,3 +216,5 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     </div>
   );
 }
+
+    
