@@ -49,7 +49,7 @@ Engage in a continuous, natural conversation. Use the history to understand the 
 
 Here is the history of your conversation so far:
 {{#each history}}
-  {{#if (eq role "user")}}
+  {{#if (eq this.role "user")}}
 User: {{{this.content}}}
   {{else}}
 You: {{{this.content}}}
