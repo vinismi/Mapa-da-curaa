@@ -75,13 +75,16 @@ export default function ProsperitySession() {
                 }
                 return { role: 'model', content: contentString };
             }
-            return { role: msg.role, content: msg.content as string };
-        }).filter(m => m.role === 'user' || m.role === 'model');
+            if (msg.role === 'user') {
+                 return { role: 'user', content: msg.content as string };
+            }
+            return null;
+        }).filter(m => m !== null) as {role: 'user' | 'model', content: string}[];
 
 
       const response = await generateAffirmations({ 
           affirmations: values.message,
-          history: historyForAI.map(m => ({role: m.role as 'user' | 'model', content: m.content}))
+          history: historyForAI
        });
 
        const aiMessage: Message = {role: "model", content: response};
