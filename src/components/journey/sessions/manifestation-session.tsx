@@ -149,11 +149,11 @@ export default function ManifestationSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">A manifestação é uma prática de alinhamento diário. Para te apoiar, preparei um material com 3 exercícios poderosos para manter sua vibração elevada. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">A manifestação é uma prática de alinhamento diário. Para te apoiar, preparei um material com 3 exercícios poderosos para manter sua vibração elevada. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/1HG6Bypksz8JbC1WqrAQUarQ_AffLmoGZ/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

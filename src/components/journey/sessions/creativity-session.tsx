@@ -123,11 +123,11 @@ export default function CreativitySession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">Para aprofundar ainda mais, preparei um material com 5 exercícios diários para manter seu canal criativo aberto. Clique no botão abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">Para aprofundar ainda mais, preparei um material com 5 exercícios diários para manter seu canal criativo aberto. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/1hUOj4nshqx8uCYcoOBg36Uktpljaa2pe/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

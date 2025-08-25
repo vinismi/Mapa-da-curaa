@@ -144,11 +144,11 @@ export default function EmotionalFreedomSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">A liberdade é uma prática constante. Para te apoiar, preparei um material com técnicas diárias para manter seu estado de leveza e soberania. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">A liberdade é uma prática constante. Para te apoiar, preparei um material com técnicas diárias para manter seu estado de leveza e soberania. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/12z_yfT79yN0VJecOvq19Xz3vEKDdgufw/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

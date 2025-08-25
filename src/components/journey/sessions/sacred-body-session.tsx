@@ -141,11 +141,11 @@ export default function SacredBodySession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">A relação com o corpo é construída no dia a dia. Para te apoiar, preparei um material com 3 receitas de banhos energéticos para nutrir corpo e alma. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">A relação com o corpo é construída no dia a dia. Para te apoiar, preparei um material com 3 receitas de banhos energéticos para nutrir corpo e alma. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/135EVgWW5VB5K2rd9HE82BZFvSdQ7FBtq/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

@@ -143,11 +143,11 @@ export default function SelfLoveSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">Para florescer ainda mais, preparei um guia com 7 afirmações diárias para fortalecer sua autoestima. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">Para florescer ainda mais, preparei um guia com 7 afirmações diárias para fortalecer sua autoestima. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/187vuCc-XS7-BJ_Wpv76owpFwhAvHwQvN/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

@@ -141,11 +141,11 @@ export default function InnerHealingSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">A cura é um processo contínuo. Para te apoiar, preparei um material com práticas diárias para integrar a compaixão em sua vida. Clique no botão abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">A cura é um processo contínuo. Para te apoiar, preparei um material com práticas diárias para integrar a compaixão em sua vida. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/1ig8d_A9CEW8bscqWKAHhNUkRUIxHfGHJ/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

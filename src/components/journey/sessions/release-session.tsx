@@ -142,11 +142,11 @@ export default function ReleaseSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">O desapego é uma prática contínua. Para te apoiar, preparei um material com um exercício de 'limpeza de armário' mental e físico. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">O desapego é uma prática contínua. Para te apoiar, preparei um material com um exercício de 'limpeza de armário' mental e físico. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/1ZVvfgi4szU3EmJaQZkKFxUXkWH-y_Apy/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

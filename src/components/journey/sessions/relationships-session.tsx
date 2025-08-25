@@ -125,11 +125,11 @@ export default function RelationshipsSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">A qualidade de suas relações começa na relação que você tem consigo mesmo(a). Para aprofundar, preparei um material sobre as 5 linguagens do amor. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">A qualidade de suas relações começa na relação que você tem consigo mesmo(a). Para aprofundar, preparei um material sobre as 5 linguagens do amor. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/18T9th9KG-K8h-aD0qMRA3HNezbCxBHhV/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

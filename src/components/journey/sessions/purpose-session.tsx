@@ -159,11 +159,11 @@ export default function PurposeSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">Para aprofundar ainda mais, preparei um material sobre como integrar seu arquétipo no dia a dia. Clique no botão abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">Para aprofundar ainda mais, preparei um material sobre como integrar seu arquétipo no dia a dia. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/1qGqYurJusjyuhuEoxZqz6KbFBtQNNgn5/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

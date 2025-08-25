@@ -141,11 +141,11 @@ export default function ForgivenessSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">O perdão é uma prática diária. Para te apoiar, preparei um material com 3 exercícios para cultivar o perdão no dia a dia. Clique abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">O perdão é uma prática diária. Para te apoiar, preparei um material com 3 exercícios para cultivar o perdão no dia a dia. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/11fnLWc_yAPTJw3xXspKCXjAiBH65ZDaZ/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )

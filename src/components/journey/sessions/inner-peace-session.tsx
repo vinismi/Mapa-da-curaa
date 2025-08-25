@@ -142,11 +142,11 @@ export default function InnerPeaceSession() {
                         <CardTitle className="text-primary/90">Próximos Passos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-foreground/80">Para aprofundar ainda mais, preparei um material exclusivo para você sobre como criar um santuário de paz em sua casa. Clique no botão abaixo para acessar.</p>
+                        <p className="text-foreground/80 mb-4">Para aprofundar ainda mais, preparei um material exclusivo para você sobre como criar um santuário de paz em sua casa. Acesse abaixo:</p>
+                        <div className="aspect-video w-full">
+                           <iframe src="https://drive.google.com/file/d/1ZX5gpEVNppvSoO57aIyhmclWvlbflCrA/preview" className="w-full h-full" allow="autoplay"></iframe>
+                        </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button onClick={() => alert("Redirecionando para o material... (Placeholder)")} className="w-full">Acessar Material Complementar</Button>
-                    </CardFooter>
                 </Card>
             </div>
         )
