@@ -29,8 +29,8 @@ export default function ProsperitySession() {
     {
         role: "model",
         content: {
-            advice: "Bem-vindo(a) ao seu espaço sagrado de prosperidade. Estou aqui para te ouvir. O que pesa em seu coração ou o que você deseja manifestar? Sinta-se à vontade para compartilhar seus pensamentos, medos ou afirmações.",
-            meditation: "Para começar, respire fundo. Coloque a mão sobre o coração e sinta sua batida. Você é um ser de imenso valor, digno de toda a abundância que o universo tem a oferecer. Sinta essa verdade por um instante."
+            response: "Bem-vindo(a) ao seu espaço sagrado de prosperidade. Estou aqui para te ouvir. O que pesa em seu coração ou o que você deseja manifestar? Sinta-se à vontade para compartilhar seus pensamentos, medos ou afirmações.",
+            practical_exercise: "Para começar, respire fundo. Coloque a mão sobre o coração e sinta sua batida. Você é um ser de imenso valor, digno de toda a abundância que o universo tem a oferecer. Sinta essa verdade por um instante."
         }
     }
   ]);
@@ -68,7 +68,11 @@ export default function ProsperitySession() {
         const historyForAI = messages.map(msg => {
             if (msg.role === 'model' && typeof msg.content === 'object') {
                 const modelContent = msg.content as GenerateAffirmationsOutput;
-                return { role: 'model', content: `Advice: ${modelContent.advice} Meditation: ${modelContent.meditation}` };
+                let contentString = modelContent.response;
+                if (modelContent.practical_exercise) {
+                    contentString += `\n\nExercise: ${modelContent.practical_exercise}`;
+                }
+                return { role: 'model', content: contentString };
             }
             return { role: 'user', content: msg.content as string };
         }).filter(m => m.role === 'user' || m.role === 'model');
@@ -76,7 +80,7 @@ export default function ProsperitySession() {
 
       const response = await generateAffirmations({ 
           affirmations: values.message,
-          history: historyForAI
+          history: historyForAI.map(m => ({role: m.role, content: m.content as string}))
        });
 
        const aiMessage: Message = {role: "model", content: response};
@@ -123,11 +127,13 @@ export default function ProsperitySession() {
                                 </Avatar>
                                 <div className="space-y-3">
                                     <div className="p-3 rounded-lg bg-card/50 max-w-md text-sm text-foreground/90">
-                                        <p>{content.advice}</p>
+                                        <p>{content.response}</p>
                                     </div>
+                                    {content.practical_exercise && (
                                      <div className="p-3 rounded-lg border border-primary/20 bg-primary/10 max-w-md text-xs text-foreground/80 italic">
-                                        <p>{content.meditation}</p>
+                                        <p>{content.practical_exercise}</p>
                                     </div>
+                                    )}
                                 </div>
                             </div>
                         )
