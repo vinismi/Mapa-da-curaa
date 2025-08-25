@@ -42,6 +42,7 @@ export const paths = [
 
 export default function SpiritualMap({ userName, onSelectPath, completedPaths }: SpiritualMapProps) {
   const [scale, setScale] = useState(0.7);
+  const [isMounted, setIsMounted] = useState(false);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapContentRef = useRef<HTMLDivElement>(null);
   
@@ -53,7 +54,6 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   const handleMouseDown = (e: React.MouseEvent) => {
     const container = mapContainerRef.current;
     if (!container) return;
-    // Prevent starting a drag on a button
     if ((e.target as HTMLElement).closest('button')) {
       return;
     }
@@ -90,8 +90,9 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     });
   };
 
-  // Center map on initial load
+  // Center map on initial load and handle hydration
   useEffect(() => {
+    setIsMounted(true);
     const container = mapContainerRef.current;
     const content = mapContentRef.current;
     if (container && content) {
@@ -145,64 +146,68 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
             transformOrigin: 'center center',
           }}
         >
-          <div
-            className="absolute inset-0 w-full h-full"
-            style={{
-              backgroundImage: "url('https://i.imgur.com/XPdvIuJ.jpeg')",
-              backgroundSize: 'cover',
-              backgroundPosition: 'center center'
-            }}
-          />
+        {isMounted && (
+          <>
+            <div
+                className="absolute inset-0 w-full h-full"
+                style={{
+                backgroundImage: "url('https://i.imgur.com/XPdvIuJ.jpeg')",
+                backgroundSize: 'cover',
+                backgroundPosition: 'center center'
+                }}
+            />
 
-          <TooltipProvider delayDuration={100}>
-            <div className="relative w-full h-full">
-              {paths.map((path) => (
-                <div 
-                    key={path.name} 
-                    className="absolute group" 
-                    style={{ 
-                        top: path.top, 
-                        left: path.left,
-                        transform: `translate(-50%, -50%) scale(${1 / scale})`,
-                        transformOrigin: 'center center',
-                        transition: 'transform 0.3s ease-in-out',
-                    }}
-                >
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        onClick={() => onSelectPath(path.name as Path)}
-                        className={cn(
-                          "flex flex-col items-center gap-1",
-                          "transition-all duration-300 ease-in-out transform hover:scale-110 focus:outline-none"
-                        )}
-                      >
-                        <div className={cn(
-                          "p-2 bg-black/20 dark:bg-card/30 rounded-full shadow-lg border-2 border-primary/20 backdrop-blur-sm",
-                          "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50",
-                           (path as any).isCentral ? "animate-pulse-slow" : "",
-                          completedPaths.includes(path.name) && "border-amber-400 border-4 animate-none"
-                        )}>
-                          <path.icon className={cn(
-                            "text-white/90",
-                            (path as any).isCentral ? "w-10 h-10 md:w-16 md:h-16" : "w-7 h-7 md:w-10 md:h-10" 
-                           )} />
-                        </div>
-                        <span className={cn(
-                            "font-headline text-white drop-shadow-lg",
-                             (path as any).isCentral ? "text-base md:text-2xl" : "text-xs md:text-lg"
-                        )}>{path.name}</span>
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 z-50 text-xs md:text-sm">
-                      <p className="font-headline">{path.name}</p>
-                      <p className="text-muted-foreground">{path.description}</p>
-                    </TooltipContent>
-                  </Tooltip>
+            <TooltipProvider delayDuration={100}>
+                <div className="relative w-full h-full">
+                {paths.map((path) => (
+                    <div 
+                        key={path.name} 
+                        className="absolute group" 
+                        style={{ 
+                            top: path.top, 
+                            left: path.left,
+                            transform: `translate(-50%, -50%) scale(${1 / scale})`,
+                            transformOrigin: 'center center',
+                            transition: 'transform 0.3s ease-in-out',
+                        }}
+                    >
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                        <button
+                            onClick={() => onSelectPath(path.name as Path)}
+                            className={cn(
+                            "flex flex-col items-center gap-1",
+                            "transition-all duration-300 ease-in-out transform hover:scale-110 focus:outline-none"
+                            )}
+                        >
+                            <div className={cn(
+                            "p-2 bg-black/20 dark:bg-card/30 rounded-full shadow-lg border-2 border-primary/20 backdrop-blur-sm",
+                            "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50",
+                            (path as any).isCentral ? "animate-pulse-slow" : "",
+                            completedPaths.includes(path.name) && "border-amber-400 border-4 animate-none"
+                            )}>
+                            <path.icon className={cn(
+                                "text-white/90",
+                                (path as any).isCentral ? "w-10 h-10 md:w-16 md:h-16" : "w-7 h-7 md:w-10 md:h-10" 
+                                )} />
+                            </div>
+                            <span className={cn(
+                                "font-headline text-white drop-shadow-lg",
+                                (path as any).isCentral ? "text-base md:text-2xl" : "text-xs md:text-lg"
+                            )}>{path.name}</span>
+                        </button>
+                        </TooltipTrigger>
+                        <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 z-50 text-xs md:text-sm">
+                        <p className="font-headline">{path.name}</p>
+                        <p className="text-muted-foreground">{path.description}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                    </div>
+                ))}
                 </div>
-              ))}
-            </div>
-          </TooltipProvider>
+            </TooltipProvider>
+            </>
+          )}
         </div>
       </div>
       <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
@@ -216,5 +221,3 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
     </div>
   );
 }
-
-    
