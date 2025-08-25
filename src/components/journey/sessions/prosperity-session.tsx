@@ -29,8 +29,8 @@ export default function ProsperitySession() {
     {
         role: "model",
         content: {
-            response: "Bem-vindo(a) ao seu espaço sagrado de prosperidade. Estou aqui para te ouvir. O que pesa em seu coração ou o que você deseja manifestar? Sinta-se à vontade para compartilhar seus pensamentos, medos ou afirmações.",
-            practical_exercise: "Para começar, respire fundo. Coloque a mão sobre o coração e sinta sua batida. Você é um ser de imenso valor, digno de toda a abundância que o universo tem a oferecer. Sinta essa verdade por um instante."
+            response: "Bem-vindo(a) ao seu espaço sagrado. Sou sua terapeuta virtual, um guia aqui para te ouvir com o coração aberto, sem julgamentos. O que você gostaria de compartilhar hoje? Pode ser uma dúvida, um medo, uma alegria, ou qualquer coisa que esteja em sua mente.",
+            practical_exercise: "Para começar, respire fundo. Sinta o ar preenchendo seus pulmões e, ao soltar, libere qualquer tensão. Saiba que este é um lugar seguro. Estou aqui para você."
         }
     }
   ]);
@@ -60,12 +60,13 @@ export default function ProsperitySession() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     const userMessage: Message = { role: "user", content: values.message };
-    setMessages(prev => [...prev, userMessage, {role: "loading", content: ""}]);
+    const currentMessages = [...messages, userMessage];
+    setMessages([...currentMessages, {role: "loading", content: ""}]);
 
     form.reset();
 
     try {
-        const historyForAI = messages.map(msg => {
+        const historyForAI = currentMessages.map(msg => {
             if (msg.role === 'model' && typeof msg.content === 'object') {
                 const modelContent = msg.content as GenerateAffirmationsOutput;
                 let contentString = modelContent.response;
@@ -74,13 +75,13 @@ export default function ProsperitySession() {
                 }
                 return { role: 'model', content: contentString };
             }
-            return { role: 'user', content: msg.content as string };
+            return { role: msg.role, content: msg.content as string };
         }).filter(m => m.role === 'user' || m.role === 'model');
 
 
       const response = await generateAffirmations({ 
           affirmations: values.message,
-          history: historyForAI.map(m => ({role: m.role, content: m.content as string}))
+          history: historyForAI.map(m => ({role: m.role as 'user' | 'model', content: m.content}))
        });
 
        const aiMessage: Message = {role: "model", content: response};
@@ -93,7 +94,7 @@ export default function ProsperitySession() {
         title: "Erro ao contatar o guia",
         description: "Houve um problema com sua conexão. Por favor, tente novamente.",
       });
-      setMessages(prev => prev.filter(m => m.role !== 'loading'));
+      setMessages(prev => prev.filter(m => m.role !== 'loading' && m.role !== 'user' || (m.role === 'user' && m.content !== values.message)));
     } finally {
       setIsLoading(false);
     }
@@ -127,11 +128,11 @@ export default function ProsperitySession() {
                                 </Avatar>
                                 <div className="space-y-3">
                                     <div className="p-3 rounded-lg bg-card/50 max-w-md text-sm text-foreground/90">
-                                        <p>{content.response}</p>
+                                        <p className="whitespace-pre-line">{content.response}</p>
                                     </div>
                                     {content.practical_exercise && (
                                      <div className="p-3 rounded-lg border border-primary/20 bg-primary/10 max-w-md text-xs text-foreground/80 italic">
-                                        <p>{content.practical_exercise}</p>
+                                        <p className="whitespace-pre-line">{content.practical_exercise}</p>
                                     </div>
                                     )}
                                 </div>
