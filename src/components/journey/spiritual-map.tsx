@@ -2,7 +2,7 @@
 "use client";
 
 import type { Path } from "@/app/page";
-import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, Bird, PersonStanding, HeartCrack, Minus, Plus } from "lucide-react";
+import { Coins, Heart, ScrollText, Paintbrush, LocateFixed, HeartHandshake, Wind, Sparkles, Bird, PersonStanding, HeartCrack, Minus, Plus, Bot } from "lucide-react";
 import SelfLoveIcon from "../icons/self-love-icon";
 import GratitudeIcon from "../icons/gratitude-icon";
 import IntuitionIcon from "../icons/intuition-icon";
@@ -21,7 +21,7 @@ interface SpiritualMapProps {
 
 export const paths = [
   { name: "Saúde Espiritual", icon: HeartHandshake, description: "Meditações e práticas de cura energética.", top: "35%", left: "48%" },
-  { name: "Prosperidade", icon: Coins, description: "Exercícios para desbloqueio de abundância.", top: "78%", left: "83%" },
+  { name: "Terapeuta Virtual", icon: Bot, description: "Converse com seu guia sobre qualquer assunto.", top: "50%", left: "50%", isCentral: true },
   { name: "Relacionais", icon: Heart, description: "Técnicas para cura emocional e relacionamentos.", top: "50%", left: "30%" },
   { name: "Sabedoria Ancestral", icon: ScrollText, description: "Rituais e ensinamentos antigos.", top: "85%", left: "60%" },
   { name: 'Criatividade e Expressão', icon: Paintbrush, description: 'Desperte seu potencial criativo e expressivo.', top: "18%", left: "33%" },
@@ -118,7 +118,7 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
   
   return (
     <div className="w-full h-screen flex flex-col overflow-hidden relative">
-      <div className="text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm z-20 py-2 md:py-3">
+      <div className="text-center bg-gradient-to-b from-black/50 via-black/20 to-transparent backdrop-blur-sm z-20 py-3">
         <h1 className="font-headline text-white/90 text-4xl md:text-5xl mb-1 animate-fade-in-up drop-shadow-2xl">
           O Mapa da Cura
         </h1>
@@ -179,12 +179,19 @@ export default function SpiritualMap({ userName, onSelectPath, completedPaths }:
                       >
                         <div className={cn(
                           "p-2 bg-black/20 dark:bg-card/30 rounded-full shadow-lg border-2 border-primary/20 backdrop-blur-sm",
-                          "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50 animate-pulse-slow",
+                          "group-hover:shadow-2xl group-hover:shadow-primary/40 group-hover:border-primary/50",
+                           path.isCentral ? "animate-pulse-slow" : "",
                           completedPaths.includes(path.name) && "border-amber-400 border-4 animate-none"
                         )}>
-                          <path.icon className="w-8 h-8 md:w-10 md:h-10 text-white/90" />
+                          <path.icon className={cn(
+                            "text-white/90",
+                            path.isCentral ? "w-12 h-12 md:w-16 md:h-16" : "w-8 h-8 md:w-10 md:h-10" 
+                           )} />
                         </div>
-                        <span className="font-headline text-white text-sm md:text-lg drop-shadow-lg">{path.name}</span>
+                        <span className={cn(
+                            "font-headline text-white drop-shadow-lg",
+                             path.isCentral ? "text-lg md:text-2xl" : "text-sm md:text-lg"
+                        )}>{path.name}</span>
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side={getTooltipSide(path.top, path.left)} className="border-2 border-primary/30 bg-background/90 z-50 text-xs md:text-sm">

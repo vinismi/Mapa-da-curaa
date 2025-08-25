@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import WelcomeScreen from "@/components/journey/welcome-screen";
 import SpiritualMap from "@/components/journey/spiritual-map";
 import SessionContainer from "@/components/journey/session-container";
@@ -51,7 +51,7 @@ export type JourneyStep =
 
 export type Path = 
   | "Saúde Espiritual" 
-  | "Prosperidade" 
+  | "Terapeuta Virtual" 
   | "Relacionais" 
   | "Sabedoria Ancestral"
   | "Criatividade e Expressão"
@@ -85,7 +85,7 @@ export default function Home() {
       case "Saúde Espiritual":
         setStep("session-health");
         break;
-      case "Prosperidade":
+      case "Terapeuta Virtual":
         setStep("session-prosperity");
         break;
       case "Relacionais":
@@ -166,7 +166,7 @@ export default function Home() {
       case "session-health":
         return <SessionContainer title="Saúde Espiritual" onComplete={handleSessionComplete}><HealthSession /></SessionContainer>;
       case "session-prosperity":
-        return <SessionContainer title="Prosperidade" onComplete={handleSessionComplete}><ProsperitySession /></SessionContainer>;
+        return <SessionContainer title="Terapeuta Virtual" onComplete={handleSessionComplete}><ProsperitySession /></SessionContainer>;
       case "session-relationships":
         return <SessionContainer title="Relacionais" onComplete={handleSessionComplete}><RelationshipsSession /></SessionContainer>;
       case "session-wisdom":
