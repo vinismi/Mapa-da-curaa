@@ -49,18 +49,18 @@ Engage in a continuous, natural conversation. Use the history to understand the 
 
 Here is the history of your conversation so far:
 {{#each history}}
-  {{#if (this.role === 'user')}}
-      User: {{{this.content}}}
-  {{else}}
-      You: {{{this.content}}}
-  {{/if}}
+    {{#if (eq role "user")}}
+        User: {{{this.content}}}
+    {{else}}
+        You: {{{this.content}}}
+    {{/if}}
 {{/each}}
 
 This is the user's latest message:
 "{{{affirmations}}}"
 
 Based on their message and the conversation history, provide a response with two parts:
-1.  **Response:** Directly and sincerely address their statement or question. Listen actively. Offer a fresh perspective, a word of encouragement, a clarifying question, or a gentle challenge to მათი limiting beliefs. Your main goal is to make them feel heard, understood, and supported.
+1.  **Response:** Directly and sincerely address their statement or question. Listen actively. Offer a fresh perspective, a word of encouragement, a clarifying question, or a gentle challenge to their limiting beliefs. Your main goal is to make them feel heard, understood, and supported.
 2.  **Practical Exercise (Optional):** If, and only if, it feels natural and relevant to the conversation, provide a short, simple, and actionable meditation script, a small ritual, or a practical exercise they can perform.
 
 Format your entire response as a single JSON object that strictly adheres to the output schema.`,
