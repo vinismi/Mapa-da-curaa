@@ -24,6 +24,7 @@ const GenerateAffirmationsInputSchema = z.object({
       'User-provided affirmations, questions, or feelings.'
     ),
     history: z.array(MessageSchema).optional().describe("The previous conversation history."),
+    historyString: z.string().optional().describe("The formatted conversation history string."),
 });
 export type GenerateAffirmationsInput = z.infer<typeof GenerateAffirmationsInputSchema>;
 
@@ -48,13 +49,7 @@ Introduce yourself in the first interaction as their virtual therapist, ready to
 Engage in a continuous, natural conversation. Use the history to understand the context and build upon it, but avoid repeating yourself.
 
 Here is the history of your conversation so far:
-{{#each history}}
-  {{#if this.role == 'user'}}
-User: {{{this.content}}}
-  {{else}}
-You: {{{this.content}}}
-  {{/if}}
-{{/each}}
+{{{historyString}}}
 
 This is the user's latest message:
 "{{{affirmations}}}"
@@ -73,12 +68,12 @@ const generateAffirmationsFlow = ai.defineFlow(
     outputSchema: GenerateAffirmationsOutputSchema,
   },
   async input => {
-    const historyForPrompt = input.history?.map(msg => ({
-        role: msg.role,
-        content: msg.content,
-    })) || [];
+    const historyString = input.history?.map(msg => {
+        if (msg.role === 'user') return `User: ${msg.content}`;
+        return `You: ${msg.content}`;
+    }).join('\n') || "";
     
-    const {output} = await prompt({...input, history: historyForPrompt});
+    const {output} = await prompt({...input, history: undefined, historyString: historyString});
     return output!;
   }
 );
