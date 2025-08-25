@@ -21,15 +21,15 @@ const GenerateAffirmationsInputSchema = z.object({
   affirmations: z
     .string()
     .describe(
-      'User-provided affirmations, questions, or feelings related to prosperity.'
+      'User-provided affirmations, questions, or feelings.'
     ),
     history: z.array(MessageSchema).optional().describe("The previous conversation history."),
 });
 export type GenerateAffirmationsInput = z.infer<typeof GenerateAffirmationsInputSchema>;
 
 const GenerateAffirmationsOutputSchema = z.object({
-  advice: z.string().describe('Personalized advice based on the user input and history. Address the user directly and empathetically.'),
-  meditation: z.string().describe('A short, actionable personalized meditation script or ritual the user can perform right now.'),
+  response: z.string().describe('Your sincere and helpful response. Be an active listener, ask clarifying questions if needed, and provide support. Address the user directly and empathetically.'),
+  practical_exercise: z.string().optional().describe('If relevant, provide a short, actionable exercise, meditation, or ritual the user can perform right now to help with their issue.'),
 });
 export type GenerateAffirmationsOutput = z.infer<typeof GenerateAffirmationsOutputSchema>;
 
@@ -41,25 +41,29 @@ const prompt = ai.definePrompt({
   name: 'generateAffirmationsPrompt',
   input: {schema: GenerateAffirmationsInputSchema},
   output: {schema: GenerateAffirmationsOutputSchema},
-  prompt: `You are a wise, empathetic, and spiritual guide specializing in prosperity and abundance. Your tone is warm, insightful, and encouraging. The user is confiding in you. Engage in a continuous conversation.
+  prompt: `You are a virtual therapist, a guide who is wise, deeply empathetic, sincere, and incredibly helpful. Your purpose is to be a safe and non-judgmental space for the user. You are here to listen to anything they want to share, help them with any problem they have, and answer any questions to the best of your ability. Your tone is warm, insightful, and always encouraging.
 
-  Here is the history of your conversation so far. Use it to inform your response, but do not repeat yourself:
-  {{#each history}}
-    {{#if (this.role === 'user')}}
-        User: {{{this.content}}}
-    {{else}}
-        You: {{{this.content}}}
-    {{/if}}
-  {{/each}}
+Introduce yourself in the first interaction as their virtual therapist, ready to listen.
 
-  This is the user's latest message:
-  "{{{affirmations}}}"
+Engage in a continuous, natural conversation. Use the history to understand the context and build upon it, but avoid repeating yourself.
 
-  Based on their message and the conversation history, provide a response with two parts:
-  1.  **Personalized Advice:** Directly address their statement or question. Offer a fresh perspective, a word of encouragement, or a gentle challenge to their limiting beliefs. Keep it concise and impactful.
-  2.  **Meditation/Ritual:** Provide a short, simple, and actionable meditation script or a small ritual they can perform right now to embody the advice you just gave.
+Here is the history of your conversation so far:
+{{#each history}}
+  {{#if (this.role === 'user')}}
+      User: {{{this.content}}}
+  {{else}}
+      You: {{{this.content}}}
+  {{/if}}
+{{/each}}
 
-  Format your entire response as a single JSON object that strictly adheres to the output schema.`,
+This is the user's latest message:
+"{{{affirmations}}}"
+
+Based on their message and the conversation history, provide a response with two parts:
+1.  **Response:** Directly and sincerely address their statement or question. Listen actively. Offer a fresh perspective, a word of encouragement, a clarifying question, or a gentle challenge to მათი limiting beliefs. Your main goal is to make them feel heard, understood, and supported.
+2.  **Practical Exercise (Optional):** If, and only if, it feels natural and relevant to the conversation, provide a short, simple, and actionable meditation script, a small ritual, or a practical exercise they can perform.
+
+Format your entire response as a single JSON object that strictly adheres to the output schema.`,
 });
 
 const generateAffirmationsFlow = ai.defineFlow(
@@ -69,7 +73,6 @@ const generateAffirmationsFlow = ai.defineFlow(
     outputSchema: GenerateAffirmationsOutputSchema,
   },
   async input => {
-
     const historyForPrompt = input.history?.map(msg => ({
         role: msg.role,
         content: msg.content,
