@@ -84,49 +84,7 @@ export default function Home() {
   const [completedPaths, setCompletedPaths] = useState<string[]>([]);
   const [messages, setMessages] = useState<Message[]>([defaultInitialMessage]);
   const [isLoading, setIsLoading] = useState(false);
-  const [isStateLoaded, setIsStateLoaded] = useState(false);
   const { toast } = useToast();
-
-  // Load state from localStorage on initial render
-  useEffect(() => {
-    try {
-      const savedState = localStorage.getItem("mapa-da-cura-progress");
-      if (savedState) {
-        const { step, userName, completedPaths, messages } = JSON.parse(savedState);
-        if (step) setStep(step);
-        if (userName) setUserName(userName);
-        if (completedPaths) setCompletedPaths(completedPaths);
-        if (messages && messages.length > 0) {
-          setMessages(messages);
-        } else {
-          setMessages([defaultInitialMessage]);
-        }
-      }
-    } catch (error) {
-        console.error("Failed to load state from localStorage", error);
-        // If loading fails, clear the saved state to avoid loops
-        localStorage.removeItem("mapa-da-cura-progress");
-    } finally {
-        setIsStateLoaded(true);
-    }
-  }, []);
-
-  // Save state to localStorage whenever it changes
-  useEffect(() => {
-    if (!isStateLoaded) return; // Don't save initial default state
-    try {
-        const stateToSave = {
-            step,
-            userName,
-            completedPaths,
-            messages,
-        };
-        localStorage.setItem("mapa-da-cura-progress", JSON.stringify(stateToSave));
-    } catch (error) {
-        console.error("Failed to save state to localStorage", error);
-    }
-  }, [step, userName, completedPaths, messages, isStateLoaded]);
-
 
   const handleStart = (name: string) => {
     setUserName(name);
@@ -254,10 +212,6 @@ export default function Home() {
   }
   
   const renderContent = () => {
-    if (!isStateLoaded) {
-      return null; // or a loading spinner
-    }
-    
     if (step === 'map') {
         return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} completedPaths={completedPaths} />;
     }
