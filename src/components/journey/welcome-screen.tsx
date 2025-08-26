@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sparkles, Volume2, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
 
 interface WelcomeScreenProps {
   onStart: (name: string) => void;
@@ -47,17 +47,6 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
             Iniciar minha Jornada
             <ArrowRight className="ml-2"/>
         </Button>
-      </div>
-
-      <div className="mt-12 p-4 border-t border-dashed w-full max-w-2xl">
-        <div className="flex items-center justify-center space-x-3">
-          <Button variant="outline" size="icon" className="rounded-full" disabled>
-            <Volume2 className="h-5 w-5" />
-          </Button>
-          <blockquote className="text-base italic text-muted-foreground">
-            "Este é o primeiro passo para a sua transformação. Confie no caminho. Confie em si mesmo(a)."
-          </blockquote>
-        </div>
       </div>
     </div>
   );
