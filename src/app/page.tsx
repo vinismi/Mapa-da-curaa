@@ -51,7 +51,7 @@ export type JourneyStep =
 
 export type Path = 
   | "Saúde Espiritual" 
-  | "Terapeuta Virtual" 
+  | "Prosperidade" 
   | "Relacionais" 
   | "Sabedoria Ancestral"
   | "Criatividade e Expressão"
@@ -85,7 +85,7 @@ export default function Home() {
       case "Saúde Espiritual":
         setStep("session-health");
         break;
-      case "Terapeuta Virtual":
+      case "Prosperidade":
         setStep("session-prosperity");
         break;
       case "Relacionais":
@@ -172,7 +172,7 @@ export default function Home() {
         content = <SessionContainer title="Saúde Espiritual" onComplete={handleSessionComplete}><HealthSession /></SessionContainer>;
         break;
       case "session-prosperity":
-        content = <SessionContainer title="Terapeuta Virtual" onComplete={handleSessionComplete}><ProsperitySession /></SessionContainer>;
+        content = <SessionContainer title="Prosperidade" onComplete={handleSessionComplete}><ProsperitySession /></SessionContainer>;
         break;
       case "session-relationships":
         content = <SessionContainer title="Relacionais" onComplete={handleSessionComplete}><RelationshipsSession /></SessionContainer>;

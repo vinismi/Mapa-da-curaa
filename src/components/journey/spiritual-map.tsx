@@ -21,7 +21,7 @@ interface SpiritualMapProps {
 
 export const paths = [
   { name: "Saúde Espiritual", icon: HeartHandshake, description: "Meditações e práticas de cura energética.", top: "35%", left: "48%" },
-  { name: "Terapeuta Virtual", icon: Bot, description: "Converse com seu guia sobre qualquer assunto.", top: "80%", left: "85%", isCentral: true },
+  { name: "Prosperidade", icon: Coins, description: "Atraia abundância e bem-estar para sua vida.", top: "80%", left: "85%", isCentral: true },
   { name: "Relacionais", icon: Heart, description: "Técnicas para cura emocional e relacionamentos.", top: "50%", left: "30%" },
   { name: "Sabedoria Ancestral", icon: ScrollText, description: "Rituais e ensinamentos antigos.", top: "85%", left: "60%" },
   { name: 'Criatividade e Expressão', icon: Paintbrush, description: 'Desperte seu potencial criativo e expressivo.', top: "18%", left: "33%" },
