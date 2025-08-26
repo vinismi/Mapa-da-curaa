@@ -1,17 +1,15 @@
+
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { generateAffirmations, type GenerateAffirmationsOutput } from "@/ai/flows/generate-affirmations";
+import type { GenerateAffirmationsOutput } from "@/ai/flows/generate-affirmations";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
 import { Loader2, Send, Sparkles, Wand2 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -19,25 +17,19 @@ const formSchema = z.object({
   message: z.string().min(1, { message: "Por favor, escreva algo." }),
 });
 
-type Message = {
+export type Message = {
     role: "user" | "model" | "loading";
     content: string | GenerateAffirmationsOutput;
 }
 
-export default function ProsperitySession() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-        role: "model",
-        content: {
-            response: "Bem-vindo(a) ao seu espaço sagrado. Sou sua terapeuta virtual, um guia aqui para te ouvir com o coração aberto, sem julgamentos. O que você gostaria de compartilhar hoje? Pode ser uma dúvida, um medo, uma alegria, ou qualquer coisa que esteja em sua mente.",
-            practical_exercise: "Para começar, respire fundo. Sinta o ar preenchendo seus pulmões e, ao soltar, libere qualquer tensão. Saiba que este é um lugar seguro. Estou aqui para você."
-        }
-    }
-  ]);
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+interface ProsperitySessionProps {
+    messages: Message[];
+    onSubmit: (message: string) => Promise<void>;
+    isLoading: boolean;
+}
 
+export default function ProsperitySession({ messages, onSubmit, isLoading }: ProsperitySessionProps) {
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -47,7 +39,6 @@ export default function ProsperitySession() {
   });
 
   useEffect(() => {
-    // Scroll to bottom when messages change
     if (scrollAreaRef.current) {
         const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
         if (viewport) {
@@ -57,50 +48,9 @@ export default function ProsperitySession() {
   }, [messages]);
 
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsLoading(true);
-    const userMessage: Message = { role: "user", content: values.message };
-    const currentMessages = [...messages, userMessage];
-    setMessages([...currentMessages, {role: "loading", content: ""}]);
-
+  async function handleFormSubmit(values: z.infer<typeof formSchema>) {
+    await onSubmit(values.message);
     form.reset();
-
-    try {
-        const historyForAI = currentMessages.map(msg => {
-            if (msg.role === 'model' && typeof msg.content === 'object') {
-                const modelContent = msg.content as GenerateAffirmationsOutput;
-                let contentString = modelContent.response;
-                if (modelContent.practical_exercise) {
-                    contentString += `\n\nExercise: ${modelContent.practical_exercise}`;
-                }
-                return { role: 'model', content: contentString };
-            }
-            if (msg.role === 'user') {
-                 return { role: 'user', content: msg.content as string };
-            }
-            return null;
-        }).filter(m => m !== null) as {role: 'user' | 'model', content: string}[];
-
-
-      const response = await generateAffirmations({ 
-          affirmations: values.message,
-          history: historyForAI
-       });
-
-       const aiMessage: Message = {role: "model", content: response};
-       setMessages(prev => [...prev.filter(m => m.role !== 'loading'), aiMessage]);
-
-    } catch (error) {
-      console.error(error);
-      toast({
-        variant: "destructive",
-        title: "Erro ao contatar o guia",
-        description: "Houve um problema com sua conexão. Por favor, tente novamente.",
-      });
-      setMessages(prev => prev.filter(m => m.role !== 'loading' && m.role !== 'user' || (m.role === 'user' && m.content !== values.message)));
-    } finally {
-      setIsLoading(false);
-    }
   }
 
 
@@ -159,7 +109,7 @@ export default function ProsperitySession() {
        
        <div className="p-4 border-t border-primary/20">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-2">
+            <form onSubmit={form.handleSubmit(handleFormSubmit)} className="flex items-center gap-2">
               <FormField
                 control={form.control}
                 name="message"

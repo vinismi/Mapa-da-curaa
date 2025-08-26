@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import WelcomeScreen from "@/components/journey/welcome-screen";
 import SpiritualMap from "@/components/journey/spiritual-map";
 import SessionContainer from "@/components/journey/session-container";
-import ProsperitySession from "@/components/journey/sessions/prosperity-session";
+import ProsperitySession, { type Message } from "@/components/journey/sessions/prosperity-session";
 import HealthSession from "@/components/journey/sessions/health-session";
 import RelationshipsSession from "@/components/journey/sessions/relationships-session";
 import WisdomSession from "@/components/journey/sessions/wisdom-session";
@@ -23,8 +23,9 @@ import IntuitionSession from "@/components/journey/sessions/intuition-session";
 import SacredBodySession from "@/components/journey/sessions/sacred-body-session";
 import ReleaseSession from "@/components/journey/sessions/release-session";
 import NatureConnectionSession from "@/components/journey/sessions/nature-connection-session";
-import { cn } from "@/lib/utils";
 import { paths } from "@/components/journey/spiritual-map";
+import { generateAffirmations, GenerateAffirmationsOutput } from "@/ai/flows/generate-affirmations";
+import { useToast } from "@/hooks/use-toast";
 
 
 export type JourneyStep =
@@ -68,11 +69,64 @@ export type Path =
   | "Desapego"
   | "Conexão com a Natureza";
 
+const defaultInitialMessage: Message = {
+    role: "model",
+    content: {
+        response: "Bem-vindo(a) ao seu espaço sagrado. Sou sua terapeuta virtual, um guia aqui para te ouvir com o coração aberto, sem julgamentos. O que você gostaria de compartilhar hoje? Pode ser uma dúvida, um medo, uma alegria, ou qualquer coisa que esteja em sua mente.",
+        practical_exercise: "Para começar, respire fundo. Sinta o ar preenchendo seus pulmões e, ao soltar, libere qualquer tensão. Saiba que este é um lugar seguro. Estou aqui para você."
+    }
+};
+
 export default function Home() {
   const [step, setStep] = useState<JourneyStep>("welcome");
   const [userName, setUserName] = useState("");
   const [path, setPath] = useState<Path | null>(null);
   const [completedPaths, setCompletedPaths] = useState<string[]>([]);
+  const [messages, setMessages] = useState<Message[]>([defaultInitialMessage]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isStateLoaded, setIsStateLoaded] = useState(false);
+  const { toast } = useToast();
+
+  // Load state from localStorage on initial render
+  useEffect(() => {
+    try {
+      const savedState = localStorage.getItem("mapa-da-cura-progress");
+      if (savedState) {
+        const { step, userName, completedPaths, messages } = JSON.parse(savedState);
+        if (step) setStep(step);
+        if (userName) setUserName(userName);
+        if (completedPaths) setCompletedPaths(completedPaths);
+        if (messages && messages.length > 0) {
+          setMessages(messages);
+        } else {
+          setMessages([defaultInitialMessage]);
+        }
+      }
+    } catch (error) {
+        console.error("Failed to load state from localStorage", error);
+        // If loading fails, clear the saved state to avoid loops
+        localStorage.removeItem("mapa-da-cura-progress");
+    } finally {
+        setIsStateLoaded(true);
+    }
+  }, []);
+
+  // Save state to localStorage whenever it changes
+  useEffect(() => {
+    if (!isStateLoaded) return; // Don't save initial default state
+    try {
+        const stateToSave = {
+            step,
+            userName,
+            completedPaths,
+            messages,
+        };
+        localStorage.setItem("mapa-da-cura-progress", JSON.stringify(stateToSave));
+    } catch (error) {
+        console.error("Failed to save state to localStorage", error);
+    }
+  }, [step, userName, completedPaths, messages, isStateLoaded]);
+
 
   const handleStart = (name: string) => {
     setUserName(name);
@@ -135,6 +189,51 @@ export default function Home() {
         break;
     }
   }
+  
+  async function handleMessageSubmit(messageContent: string) {
+    setIsLoading(true);
+    const userMessage: Message = { role: "user", content: messageContent };
+    const currentMessages = [...messages, userMessage];
+    setMessages([...currentMessages, {role: "loading", content: ""}]);
+
+    try {
+        const historyForAI = currentMessages.map(msg => {
+            if (msg.role === 'model' && typeof msg.content === 'object') {
+                const modelContent = msg.content as GenerateAffirmationsOutput;
+                let contentString = modelContent.response;
+                if (modelContent.practical_exercise) {
+                    contentString += `\n\nExercise: ${modelContent.practical_exercise}`;
+                }
+                return { role: 'model', content: contentString };
+            }
+            if (msg.role === 'user') {
+                 return { role: 'user', content: msg.content as string };
+            }
+            return null;
+        }).filter(m => m !== null) as {role: 'user' | 'model', content: string}[];
+
+
+      const response = await generateAffirmations({ 
+          affirmations: messageContent,
+          history: historyForAI
+       });
+
+       const aiMessage: Message = {role: "model", content: response};
+       setMessages(prev => [...prev.filter(m => m.role !== 'loading'), aiMessage]);
+
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: "destructive",
+        title: "Erro ao contatar o guia",
+        description: "Houve um problema com sua conexão. Por favor, tente novamente.",
+      });
+      setMessages(prev => prev.filter(m => m.role !== 'loading' && m.role !== 'user' || (m.role === 'user' && m.content !== messageContent)));
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
 
   const handleSessionComplete = () => {
     let updatedCompletedPaths = completedPaths;
@@ -143,7 +242,6 @@ export default function Home() {
       setCompletedPaths(updatedCompletedPaths);
     }
     
-    // Check if all paths have been completed
     if (updatedCompletedPaths.length === paths.length) {
       setStep("bonus");
     } else {
@@ -154,8 +252,12 @@ export default function Home() {
   const handleBonusComplete = () => {
     setStep("map"); 
   }
-
+  
   const renderContent = () => {
+    if (!isStateLoaded) {
+      return null; // or a loading spinner
+    }
+    
     if (step === 'map') {
         return <SpiritualMap onSelectPath={handleSelectPath} userName={userName} completedPaths={completedPaths} />;
     }
@@ -172,7 +274,7 @@ export default function Home() {
         content = <SessionContainer title="Saúde Espiritual" onComplete={handleSessionComplete}><HealthSession /></SessionContainer>;
         break;
       case "session-prosperity":
-        content = <SessionContainer title="Prosperidade" onComplete={handleSessionComplete}><ProsperitySession /></SessionContainer>;
+        content = <SessionContainer title="Prosperidade" onComplete={handleSessionComplete}><ProsperitySession messages={messages} onSubmit={handleMessageSubmit} isLoading={isLoading} /></SessionContainer>;
         break;
       case "session-relationships":
         content = <SessionContainer title="Relacionais" onComplete={handleSessionComplete}><RelationshipsSession /></SessionContainer>;
