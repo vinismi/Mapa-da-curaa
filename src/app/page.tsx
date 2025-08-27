@@ -7,7 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { paths } from "@/components/journey/spiritual-map";
 import { generateAffirmations } from "@/ai/flows/generate-affirmations";
 import dynamic from "next/dynamic";
-import { Loader2 } from "lucide-react";
+import { Loader2, CheckCircle } from "lucide-react";
 
 // Dynamic Imports for Code Splitting
 const LoadingComponent = () => (
@@ -23,10 +23,8 @@ const ProsperitySession = dynamic(() => import('@/components/journey/sessions/pr
 const HealthSession = dynamic(() => import('@/components/journey/sessions/health-session'), { loading: () => <LoadingComponent /> });
 const RelationshipsSession = dynamic(() => import('@/components/journey/sessions/relationships-session'), { loading: () => <LoadingComponent /> });
 const WisdomSession = dynamic(() => import('@/components/journey/sessions/wisdom-session'), { loading: () => <LoadingComponent /> });
-const BonusScreen = dynamic(() => import('@/components/journey/bonus-screen'), { loading: () => <LoadingComponent /> });
-const InnerPeaceSession = dynamic(() => import('@/components/journey/sessions/inner-peace-session'), { loading: () => <LoadingComponent /> });
-const PurposeSession = dynamic(() => import('@/components/journey/sessions/purpose-session'), { loading: () => <LoadingComponent /> });
 const CreativitySession = dynamic(() => import('@/components/journey/sessions/creativity-session'), { loading: () => <LoadingComponent /> });
+const PurposeSession = dynamic(() => import('@/components/journey/sessions/purpose-session'), { loading: () => <LoadingComponent /> });
 const InnerHealingSession = dynamic(() => import('@/components/journey/sessions/inner-healing-session'), { loading: () => <LoadingComponent /> });
 const ForgivenessSession = dynamic(() => import('@/components/journey/sessions/forgiveness-session'), { loading: () => <LoadingComponent /> });
 const ManifestationSession = dynamic(() => import('@/components/journey/sessions/manifestation-session'), { loading: () => <LoadingComponent /> });
@@ -37,12 +35,12 @@ const IntuitionSession = dynamic(() => import('@/components/journey/sessions/int
 const SacredBodySession = dynamic(() => import('@/components/journey/sessions/sacred-body-session'), { loading: () => <LoadingComponent /> });
 const ReleaseSession = dynamic(() => import('@/components/journey/sessions/release-session'), { loading: () => <LoadingComponent /> });
 const NatureConnectionSession = dynamic(() => import('@/components/journey/sessions/nature-connection-session'), { loading: () => <LoadingComponent /> });
+const InnerPeaceSession = dynamic(() => import('@/components/journey/sessions/inner-peace-session'), { loading: () => <LoadingComponent /> });
 
 
 export type JourneyStep =
   | "welcome"
   | "map"
-  | "bonus"
   | "session-health"
   | "session-prosperity"
   | "session-relationships"
@@ -217,15 +215,20 @@ export default function Home() {
     }
     
     if (updatedCompletedPaths.length === paths.length) {
-      setStep("bonus");
-    } else {
-      setStep("map");
+       toast({
+        title: (
+          <div className="flex items-center gap-2">
+            <CheckCircle className="h-6 w-6 text-green-500" />
+            <span className="font-headline text-lg">Jornada Completa!</span>
+          </div>
+        ),
+        description: `Parabéns, ${userName}! Você percorreu todos os caminhos do Mapa da Cura. Que esta jornada continue a ecoar em sua vida.`,
+        duration: 8000,
+      });
     }
+    
+    setStep("map");
   };
-  
-  const handleBonusComplete = () => {
-    setStep("map"); 
-  }
   
   const renderContent = () => {
     if (step === 'map') {
@@ -236,9 +239,6 @@ export default function Home() {
     switch (step) {
       case "welcome":
         content = <WelcomeScreen onStart={handleStart} />;
-        break;
-      case "bonus":
-        content = <BonusScreen onContinue={handleBonusComplete} />;
         break;
       case "session-health":
         content = <SessionContainer title="Saúde Espiritual" onComplete={handleSessionComplete}><HealthSession /></SessionContainer>;
@@ -309,5 +309,3 @@ export default function Home() {
     </main>
   );
 }
-
-    
