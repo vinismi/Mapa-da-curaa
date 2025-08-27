@@ -1,31 +1,42 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
-import WelcomeScreen from "@/components/journey/welcome-screen";
-import SpiritualMap from "@/components/journey/spiritual-map";
-import SessionContainer from "@/components/journey/session-container";
-import ProsperitySession, { type Message } from "@/components/journey/sessions/prosperity-session";
-import HealthSession from "@/components/journey/sessions/health-session";
-import RelationshipsSession from "@/components/journey/sessions/relationships-session";
-import WisdomSession from "@/components/journey/sessions/wisdom-session";
-import BonusScreen from "@/components/journey/bonus-screen";
-import InnerPeaceSession from "@/components/journey/sessions/inner-peace-session";
-import PurposeSession from "@/components/journey/sessions/purpose-session";
-import CreativitySession from "@/components/journey/sessions/creativity-session";
-import InnerHealingSession from "@/components/journey/sessions/inner-healing-session";
-import ForgivenessSession from "@/components/journey/sessions/forgiveness-session";
-import ManifestationSession from "@/components/journey/sessions/manifestation-session";
-import EmotionalFreedomSession from "@/components/journey/sessions/emotional-freedom-session";
-import SelfLoveSession from "@/components/journey/sessions/self-love-session";
-import GratitudeSession from "@/components/journey/sessions/gratitude-session";
-import IntuitionSession from "@/components/journey/sessions/intuition-session";
-import SacredBodySession from "@/components/journey/sessions/sacred-body-session";
-import ReleaseSession from "@/components/journey/sessions/release-session";
-import NatureConnectionSession from "@/components/journey/sessions/nature-connection-session";
-import { paths } from "@/components/journey/spiritual-map";
-import { generateAffirmations, GenerateAffirmationsOutput } from "@/ai/flows/generate-affirmations";
+import { useState } from "react";
+import type { GenerateAffirmationsOutput } from "@/ai/flows/generate-affirmations";
 import { useToast } from "@/hooks/use-toast";
+import { paths } from "@/components/journey/spiritual-map";
+import { generateAffirmations } from "@/ai/flows/generate-affirmations";
+import dynamic from "next/dynamic";
+import { Loader2 } from "lucide-react";
+
+// Dynamic Imports for Code Splitting
+const LoadingComponent = () => (
+  <div className="flex items-center justify-center h-screen w-screen">
+    <Loader2 className="w-12 h-12 animate-spin text-primary" />
+  </div>
+);
+
+const WelcomeScreen = dynamic(() => import('@/components/journey/welcome-screen'), { loading: () => <LoadingComponent /> });
+const SpiritualMap = dynamic(() => import('@/components/journey/spiritual-map'), { loading: () => <LoadingComponent /> });
+const SessionContainer = dynamic(() => import('@/components/journey/session-container'), { loading: () => <LoadingComponent /> });
+const ProsperitySession = dynamic(() => import('@/components/journey/sessions/prosperity-session'), { loading: () => <LoadingComponent /> });
+const HealthSession = dynamic(() => import('@/components/journey/sessions/health-session'), { loading: () => <LoadingComponent /> });
+const RelationshipsSession = dynamic(() => import('@/components/journey/sessions/relationships-session'), { loading: () => <LoadingComponent /> });
+const WisdomSession = dynamic(() => import('@/components/journey/sessions/wisdom-session'), { loading: () => <LoadingComponent /> });
+const BonusScreen = dynamic(() => import('@/components/journey/bonus-screen'), { loading: () => <LoadingComponent /> });
+const InnerPeaceSession = dynamic(() => import('@/components/journey/sessions/inner-peace-session'), { loading: () => <LoadingComponent /> });
+const PurposeSession = dynamic(() => import('@/components/journey/sessions/purpose-session'), { loading: () => <LoadingComponent /> });
+const CreativitySession = dynamic(() => import('@/components/journey/sessions/creativity-session'), { loading: () => <LoadingComponent /> });
+const InnerHealingSession = dynamic(() => import('@/components/journey/sessions/inner-healing-session'), { loading: () => <LoadingComponent /> });
+const ForgivenessSession = dynamic(() => import('@/components/journey/sessions/forgiveness-session'), { loading: () => <LoadingComponent /> });
+const ManifestationSession = dynamic(() => import('@/components/journey/sessions/manifestation-session'), { loading: () => <LoadingComponent /> });
+const EmotionalFreedomSession = dynamic(() => import('@/components/journey/sessions/emotional-freedom-session'), { loading: () => <LoadingComponent /> });
+const SelfLoveSession = dynamic(() => import('@/components/journey/sessions/self-love-session'), { loading: () => <LoadingComponent /> });
+const GratitudeSession = dynamic(() => import('@/components/journey/sessions/gratitude-session'), { loading: () => <LoadingComponent /> });
+const IntuitionSession = dynamic(() => import('@/components/journey/sessions/intuition-session'), { loading: () => <LoadingComponent /> });
+const SacredBodySession = dynamic(() => import('@/components/journey/sessions/sacred-body-session'), { loading: () => <LoadingComponent /> });
+const ReleaseSession = dynamic(() => import('@/components/journey/sessions/release-session'), { loading: () => <LoadingComponent /> });
+const NatureConnectionSession = dynamic(() => import('@/components/journey/sessions/nature-connection-session'), { loading: () => <LoadingComponent /> });
 
 
 export type JourneyStep =
@@ -68,6 +79,11 @@ export type Path =
   | "Corpo Sagrado"
   | "Desapego"
   | "Conexão com a Natureza";
+  
+export type Message = {
+    role: "user" | "model" | "loading";
+    content: string | GenerateAffirmationsOutput;
+}
 
 const defaultInitialMessage: Message = {
     role: "model",
@@ -293,3 +309,5 @@ export default function Home() {
     </main>
   );
 }
+
+    
